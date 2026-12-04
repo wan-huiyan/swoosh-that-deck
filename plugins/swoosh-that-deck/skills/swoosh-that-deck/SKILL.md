@@ -1,6 +1,6 @@
 ---
 name: swoosh-that-deck
-version: "1.1.0"
+version: "1.1.1"
 description: >-
   Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
   draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh

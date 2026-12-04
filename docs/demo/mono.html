@@ -194,8 +194,11 @@ b,strong{font-weight:700}
 .card .ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:var(--ink);color:#fff;margin-bottom:28px;font-weight:700;font-size:24px}
 .t-dark .card .ic,.t-dark2 .card .ic{background:var(--accent);color:var(--accent-ink)}
 /* lift on hover */
-.lift{transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
-.lift:hover{transform:translateY(-8px);box-shadow:0 30px 60px -28px rgba(var(--accent-rgb),.55)}
+.lift{transition:translate .45s var(--ease),box-shadow .45s var(--ease)}
+/* a lift card that also has an entrance keeps the entrance transitions; the hover uses the separate translate
+   property so the two never replace each other */
+.a.lift{transition:opacity .9s var(--ease) var(--d,0s),transform 1.2s var(--ease) var(--d,0s),translate .45s var(--ease),box-shadow .45s var(--ease)}
+.lift:hover{translate:0 -8px;box-shadow:0 30px 60px -28px rgba(var(--accent-rgb),.55)}
 .chip{display:inline-flex;align-items:center;gap:12px;padding:20px 34px;border-radius:99px;background:#fff;font-size:28px;font-weight:600;white-space:nowrap;color:var(--ink);box-shadow:0 8px 20px -14px rgba(0,0,0,.4)}
 .t-white .chip{background:var(--bg-light)}
 .chip.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:none}

@@ -139,6 +139,8 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 ## 📜 Version history
 
+- **1.1.1** (Dec 2026): cards with a hover lift (`class="card lift a"`) now play their entrance and stagger; before,
+  the hover rule replaced the entrance and they appeared at once.
 - **1.1.0** (Dec 2026): motion first. `deck.py new` gives a blank deck to design on; the old demo is now the motion
   catalogue (`deck.py catalogue`), with each slide labelled by its motions. `R` now really replays an entrance
   (before, most elements barely moved). The deck check handles decks shorter than five slides.

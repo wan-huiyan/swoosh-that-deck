@@ -10,7 +10,7 @@
       "name": "swoosh-that-deck",
       "source": "./plugins/swoosh-that-deck",
       "description": "Motion kit for HTML slide decks: slides that swoosh in, letters that rise, highlights that sweep, count-ups, self-drawing lines with travelling dots, auto-cycling tabs, one gesture = one slide. Three themes, one-file bundling, deck checks.",
-      "version": "1.1.0"
+      "version": "1.1.1"
     }
   ]
 }
