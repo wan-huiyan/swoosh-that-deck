@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernhouse · year one</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/motion.css">
+<style>
+/* deck-specific layout only — motions and colours live in kit/motion.css */
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:absolute;left:140px;right:140px;bottom:150px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+.ph{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font-size:46px;font-weight:700;color:#fff;background:linear-gradient(135deg,#2b2b2b,#555);box-shadow:0 0 0 3px rgba(255,255,255,.1)}
+[data-theme="neon"] .ph{background:linear-gradient(135deg,#1FD17A,#2F5BEA);color:#04170D}
+.ppl{display:flex;gap:60px;position:absolute;left:140px;bottom:150px;z-index:3}
+.ppl div{text-align:center;width:180px}.ppl b{display:block;font-size:22px;margin-top:16px}.ppl span{font-size:17px;opacity:.6}
+.ag{position:absolute;left:640px;display:flex;align-items:center;gap:30px;cursor:pointer;height:68px}
+.ag .n{font-size:22px;font-weight:700;color:var(--accent);width:40px}
+.ag .t{font-size:52px;font-weight:600;letter-spacing:-.035em;white-space:nowrap}
+.ag-rail{position:absolute;left:140px;top:262px;width:104px;height:600px;border-radius:52px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transform:scaleY(0);transform-origin:top;transition:transform 1s var(--ease2) .2s}
+.in .ag-rail{transform:none}
+.ag-ic{position:absolute;left:164px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--card-dark);border:1.5px solid rgba(255,255,255,.18);font-weight:700;transform:scale(0);transition:transform .5s var(--spring) var(--d)}
+.in .ag-ic{transform:scale(1)}
+</style>
+</head>
+<body data-theme="ember">
+<div id="viewport"><div id="stage">
+
+<!-- 01 · COVER — mesh + grain + breathing pills; letters rise; subtitle up; people pop in with a spring -->
+<section class="slide t-hero" data-section="Cover">
+  <div class="mesh"><i></i><i></i><i></i><i></i></div><div class="grain"></div>
+  <div class="pills a" data-a="up" style="--d:.8s;right:150px;top:150px;scale:.62;transform-origin:top right"><span></span><span></span><span></span><span></span></div>
+  <div class="z" style="padding-top:80px">
+    <div class="h-m kt" style="--d:.2s;font-weight:var(--display-weight);opacity:.85">A year at</div>
+    <h1 class="h-mega kt" style="--d:.7s;margin-top:20px">Fernhouse</h1>
+    <p class="lead a" data-a="up" style="--d:1.2s;margin-top:34px;font-size:44px">a tiny <em>plant</em> shop</p>
+  </div>
+  <div class="ppl" data-stagger="1.5,0.2">
+    <div class="a" data-a="pop"><div class="ph">AR</div><b>Ana Ruiz</b><span>Founder</span></div>
+    <div class="a" data-a="pop"><div class="ph">SO</div><b>Sam Okoro</b><span>Grower</span></div>
+    <div class="a" data-a="pop"><div class="ph">LP</div><b>Lee Park</b><span>Deliveries</span></div>
+  </div>
+</section>
+
+<!-- 02 · AGENDA — rail grows down, icons pop, lines draw to each item, titles wipe in; then one item at a time lights up -->
+<section class="slide t-dark grid-bg" data-section="Agenda">
+  <p class="eyebrow acc a" data-a="up" style="position:absolute;left:140px;top:150px">Agenda</p>
+  <div class="ag-rail"></div>
+  <div class="spot nobar" data-cycle data-every="1800" data-wait="2600" data-hover>
+    <svg width="1920" height="1080" style="position:absolute;inset:0" fill="none">
+      <path class="draw" data-panel style="--d:1s"    d="M220 330 C 420 330, 440 290, 620 290"/>
+      <path class="draw" data-panel style="--d:1.15s" d="M220 446 C 420 446, 440 440, 620 440"/>
+      <path class="draw" data-panel style="--d:1.3s"  d="M220 562 C 420 562, 440 590, 620 590"/>
+      <path class="draw" data-panel style="--d:1.45s" d="M220 678 C 420 678, 440 740, 620 740"/>
+    </svg>
+    <div class="ag-ic" style="top:302px;--d:.6s">1</div><div class="ag-ic" style="top:418px;--d:.72s">2</div>
+    <div class="ag-ic" style="top:534px;--d:.84s">3</div><div class="ag-ic" style="top:650px;--d:.96s">4</div>
+    <div class="ag" data-tab style="top:256px"><span class="n">01</span><span class="t a" data-a="mask" style="--d:1.3s">What we <em>grew</em></span></div>
+    <div class="ag" data-tab style="top:406px"><span class="n">02</span><span class="t a" data-a="mask" style="--d:1.45s">How we <em>work</em></span></div>
+    <div class="ag" data-tab style="top:556px"><span class="n">03</span><span class="t a" data-a="mask" style="--d:1.6s">What <em>sold</em></span></div>
+    <div class="ag" data-tab style="top:706px"><span class="n">04</span><span class="t a" data-a="mask" style="--d:1.75s">Next year</span></div>
+  </div>
+</section>
+
+<!-- 03 · CHAPTER — iris wipe in (data-wipe); pixel squares spring in; outlined number fills from the bottom -->
+<section class="slide t-dark" data-section="01 · What we grew" data-wipe>
+  <div class="pix" style="left:140px;top:200px;grid-template-columns:repeat(4,70px);grid-auto-rows:70px">
+    <i style="--d:.2s"></i><i class="e"></i><i class="o" style="--d:.45s"></i><i class="e"></i>
+    <i class="e"></i><i style="--d:.35s"></i><i style="--d:.5s"></i><i class="e"></i>
+    <i class="p" style="--d:.6s"></i><i class="e"></i><i class="e"></i><i style="--d:.28s"></i>
+  </div>
+  <div class="secnum a" data-a="up" style="--d:.1s">01<span class="fill">01</span></div>
+  <div style="position:absolute;left:140px;bottom:170px;z-index:3">
+    <p class="eyebrow a" data-a="up" style="--d:.2s;margin-bottom:34px">Chapter one</p>
+    <h2 class="h-xl kt" style="--d:.35s">What we<br><em>grew</em></h2>
+  </div>
+</section>
+
+<!-- 04 · STATEMENT — words rise one by one; highlight wipes in; four cards slide up in sequence -->
+<section class="slide t-white" data-section="01 · Why us">
+  <p class="eyebrow acc a" data-a="up">Why people come back</p>
+  <h2 class="h-l kt words" style="--d:.15s;max-width:1640px;margin-top:30px;font-size:74px;line-height:1.02">We grow, pot and deliver houseplants, so a small flat becomes <span class="hlbox" style="--d:1.4s">somewhere you want to be.</span></h2>
+  <div class="cards4" data-stagger="1.6,0.15">
+    <div class="card lift a" data-a="up"><div class="ic">1</div><h3>Grow</h3><p class="body">Every plant starts as a cutting on our own shelves.</p></div>
+    <div class="card lift a" data-a="up"><div class="ic">2</div><h3>Pot</h3><p class="body">Matched to a pot and soil that suit your window.</p></div>
+    <div class="card lift a" data-a="up"><div class="ic">3</div><h3>Deliver</h3><p class="body">By bike, within a few streets, the same week.</p></div>
+    <div class="card lift a" data-a="up"><div class="ic">4</div><h3>Rescue</h3><p class="body">Bring back a sad plant and we nurse it for free.</p></div>
+  </div>
+</section>
+
+<!-- 05 · NUMBERS — headline letters rise; three stats count up with an ease-out -->
+<section class="slide t-light" data-section="01 · In numbers">
+  <p class="eyebrow acc a" data-a="up">In numbers</p>
+  <h2 class="h-l kt" style="--d:.15s;margin-top:30px">Year one in <em>numbers</em></h2>
+  <div class="nums">
+    <div class="stat a" data-a="up" style="--d:.6s"><div class="lbl">Plants sold</div><div class="n"><span class="count" data-to="1240" data-sep>0</span></div><div class="u">made-up demo figure</div></div>
+    <div class="stat a" data-a="up" style="--d:.75s"><div class="lbl">Streets we cycle to</div><div class="n"><span class="count" data-to="14">0</span></div><div class="u">made-up demo figure</div></div>
+    <div class="stat a" data-a="up" style="--d:.9s"><div class="lbl">Still alive a year later</div><div class="n"><span class="count" data-to="98.5" data-dec="1" data-suf="%">0</span></div><div class="u">made-up demo figure</div></div>
+  </div>
+</section>
+
+<!-- 06 · SYSTEM — sources fade in, wires draw, dots travel the wires forever; hub orbits; outputs slide in -->
+<section class="slide t-dark grid-bg" data-section="01 · How it fits together">
+  <h2 class="h-m kt" style="--d:.1s">How a plant reaches <em>you</em></h2>
+  <p class="body a" data-a="up" style="--d:.5s;margin-top:20px;max-width:1100px">Cuttings and local growers feed one potting bench, and every plant leaves by one of three routes.</p>
+  <svg width="1920" height="1080" style="position:absolute;inset:0;z-index:1" fill="none">
+    <path class="draw" data-dot style="--d:.9s" stroke="rgba(255,255,255,.3)" stroke-width="2" d="M580 470 C 650 470, 650 600, 760 612"/>
+    <path class="draw" data-dot style="--d:1s"  stroke="rgba(255,255,255,.3)" stroke-width="2" d="M580 760 C 650 760, 650 640, 760 628"/>
+    <path class="draw" data-dot="var(--accent-2)" style="--d:1.9s;stroke:rgba(var(--accent-2-rgb),.6)" stroke-width="2" d="M1100 620 C 1180 620, 1180 470, 1300 470"/>
+    <path class="draw" data-dot="var(--accent-2)" style="--d:2s;stroke:rgba(var(--accent-2-rgb),.6)" stroke-width="2" d="M1100 620 L1300 620"/>
+    <path class="draw" data-dot="var(--accent-2)" style="--d:2.1s;stroke:rgba(var(--accent-2-rgb),.6)" stroke-width="2" d="M1100 620 C 1180 620, 1180 770, 1300 770"/>
+  </svg>
+  <div class="node a" data-a="left" style="--d:.5s;left:140px;top:410px;width:440px"><b style="font-size:22px">Our own cuttings</b><p class="small">Pothos, monstera, string of hearts</p></div>
+  <div class="node a" data-a="left" style="--d:.65s;left:140px;top:700px;width:440px"><b style="font-size:22px">Local growers</b><p class="small">Ferns and palms from two nurseries</p></div>
+  <div class="hub a" data-a="scale" style="--d:1.4s;left:760px;top:490px;width:340px"><div class="orb"><i></i><i></i><b>POT</b></div><h5 style="font-size:28px;margin-top:16px">The potting bench</h5></div>
+  <div data-stagger="2.6,0.12">
+    <div class="node a" data-a="right" style="left:1300px;top:430px;width:400px"><b style="font-size:21px">Shop window</b></div>
+    <div class="node a" data-a="right" style="left:1300px;top:580px;width:400px"><b style="font-size:21px">Bike delivery</b></div>
+    <div class="node a" data-a="right" style="left:1300px;top:730px;width:400px"><b style="font-size:21px">Plant-sitting</b></div>
+  </div>
+  <div class="live a" data-a="up" style="--d:3s;position:absolute;left:760px;top:900px"><i></i>Open today</div>
+</section>
+
+<!-- 07 · PROCESS — rail draws left→right with a glowing dot riding its tip; steps rise; timeline nodes light one by one -->
+<section class="slide t-dark" data-section="02 · How we work">
+  <h2 class="h-m kt" style="--d:.1s">From cutting to <em>windowsill</em></h2>
+  <div class="rail" style="margin-top:110px;--d:.5s"><b></b><i></i></div>
+  <div class="steps" style="margin-top:-28px" data-stagger=".6,0.35">
+    <div class="a" data-a="up"><div class="step-n">1</div><h3 style="font-size:34px">Cut</h3><p class="body">A healthy stem goes in water.</p></div>
+    <div class="a" data-a="up"><div class="step-n">2</div><h3 style="font-size:34px">Root</h3><p class="body">We wait for white roots.</p></div>
+    <div class="a" data-a="up"><div class="step-n">3</div><h3 style="font-size:34px">Pot</h3><p class="body">Into soil and a pot that fits.</p></div>
+    <div class="a" data-a="up"><div class="step-n">4</div><h3 style="font-size:34px">Deliver</h3><p class="body">Off on the bike, care card attached.</p></div>
+  </div>
+  <ul class="tl" style="margin-top:70px;width:900px" data-stagger="1.2,0.7">
+    <li><i></i><b>W1</b><span>Cutting taken</span></li>
+    <li><i></i><b>W3</b><span>First roots show</span></li>
+    <li><i></i><b>W6</b><span>Potted up</span></li>
+    <li><i></i><b>W8</b><span>On someone’s windowsill</span></li>
+  </ul>
+</section>
+
+<!-- 08 · DEADLINES — bars grow, hatched range extends, values fade in; day tiles spring in -->
+<section class="slide t-dark" data-section="02 · How long things take">
+  <h2 class="h-m kt" style="--d:.1s">How long things <em>take</em></h2>
+  <p class="small a" data-a="up" style="--d:.4s;margin-top:14px">In days · hover a bar</p>
+  <div class="row" style="margin-top:40px;gap:80px">
+    <div class="bars grow" data-stagger=".5,0.08">
+      <div class="row-b"><span class="lb">Reply to a message</span><div class="tr"><span class="bx" style="width:4%"></span><span class="v" style="left:5%">1 d</span></div></div>
+      <div class="row-b"><span class="lb">Plant emergency</span><div class="tr"><span class="bx" style="width:4%"></span><span class="rg" style="left:4%;width:4%"></span><span class="v" style="left:9%">1–2 d</span></div></div>
+      <div class="row-b"><span class="lb">Local delivery</span><div class="tr"><span class="bx" style="width:8%"></span><span class="v" style="left:9%">2 d</span></div></div>
+      <div class="row-b"><span class="lb">Repot request</span><div class="tr"><span class="bx" style="width:12%"></span><span class="rg" style="left:12%;width:8%"></span><span class="v" style="left:21%">3–5 d</span></div></div>
+      <div class="row-b"><span class="lb">Custom terrarium</span><div class="tr"><span class="bx" style="width:20%"></span><span class="rg" style="left:20%;width:8%"></span><span class="v" style="left:29%">5–7 d</span></div></div>
+      <div class="row-b"><span class="lb">Office plant order</span><div class="tr"><span class="bx" style="width:40%"></span><span class="v" style="left:41%">10 d</span></div></div>
+      <div class="row-b"><span class="lb">Wedding greenery</span><div class="tr"><span class="bx" style="width:60%"></span><span class="v" style="left:61%">15 d</span></div></div>
+    </div>
+    <div style="width:520px">
+      <p class="eyebrow acc a" data-a="up" style="--d:.8s;font-size:15px;margin-bottom:18px">The month</p>
+      <div class="tiles" style="grid-template-columns:repeat(7,1fr)" data-stagger="1,0.04">
+        <i class="hot">1</i><i class="mid">2</i><i class="mid">3</i><i class="mid">4</i><i class="on">5</i><i>6</i><i>7</i>
+        <i class="mid">8</i><i class="mid">9</i><i class="on">10</i><i>11</i><i>12</i><i>13</i><i>14</i>
+        <i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · ACCORDION — active column widens, its body rises in, a timer bar fills; advances every 7 s, click to pause -->
+<section class="slide t-dark" data-section="02 · Care plans">
+  <h2 class="h-m kt" style="--d:.1s">Care <em>plans</em></h2>
+  <p class="small a" data-a="up" style="--d:.4s;margin-top:14px">Click a column to pause</p>
+  <div class="accord a" data-a="up" style="--d:.5s;margin-top:34px" data-cycle data-every="7000">
+    <div data-tab><h3>Weekly</h3><div class="bd"><p class="body">We pop round, water, turn each pot a quarter and pick off dead leaves.</p></div></div>
+    <div data-tab><h3>Monthly</h3><div class="bd"><p class="body">A feed in the growing months, a pest check, and a note if something needs more light.</p></div></div>
+    <div data-tab><h3>Seasonal</h3><div class="bd"><p class="body">Repotting what has outgrown its pot, and swapping plants that hate the winter window.</p></div></div>
+  </div>
+</section>
+
+<!-- 10 · TABS — selector with a progress underline; panels cross-fade; advances every 5 s -->
+<section class="slide t-light" data-section="03 · What sold">
+  <h2 class="h-m kt" style="--d:.1s">Plants by <em>light</em></h2>
+  <div class="row a" data-a="up" style="--d:.5s;margin-top:50px;gap:60px" data-cycle data-every="5000">
+    <div class="seltabs" style="width:420px"><button data-tab>Bright window</button><button data-tab>Half shade</button><button data-tab>Dark corner</button></div>
+    <div class="panels grow" style="height:560px">
+      <div class="card" data-panel style="position:absolute"><h3>Bright window</h3><p class="body">Cacti, string of pearls, bird of paradise. Drop a photo or a screenshot in a <code>.card</code> here.</p></div>
+      <div class="card" data-panel style="position:absolute"><h3>Half shade</h3><p class="body">Monstera, pothos, calathea.</p></div>
+      <div class="card" data-panel style="position:absolute"><h3>Dark corner</h3><p class="body">ZZ plant, snake plant, cast-iron plant.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · TOOLS — two marquees run opposite ways -->
+<section class="slide t-white" data-section="03 · Best sellers">
+  <h2 class="h-m kt" style="--d:.1s">Best <em>sellers</em></h2>
+  <div class="marquee a" data-a="fade" style="--d:.4s;margin-top:120px"><div class="track">
+    <span class="chip">Monstera</span><span class="chip">Pothos</span><span class="chip">Calathea</span><span class="chip">Boston fern</span><span class="chip">Snake plant</span><span class="chip">ZZ plant</span>
+    <span class="chip">Monstera</span><span class="chip">Pothos</span><span class="chip">Calathea</span><span class="chip">Boston fern</span><span class="chip">Snake plant</span><span class="chip">ZZ plant</span>
+  </div></div>
+  <div class="marquee rev a" data-a="fade" style="--d:.6s;margin-top:28px"><div class="track">
+    <span class="chip">Terracotta</span><span class="chip">Glazed ceramic</span><span class="chip">Hanging</span><span class="chip">Self-watering</span><span class="chip">Kokedama</span>
+    <span class="chip">Terracotta</span><span class="chip">Glazed ceramic</span><span class="chip">Hanging</span><span class="chip">Self-watering</span><span class="chip">Kokedama</span>
+  </div></div>
+</section>
+
+<!-- 12 · STATEMENT + STACK — blurred glow sharpens; eyebrow drops in; marker sweeps under words; frame wipes up;
+     tilted column of outlined words scrolls and waves on the right; dashed line marches -->
+<section class="slide t-dark" data-section="03 · Customer stories">
+  <div class="a" data-a="blur" style="--d:.1s;position:absolute;left:-200px;top:300px;width:900px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(var(--accent-rgb),.35),transparent 65%)"></div>
+  <div class="ostack tilt a" data-a="fade" style="--d:.2s"><div class="colw">
+    <span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span>
+    <span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span>
+  </div></div>
+  <div class="z" style="position:absolute;left:140px;top:50%;transform:translateY(-50%);max-width:900px">
+    <p class="eyebrow acc a" data-a="down" style="--d:.2s;margin-bottom:34px">Customer stories</p>
+    <h2 class="h-xl kt" style="--d:.3s;font-size:140px">Ferns that <span class="hl" style="--d:1.3s">survived</span> a student flat</h2>
+    <div class="card a" data-a="maskup" style="--d:1.1s;margin-top:50px;width:620px;height:150px;display:flex;align-items:center;gap:24px">
+      <svg width="260" height="40" fill="none"><path class="flowdash" d="M0 20 H260" style="stroke:var(--accent);stroke-width:3"/></svg>
+      <span class="body">A nine-year-old fern, rescued and repotted</span>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · THANKS — iris wipe; endless column of outlined words scrolls up; sign-off letters rise -->
+<section class="slide t-hero" data-section="Thank you" data-wipe>
+  <div class="mesh"><i></i><i></i><i></i><i></i></div><div class="grain"></div>
+  <div class="ostack z"><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span></div>
+  <div class="z" style="position:absolute;right:160px;bottom:170px;text-align:right">
+    <div class="kt" style="--d:.4s;font-size:140px;line-height:.9;font-weight:var(--display-weight)">Come say hi</div>
+    <p class="a" data-a="up" style="--d:1.2s;font-size:24px;letter-spacing:.24em;text-transform:uppercase;margin-top:20px;color:rgba(255,255,255,.85)">Fernhouse plant shop</p>
+  </div>
+</section>
+
+<!-- chrome: wordmark (your name, or an <img> of your logo), section label, slide counter, progress bar -->
+<div id="chrome">
+  <div id="wordmark">Fernhouse<span>year one</span></div>
+  <div id="section"></div>
+  <div id="count"></div>
+  <div id="prog"><div class="trk"></div><div class="fill"></div></div>
+</div>
+</div></div>
+<div class="nav"><button id="bprev" aria-label="Previous">←</button><button id="bnext" aria-label="Next">→</button></div>
+<script src="kit/motion.js"></script>
+</body>
+</html>

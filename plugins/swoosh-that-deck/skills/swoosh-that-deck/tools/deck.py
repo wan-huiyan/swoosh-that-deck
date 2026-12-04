@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""swoosh-that-deck deck tool.
+
+  deck.py new <folder> [--theme ember|neon|mono]   copy the starter deck + kit into <folder>
+  deck.py bundle <deck.html> [out.html]     inline motion.css, motion.js and every local image as base64
+                                             -> one self-contained file to forward (default: <deck>.single.html)
+"""
+import base64, mimetypes, re, shutil, sys
+from pathlib import Path
+
+SKILL = Path(__file__).resolve().parent.parent
+
+
+def new(folder: Path, theme: str):
+    if theme not in ('ember', 'neon', 'mono'):
+        sys.exit(f'unknown theme {theme!r}: use ember, neon or mono')
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / 'kit').mkdir(exist_ok=True)
+    for f in ('motion.css', 'motion.js'):
+        shutil.copy(SKILL / 'kit' / f, folder / 'kit' / f)
+    html = (SKILL / 'kit' / 'template.html').read_text()
+    html = html.replace('data-theme="ember"', f'data-theme="{theme}"', 1)
+    out = folder / 'deck.html'
+    if out.exists():
+        sys.exit(f'{out} exists; not overwriting')
+    out.write_text(html)
+    print(out)
+
+
+def bundle(deck: Path, out: Path):
+    base = deck.parent
+    html = deck.read_text()
+
+    def css(m):
+        return '<style>\n' + (base / m.group(1)).read_text() + '\n</style>'
+
+    def js(m):
+        return '<script>\n' + (base / m.group(1)).read_text() + '\n</script>'
+
+    def img(m):
+        src = m.group(2)
+        if src.startswith(('data:', 'http:', 'https:')):
+            return m.group(0)
+        p = base / src
+        mime = mimetypes.guess_type(p.name)[0] or 'application/octet-stream'
+        return f'{m.group(1)}"data:{mime};base64,{base64.b64encode(p.read_bytes()).decode()}"'
+
+    html = re.sub(r'<link rel="stylesheet" href="([^"]+\.css)">', css, html)
+    html = re.sub(r'<script src="([^"]+\.js)"></script>', js, html)
+    html = re.sub(r'(src=)"([^"]+\.(?:png|jpe?g|gif|svg|webp))"', img, html)
+
+    def cssurl(m):
+        src = m.group(1)
+        p = base / src
+        if not p.exists():
+            return m.group(0)
+        mime = mimetypes.guess_type(p.name)[0] or 'application/octet-stream'
+        return f'url("data:{mime};base64,{base64.b64encode(p.read_bytes()).decode()}")'
+
+    html = re.sub(r'url\(["\']?(?!data:|https?:|#)([^"\')]+\.(?:png|jpe?g|gif|svg|webp|woff2?))["\']?\)', cssurl, html)
+    out.write_text(html)
+    left = re.findall(r'(?:src|href)="(?!data:|https?:|#)([^"]+)"', html)
+    left += re.findall(r'url\(["\']?(?!data:|https?:|#|%23)([^"\')]+)["\']?\)', html)
+    print(out, f'{out.stat().st_size / 1e6:.1f} MB', '| unresolved local refs:', left or 'none')
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if len(a) >= 2 and a[0] == 'new':
+        new(Path(a[1]), a[a.index('--theme') + 1] if '--theme' in a else 'ember')
+    elif len(a) >= 2 and a[0] == 'bundle':
+        d = Path(a[1])
+        bundle(d, Path(a[2]) if len(a) > 2 else d.with_name(d.stem + '.single.html'))
+    else:
+        sys.exit(__doc__)

@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# check.sh - every check for swoosh-that-deck, one line each.
+#
+#   bash scripts/check.sh            offline checks (python3, node)
+#   BROWSER=1 bash scripts/check.sh  also runs the deck checks in headless Chromium (needs: pip install playwright
+#                                    && playwright install chromium)
+#
+# Prints PASS / FAIL per check, then a total. Exits 1 if anything failed.
+set -u
+ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); cd "$ROOT" || exit 2
+TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+PY=${PYTHON:-python3}; export PYTHONDONTWRITEBYTECODE=1
+S=plugins/swoosh-that-deck/skills/swoosh-that-deck
+PASSED=0; FAILED=0
+pass() { printf 'PASS  %s\n' "$1"; PASSED=$((PASSED + 1)); }
+fail() { printf 'FAIL  %s\n' "$1"; FAILED=$((FAILED + 1)); [ -n "${2:-}" ] && printf '%s\n' "$2" | sed 's/^/        /' | head -12; return 0; }
+check() { local name=$1; shift; local out; out=$("$@" 2>&1); local rc=$?
+  if [ $rc -eq 0 ]; then pass "$name"; else fail "$name" "exit $rc: $(printf '%s\n' "$out" | tail -8)"; fi; }
+
+check "node --check kit/motion.js" node --check $S/kit/motion.js
+check "every Python tool compiles" "$PY" -c 'import sys; [compile(open(f).read(), f, "exec") for f in sys.argv[1:]]' $S/tools/*.py
+
+versions() { "$PY" - <<'PY'
+import json, re, sys
+m = json.load(open('.claude-plugin/marketplace.json'))
+p = json.load(open('plugins/swoosh-that-deck/.claude-plugin/plugin.json'))
+s = open('plugins/swoosh-that-deck/skills/swoosh-that-deck/SKILL.md').read()
+sv = re.search(r'^version:\s*"?([^"\s]+)', s, re.M).group(1)
+sn = re.search(r'^name:\s*(\S+)', s, re.M).group(1)
+errs = []
+if not (m['plugins'][0]['version'] == p['version'] == sv): errs.append(f"versions: marketplace {m['plugins'][0]['version']}, plugin.json {p['version']}, SKILL.md {sv}")
+if not (m['plugins'][0]['name'] == p['name'] == sn): errs.append('plugin name differs between marketplace.json, plugin.json and SKILL.md')
+if m['plugins'][0]['source'] != './plugins/' + p['name']: errs.append('marketplace source must be ./plugins/<name>')
+sys.exit('; '.join(errs) or 0)
+PY
+}
+check "manifests agree (name, version, source path)" versions
+
+new_and_bundle() { local th rc=0
+  for th in ember neon mono; do
+    "$PY" $S/tools/deck.py new "$TMP/$th" --theme $th >/dev/null || return 1
+    grep -q "data-theme=\"$th\"" "$TMP/$th/deck.html" || { echo "$th: theme not set"; return 1; }
+    out=$("$PY" $S/tools/deck.py bundle "$TMP/$th/deck.html") || return 1
+    case $out in *"unresolved local refs: none"*) ;; *) echo "$out"; rc=1;; esac
+  done; return $rc; }
+check "deck.py new + bundle in all 3 themes, nothing left unresolved" new_and_bundle
+
+demos_fresh() { local th; for th in ember neon mono; do cmp -s "$TMP/$th/deck.single.html" docs/demo/$th.html || { echo "docs/demo/$th.html is stale: rebuild it with deck.py new + bundle"; return 1; }; done; }
+check "published demos match a fresh build byte for byte" demos_fresh
+
+every_theme_defined() { local th; for th in ember neon mono; do grep -q "\[data-theme=\"$th\"\]{" $S/kit/motion.css || { echo "no token block for $th"; return 1; }; done; }
+check "motion.css defines a token block for every theme" every_theme_defined
+
+if [ "${BROWSER:-0}" = 1 ]; then
+  for th in ember neon mono; do
+    check "deck checks in Chromium: $th (one gesture = one slide, reduced motion)" "$PY" $S/tools/check_deck.py "$TMP/$th/deck.single.html"
+  done
+fi
+
+echo
+if [ $FAILED -gt 0 ]; then echo "$PASSED checks passed, $FAILED FAILED"; exit 1; fi
+echo "$PASSED checks passed"

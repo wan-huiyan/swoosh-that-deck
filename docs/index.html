@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>swoosh-that-deck · demos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14110f;--card:#1e1916;--ink:#f2ebe6;--mute:rgba(242,235,230,.6);--acc:#d96a5b}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;padding:64px 16px;line-height:1.5}
+main{max-width:960px;margin:0 auto}
+h1{font-size:clamp(40px,8vw,84px);font-weight:800;letter-spacing:-.04em;line-height:1}
+h1 em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;color:var(--acc)}
+p{color:var(--mute);font-size:19px;margin-top:16px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:44px}
+a.c{display:block;background:var(--card);border:1px solid rgba(242,235,230,.1);border-radius:18px;padding:26px;color:inherit;text-decoration:none;transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .3s}
+a.c:hover,a.c:focus-visible{transform:translateY(-6px);border-color:var(--acc)}
+a.c b{font-size:26px}a.c span{display:block;color:var(--mute);margin-top:6px}
+.sw{display:flex;gap:6px;margin-bottom:18px}.sw i{width:22px;height:22px;border-radius:50%}
+img{width:100%;border-radius:14px;margin-top:44px;display:block}
+.small{font-size:15px}
+a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){a.c{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>swoosh-that-<em>deck</em></h1>
+<p>Three themes, one made-up plant shop. Open a deck and press → or scroll: one gesture moves one slide. <span class="small">F for fullscreen, R replays a slide.</span></p>
+<div class="grid">
+  <a class="c" href="demo/ember.html"><div class="sw"><i style="background:#14110f;border:1px solid #444"></i><i style="background:#d96a5b"></i><i style="background:#d4b59e"></i></div><b>ember</b><span>Warm charcoal, terracotta, no glow</span></a>
+  <a class="c" href="demo/neon.html"><div class="sw"><i style="background:#060A14;border:1px solid #444"></i><i style="background:#1FD17A"></i><i style="background:#FFD23F"></i></div><b>neon</b><span>Navy, green and yellow, glowing</span></a>
+  <a class="c" href="demo/mono.html"><div class="sw"><i style="background:#000;border:1px solid #444"></i><i style="background:#fff"></i><i style="background:#7C5CFF"></i></div><b>mono</b><span>Black and white, light titles, one violet accent</span></a>
+</div>
+<img src="hero.gif" alt="The ember demo: the cover's letters rise, the agenda draws its lines, a chapter number fills, a highlight wipes in behind words, three numbers count up, and dots travel along the wires of a diagram.">
+<p class="small"><a href="https://github.com/wan-huiyan/swoosh-that-deck">Get the Claude Code skill on GitHub →</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "wan-huiyan-swoosh-that-deck",
+  "description": "swoosh-that-deck: a motion kit for HTML slide decks. Slides swoosh in, letters rise, numbers count up, lines draw themselves, in three themes, with checks that can fail.",
+  "owner": {
+    "name": "Huiyan Wan"
+  },
+  "plugins": [
+    {
+      "name": "swoosh-that-deck",
+      "source": "./plugins/swoosh-that-deck",
+      "description": "Motion kit for HTML slide decks: slides that swoosh in, letters that rise, highlights that sweep, count-ups, self-drawing lines with travelling dots, auto-cycling tabs, one gesture = one slide. Three themes, one-file bundling, deck checks.",
+      "version": "1.0.0"
+    }
+  ]
+}

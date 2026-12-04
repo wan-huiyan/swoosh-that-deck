@@ -1,0 +1,5 @@
+.DS_Store
+__pycache__/
+frames/
+*.single.html
+.playwright-mcp/

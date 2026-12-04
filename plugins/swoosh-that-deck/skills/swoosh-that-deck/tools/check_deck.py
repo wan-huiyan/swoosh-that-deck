@@ -1,0 +1,63 @@
+# Checks a swoosh-that-deck deck: one gesture = one slide (wheel bursts, a mouse notch, keys, swipes),
+# and that reduced-motion viewers get every element visible with final values and no JS motion.
+# Slides sit on a scaled 1920x1080 stage and never scroll.
+# Run: uv run --quiet --with playwright python3 -I check_deck.py <deck.html>     (needs at least 5 slides)
+import sys, pathlib
+from playwright.sync_api import sync_playwright
+url = pathlib.Path(sys.argv[1]).resolve().as_uri()
+fails = []
+def ok(cond, label):
+    print('PASS' if cond else 'FAIL', label)
+    if not cond: fails.append(label)
+BURST = """([dy,n])=>new Promise(res=>{let k=0;const tick=()=>{const f=k<n*0.4?1:k<n*0.8?0.5:0.15;
+  document.body.dispatchEvent(new WheelEvent('wheel',{deltaY:dy*f,bubbles:true,cancelable:true}));
+  if(++k<n)setTimeout(tick,16);else res();};tick();})"""
+SWIPE = """([y0,y1])=>new Promise(res=>{const t=document.body;const mk=y=>new Touch({identifier:1,target:t,clientX:190,clientY:y});
+ t.dispatchEvent(new TouchEvent('touchstart',{touches:[mk(y0)],changedTouches:[mk(y0)],bubbles:true,cancelable:true}));
+ let k=0;const n=8;const step=()=>{const y=y0+(y1-y0)*(k+1)/n;
+  t.dispatchEvent(new TouchEvent('touchmove',{touches:[mk(y)],changedTouches:[mk(y)],bubbles:true,cancelable:true}));
+  if(++k<n)setTimeout(step,16);else{t.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[mk(y1)],bubbles:true,cancelable:true}));res();}};step();})"""
+STATE = """()=>{const a=[...document.querySelectorAll('.slide')];return {cur:window.__deck.cur(),
+  nact:a.filter(s=>s.classList.contains('active')).length,scroll:scrollY+document.scrollingElement.scrollTop}}"""
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+    for w, h in [(1440, 900), (390, 844)]:
+        pg = b.new_page(viewport={'width': w, 'height': h}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.goto(url); pg.wait_for_timeout(1200); L = f'{w}px:'
+        st = lambda: pg.evaluate(STATE)
+        ok(st()['cur'] == 0, L + ' loads on slide 1')
+        pg.evaluate(BURST, [40, 30]); pg.wait_for_timeout(450); ok(st()['cur'] == 1, L + ' one trackpad burst (30 events) -> slide 2')
+        pg.evaluate(BURST, [40, 30]); pg.wait_for_timeout(450); ok(st()['cur'] == 2, L + ' second burst -> slide 3')
+        pg.evaluate(BURST, [100, 1]); pg.wait_for_timeout(450); ok(st()['cur'] == 3, L + ' one mouse notch -> slide 4')
+        pg.evaluate(BURST, [-40, 30]); pg.wait_for_timeout(450); ok(st()['cur'] == 2, L + ' burst up -> slide 3')
+        pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(300); ok(st()['cur'] == 3, L + ' ArrowRight -> slide 4')
+        pg.keyboard.press('ArrowLeft'); pg.wait_for_timeout(300); ok(st()['cur'] == 2, L + ' ArrowLeft -> slide 3')
+        pg.keyboard.press('End'); pg.wait_for_timeout(300); n = pg.evaluate("document.querySelectorAll('.slide').length")
+        ok(st()['cur'] == n - 1, L + ' End -> last slide')
+        pg.keyboard.press('Home'); pg.wait_for_timeout(1200)
+        s = st(); ok(s['nact'] == 1 and s['scroll'] == 0, L + f' exactly one active slide, page not scrolled ({s})')
+        ok(not errs, L + f' no page errors {errs[:2]}')
+        pg.close()
+    ctx = b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True); pg = ctx.new_page()
+    pg.goto(url); pg.wait_for_timeout(1200); cur = lambda: pg.evaluate("window.__deck.cur()")
+    pg.evaluate(SWIPE, [600, 300]); pg.wait_for_timeout(500); ok(cur() == 1, 'swipe up -> slide 2')
+    pg.evaluate(SWIPE, [300, 600]); pg.wait_for_timeout(500); ok(cur() == 0, 'swipe down -> slide 1')
+    pg.evaluate(SWIPE, [600, 570]); pg.wait_for_timeout(500); ok(cur() == 0, 'tiny 30px swipe does nothing')
+    ctx.close()
+    # reduced motion: everything visible quickly, counters at final value, no line drawing, no travelling dots, no auto-cycle
+    ctx = b.new_context(viewport={'width': 1440, 'height': 900}, reduced_motion='reduce'); pg = ctx.new_page()
+    pg.goto(url); pg.wait_for_timeout(1000)
+    n = pg.evaluate("document.querySelectorAll('.slide').length")
+    for i in range(n):
+        pg.evaluate(f"window.__deck.go({i})"); pg.wait_for_timeout(500)
+        r = pg.evaluate("""()=>{const s=document.querySelector('.slide.active');
+          const hidden=[...s.querySelectorAll('.a')].filter(e=>+getComputedStyle(e).opacity<.99).length;
+          const counts=[...s.querySelectorAll('.count')].map(e=>[e.textContent,e.dataset.to]);
+          const drawing=[...s.querySelectorAll('.draw')].filter(p=>p.getAnimations().length).length;
+          const dots=s.querySelectorAll('animateMotion').length;
+          return {hidden,counts,drawing,dots}}""")
+        cnt_ok = all(c[0].replace('%', '').replace(',', '').strip().lstrip('+≈£$€~ ').startswith(str(float(c[1])).rstrip('0').rstrip('.')) for c in r['counts'])
+        ok(r['hidden'] == 0 and r['drawing'] == 0 and r['dots'] == 0 and cnt_ok, f'reduced motion slide {i+1}: {r}')
+    ctx.close(); b.close()
+print('\nALL PASS' if not fails else f'\n{len(fails)} FAIL: {fails}')
+sys.exit(1 if fails else 0)
