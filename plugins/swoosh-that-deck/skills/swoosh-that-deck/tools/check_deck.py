@@ -1,7 +1,7 @@
 # Checks a swoosh-that-deck deck: one gesture = one slide (wheel bursts, a mouse notch, keys, swipes),
 # and that reduced-motion viewers get every element visible with final values and no JS motion.
 # Slides sit on a scaled 1920x1080 stage and never scroll.
-# Run: uv run --quiet --with playwright python3 -I check_deck.py <deck.html>     (needs at least 5 slides)
+# Run: uv run --quiet --with playwright python3 -I check_deck.py <deck.html>     (full navigation test from 5 slides; a shorter deck gets a short one)
 import sys, pathlib
 from playwright.sync_api import sync_playwright
 url = pathlib.Path(sys.argv[1]).resolve().as_uri()
@@ -26,13 +26,18 @@ with sync_playwright() as pw:
         pg.goto(url); pg.wait_for_timeout(1200); L = f'{w}px:'
         st = lambda: pg.evaluate(STATE)
         ok(st()['cur'] == 0, L + ' loads on slide 1')
+        n = pg.evaluate("document.querySelectorAll('.slide').length")
         pg.evaluate(BURST, [40, 30]); pg.wait_for_timeout(450); ok(st()['cur'] == 1, L + ' one trackpad burst (30 events) -> slide 2')
-        pg.evaluate(BURST, [40, 30]); pg.wait_for_timeout(450); ok(st()['cur'] == 2, L + ' second burst -> slide 3')
-        pg.evaluate(BURST, [100, 1]); pg.wait_for_timeout(450); ok(st()['cur'] == 3, L + ' one mouse notch -> slide 4')
-        pg.evaluate(BURST, [-40, 30]); pg.wait_for_timeout(450); ok(st()['cur'] == 2, L + ' burst up -> slide 3')
-        pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(300); ok(st()['cur'] == 3, L + ' ArrowRight -> slide 4')
-        pg.keyboard.press('ArrowLeft'); pg.wait_for_timeout(300); ok(st()['cur'] == 2, L + ' ArrowLeft -> slide 3')
-        pg.keyboard.press('End'); pg.wait_for_timeout(300); n = pg.evaluate("document.querySelectorAll('.slide').length")
+        if n >= 5:
+            pg.evaluate(BURST, [40, 30]); pg.wait_for_timeout(450); ok(st()['cur'] == 2, L + ' second burst -> slide 3')
+            pg.evaluate(BURST, [100, 1]); pg.wait_for_timeout(450); ok(st()['cur'] == 3, L + ' one mouse notch -> slide 4')
+            pg.evaluate(BURST, [-40, 30]); pg.wait_for_timeout(450); ok(st()['cur'] == 2, L + ' burst up -> slide 3')
+            pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(300); ok(st()['cur'] == 3, L + ' ArrowRight -> slide 4')
+            pg.keyboard.press('ArrowLeft'); pg.wait_for_timeout(300); ok(st()['cur'] == 2, L + ' ArrowLeft -> slide 3')
+        else:  # a short deck: one gesture each way is all there is room to test
+            pg.evaluate(BURST, [-40, 30]); pg.wait_for_timeout(450); ok(st()['cur'] == 0, L + ' burst up -> slide 1')
+            pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(300); ok(st()['cur'] == 1, L + ' ArrowRight -> slide 2')
+        pg.keyboard.press('End'); pg.wait_for_timeout(300)
         ok(st()['cur'] == n - 1, L + ' End -> last slide')
         pg.keyboard.press('Home'); pg.wait_for_timeout(1200)
         s = st(); ok(s['nact'] == 1 and s['scroll'] == 0, L + f' exactly one active slide, page not scrolled ({s})')

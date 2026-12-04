@@ -1,7 +1,7 @@
 {
   "name": "swoosh-that-deck",
   "description": "A motion kit for HTML slide decks: slides that swoosh in, letters that rise out of a mask, highlights that sweep in behind words, numbers that count up, lines that draw themselves with glowing dots travelling along them, auto-cycling tabs and accordions, and quiet looping decorations. One gesture moves exactly one slide. Three themes (ember, neon, mono), a one-file bundler for forwarding, reduced motion, and deck checks that can fail.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "Huiyan Wan"
   },

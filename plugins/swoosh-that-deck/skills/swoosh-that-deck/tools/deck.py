@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """swoosh-that-deck deck tool.
 
-  deck.py new <folder> [--theme ember|neon|mono]   copy the starter deck + kit into <folder>
+  deck.py new <folder> [--theme ember|neon|mono]        a blank two-slide deck + the kit, for your own layout
+  deck.py catalogue <folder> [--theme ember|neon|mono]  the 13-slide catalogue: every motion working, to watch and copy from
   deck.py bundle <deck.html> [out.html]     inline motion.css, motion.js and every local image as base64
                                              -> one self-contained file to forward (default: <deck>.single.html)
 """
@@ -11,14 +12,14 @@ from pathlib import Path
 SKILL = Path(__file__).resolve().parent.parent
 
 
-def new(folder: Path, theme: str):
+def new(folder: Path, theme: str, source: str = 'shell.html'):
     if theme not in ('ember', 'neon', 'mono'):
         sys.exit(f'unknown theme {theme!r}: use ember, neon or mono')
     folder.mkdir(parents=True, exist_ok=True)
     (folder / 'kit').mkdir(exist_ok=True)
     for f in ('motion.css', 'motion.js'):
         shutil.copy(SKILL / 'kit' / f, folder / 'kit' / f)
-    html = (SKILL / 'kit' / 'template.html').read_text()
+    html = (SKILL / 'kit' / source).read_text()
     html = html.replace('data-theme="ember"', f'data-theme="{theme}"', 1)
     out = folder / 'deck.html'
     if out.exists():
@@ -66,8 +67,9 @@ def bundle(deck: Path, out: Path):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if len(a) >= 2 and a[0] == 'new':
-        new(Path(a[1]), a[a.index('--theme') + 1] if '--theme' in a else 'ember')
+    if len(a) >= 2 and a[0] in ('new', 'catalogue'):
+        new(Path(a[1]), a[a.index('--theme') + 1] if '--theme' in a else 'ember',
+            'shell.html' if a[0] == 'new' else 'catalogue.html')
     elif len(a) >= 2 and a[0] == 'bundle':
         d = Path(a[1])
         bundle(d, Path(a[2]) if len(a) > 2 else d.with_name(d.stem + '.single.html'))

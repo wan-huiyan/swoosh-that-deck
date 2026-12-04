@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fernhouse · year one</title>
+<title>swoosh-that-deck · motion catalogue</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -381,13 +381,17 @@ b,strong{font-weight:700}
 body:hover .nav{opacity:.85}
 .nav button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(8px)}
 
+/* replay (R): contents jump back to their start state without transitioning */
+.slide.noanim *{transition:none!important}
+
 /* ======================= REDUCED MOTION ======================= */
 /* CSS side; motion.js also skips counters, line drawing, travelling dots and auto-cycling */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}}
 
 </style>
 <style>
-/* deck-specific layout only — motions and colours live in kit/motion.css */
+/* The motion catalogue: every motion in the kit working on a made-up deck, each slide's label (top right) names
+   the motions on it. Watch it and copy markup from it; don't use it as a template for a real deck. */
 .cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:absolute;left:140px;right:140px;bottom:150px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
 .ph{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font-size:46px;font-weight:700;color:#fff;background:linear-gradient(135deg,#2b2b2b,#555);box-shadow:0 0 0 3px rgba(255,255,255,.1)}
@@ -407,7 +411,7 @@ body:hover .nav{opacity:.85}
 <div id="viewport"><div id="stage">
 
 <!-- 01 · COVER — mesh + grain + breathing pills; letters rise; subtitle up; people pop in with a spring -->
-<section class="slide t-hero" data-section="Cover">
+<section class="slide t-hero" data-section="Letters rise · springs">
   <div class="mesh"><i></i><i></i><i></i><i></i></div><div class="grain"></div>
   <div class="pills a" data-a="up" style="--d:.8s;right:150px;top:150px;scale:.62;transform-origin:top right"><span></span><span></span><span></span><span></span></div>
   <div class="z" style="padding-top:80px">
@@ -423,7 +427,7 @@ body:hover .nav{opacity:.85}
 </section>
 
 <!-- 02 · AGENDA — rail grows down, icons pop, lines draw to each item, titles wipe in; then one item at a time lights up -->
-<section class="slide t-dark grid-bg" data-section="Agenda">
+<section class="slide t-dark grid-bg" data-section="Lines draw · walking highlight">
   <p class="eyebrow acc a" data-a="up" style="position:absolute;left:140px;top:150px">Agenda</p>
   <div class="ag-rail"></div>
   <div class="spot nobar" data-cycle data-every="1800" data-wait="2600" data-hover>
@@ -443,7 +447,7 @@ body:hover .nav{opacity:.85}
 </section>
 
 <!-- 03 · CHAPTER — iris wipe in (data-wipe); pixel squares spring in; outlined number fills from the bottom -->
-<section class="slide t-dark" data-section="01 · What we grew" data-wipe>
+<section class="slide t-dark" data-section="Iris wipe · number fills" data-wipe>
   <div class="pix" style="left:140px;top:200px;grid-template-columns:repeat(4,70px);grid-auto-rows:70px">
     <i style="--d:.2s"></i><i class="e"></i><i class="o" style="--d:.45s"></i><i class="e"></i>
     <i class="e"></i><i style="--d:.35s"></i><i style="--d:.5s"></i><i class="e"></i>
@@ -457,7 +461,7 @@ body:hover .nav{opacity:.85}
 </section>
 
 <!-- 04 · STATEMENT — words rise one by one; highlight wipes in; four cards slide up in sequence -->
-<section class="slide t-white" data-section="01 · Why us">
+<section class="slide t-white" data-section="Words rise · highlight · stagger">
   <p class="eyebrow acc a" data-a="up">Why people come back</p>
   <h2 class="h-l kt words" style="--d:.15s;max-width:1640px;margin-top:30px;font-size:74px;line-height:1.02">We grow, pot and deliver houseplants, so a small flat becomes <span class="hlbox" style="--d:1.4s">somewhere you want to be.</span></h2>
   <div class="cards4" data-stagger="1.6,0.15">
@@ -469,7 +473,7 @@ body:hover .nav{opacity:.85}
 </section>
 
 <!-- 05 · NUMBERS — headline letters rise; three stats count up with an ease-out -->
-<section class="slide t-light" data-section="01 · In numbers">
+<section class="slide t-light" data-section="Count-up">
   <p class="eyebrow acc a" data-a="up">In numbers</p>
   <h2 class="h-l kt" style="--d:.15s;margin-top:30px">Year one in <em>numbers</em></h2>
   <div class="nums">
@@ -480,7 +484,7 @@ body:hover .nav{opacity:.85}
 </section>
 
 <!-- 06 · SYSTEM — sources fade in, wires draw, dots travel the wires forever; hub orbits; outputs slide in -->
-<section class="slide t-dark grid-bg" data-section="01 · How it fits together">
+<section class="slide t-dark grid-bg" data-section="Lines draw · travelling dots">
   <h2 class="h-m kt" style="--d:.1s">How a plant reaches <em>you</em></h2>
   <p class="body a" data-a="up" style="--d:.5s;margin-top:20px;max-width:1100px">Cuttings and local growers feed one potting bench, and every plant leaves by one of three routes.</p>
   <svg width="1920" height="1080" style="position:absolute;inset:0;z-index:1" fill="none">
@@ -502,7 +506,7 @@ body:hover .nav{opacity:.85}
 </section>
 
 <!-- 07 · PROCESS — rail draws left→right with a glowing dot riding its tip; steps rise; timeline nodes light one by one -->
-<section class="slide t-dark" data-section="02 · How we work">
+<section class="slide t-dark" data-section="Rail · timeline lights">
   <h2 class="h-m kt" style="--d:.1s">From cutting to <em>windowsill</em></h2>
   <div class="rail" style="margin-top:110px;--d:.5s"><b></b><i></i></div>
   <div class="steps" style="margin-top:-28px" data-stagger=".6,0.35">
@@ -520,7 +524,7 @@ body:hover .nav{opacity:.85}
 </section>
 
 <!-- 08 · DEADLINES — bars grow, hatched range extends, values fade in; day tiles spring in -->
-<section class="slide t-dark" data-section="02 · How long things take">
+<section class="slide t-dark" data-section="Bars grow · tiles spring">
   <h2 class="h-m kt" style="--d:.1s">How long things <em>take</em></h2>
   <p class="small a" data-a="up" style="--d:.4s;margin-top:14px">In days · hover a bar</p>
   <div class="row" style="margin-top:40px;gap:80px">
@@ -545,7 +549,7 @@ body:hover .nav{opacity:.85}
 </section>
 
 <!-- 09 · ACCORDION — active column widens, its body rises in, a timer bar fills; advances every 7 s, click to pause -->
-<section class="slide t-dark" data-section="02 · Care plans">
+<section class="slide t-dark" data-section="Accordion cycle">
   <h2 class="h-m kt" style="--d:.1s">Care <em>plans</em></h2>
   <p class="small a" data-a="up" style="--d:.4s;margin-top:14px">Click a column to pause</p>
   <div class="accord a" data-a="up" style="--d:.5s;margin-top:34px" data-cycle data-every="7000">
@@ -556,7 +560,7 @@ body:hover .nav{opacity:.85}
 </section>
 
 <!-- 10 · TABS — selector with a progress underline; panels cross-fade; advances every 5 s -->
-<section class="slide t-light" data-section="03 · What sold">
+<section class="slide t-light" data-section="Tabs with a timer">
   <h2 class="h-m kt" style="--d:.1s">Plants by <em>light</em></h2>
   <div class="row a" data-a="up" style="--d:.5s;margin-top:50px;gap:60px" data-cycle data-every="5000">
     <div class="seltabs" style="width:420px"><button data-tab>Bright window</button><button data-tab>Half shade</button><button data-tab>Dark corner</button></div>
@@ -569,7 +573,7 @@ body:hover .nav{opacity:.85}
 </section>
 
 <!-- 11 · TOOLS — two marquees run opposite ways -->
-<section class="slide t-white" data-section="03 · Best sellers">
+<section class="slide t-white" data-section="Marquee">
   <h2 class="h-m kt" style="--d:.1s">Best <em>sellers</em></h2>
   <div class="marquee a" data-a="fade" style="--d:.4s;margin-top:120px"><div class="track">
     <span class="chip">Monstera</span><span class="chip">Pothos</span><span class="chip">Calathea</span><span class="chip">Boston fern</span><span class="chip">Snake plant</span><span class="chip">ZZ plant</span>
@@ -583,7 +587,7 @@ body:hover .nav{opacity:.85}
 
 <!-- 12 · STATEMENT + STACK — blurred glow sharpens; eyebrow drops in; marker sweeps under words; frame wipes up;
      tilted column of outlined words scrolls and waves on the right; dashed line marches -->
-<section class="slide t-dark" data-section="03 · Customer stories">
+<section class="slide t-dark" data-section="Blur in · marker sweep · word stack">
   <div class="a" data-a="blur" style="--d:.1s;position:absolute;left:-200px;top:300px;width:900px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(var(--accent-rgb),.35),transparent 65%)"></div>
   <div class="ostack tilt a" data-a="fade" style="--d:.2s"><div class="colw">
     <span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span>
@@ -600,7 +604,7 @@ body:hover .nav{opacity:.85}
 </section>
 
 <!-- 13 · THANKS — iris wipe; endless column of outlined words scrolls up; sign-off letters rise -->
-<section class="slide t-hero" data-section="Thank you" data-wipe>
+<section class="slide t-hero" data-section="Iris wipe · word stack" data-wipe>
   <div class="mesh"><i></i><i></i><i></i><i></i></div><div class="grain"></div>
   <div class="ostack z"><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span></div>
   <div class="z" style="position:absolute;right:160px;bottom:170px;text-align:right">
@@ -745,6 +749,11 @@ function enter(s){
   s.classList.remove('in'); void s.offsetWidth;
   requestAnimationFrame(() => requestAnimationFrame(() => { s.classList.add('in'); runCounters(s); runDraw(s); enterFns.forEach(f => f(s)); }));
 }
+// replay: snap the slide's contents back to their start state with transitions off (otherwise they would
+// transition back out and in again within two frames, and barely move), then play the entrance again
+function replay(s){
+  s.classList.add('noanim'); s.classList.remove('in'); void s.offsetWidth; s.classList.remove('noanim'); enter(s);
+}
 function go(n, dir){
   if (n < 0 || n >= slides.length || n === cur) return;
   const prev = slides[cur], next = slides[n];
@@ -769,7 +778,7 @@ addEventListener('keydown', e => {
   else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
   else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
   else if (e.key.toLowerCase() === 'f') { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
-  else if (e.key.toLowerCase() === 'r') enter(slides[cur]); // replay this slide's entrance
+  else if (e.key.toLowerCase() === 'r') replay(slides[cur]); // replay this slide's entrance
 });
 // wheel / trackpad: events less than 300 ms apart are one gesture (momentum included) and move at most one slide
 let lastWheel = 0, used = false;

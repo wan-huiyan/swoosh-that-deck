@@ -124,6 +124,11 @@ function enter(s){
   s.classList.remove('in'); void s.offsetWidth;
   requestAnimationFrame(() => requestAnimationFrame(() => { s.classList.add('in'); runCounters(s); runDraw(s); enterFns.forEach(f => f(s)); }));
 }
+// replay: snap the slide's contents back to their start state with transitions off (otherwise they would
+// transition back out and in again within two frames, and barely move), then play the entrance again
+function replay(s){
+  s.classList.add('noanim'); s.classList.remove('in'); void s.offsetWidth; s.classList.remove('noanim'); enter(s);
+}
 function go(n, dir){
   if (n < 0 || n >= slides.length || n === cur) return;
   const prev = slides[cur], next = slides[n];
@@ -148,7 +153,7 @@ addEventListener('keydown', e => {
   else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
   else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
   else if (e.key.toLowerCase() === 'f') { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
-  else if (e.key.toLowerCase() === 'r') enter(slides[cur]); // replay this slide's entrance
+  else if (e.key.toLowerCase() === 'r') replay(slides[cur]); // replay this slide's entrance
 });
 // wheel / trackpad: events less than 300 ms apart are one gesture (momentum included) and move at most one slide
 let lastWheel = 0, used = false;

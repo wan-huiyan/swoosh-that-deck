@@ -1,10 +1,25 @@
 <h1 align="center">swoosh-that-deck 💨</h1>
-<p align="center"><em>A Claude Code skill that gives your HTML slide deck the motion of a hand-built one: slides that swoosh in, letters that rise, numbers that count up, lines that draw themselves.</em></p>
+<p align="center"><em>A Claude Code skill that gives your HTML slides motion that carries their point.</em></p>
 
-<p align="center">
-  <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/ember.html"><img src="docs/hero.gif" width="880" alt="The ember demo deck for a made-up plant shop: the cover's letters rise and three team badges pop in, the agenda draws its lines, a chapter number fills from the bottom, a terracotta highlight wipes in behind words, three numbers count up, and glowing dots travel along the wires of a diagram."/></a>
-  <br/><sub>The first six slides of the demo deck, as they play. <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/ember.html">Open it and press → yourself</a></sub>
-</p>
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/ember.html#5"><img src="docs/readme/swoosh.gif" width="100%" alt="A cream slide sinks and dims as the next slide rises in from the bottom; its three numbers count up to 1,240, 14 and 98.5%."/></a><br/><sub><b>Slides swoosh in</b>: the next one rises while this one sinks and dims</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/neon.html#1"><img src="docs/readme/letters.gif" width="100%" alt="On a green and blue cover, the title rises letter by letter out of a mask, the subtitle follows, then three round name badges spring in."/></a><br/><sub><b>Letters rise</b> out of a mask, then the faces spring in</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/ember.html#4"><img src="docs/readme/highlight.gif" width="100%" alt="A headline rises word by word, then a terracotta block wipes in behind its last phrase, and four cards rise one after another."/></a><br/><sub><b>The phrase that matters gets the highlight</b>, after the headline lands</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/mono.html#5"><img src="docs/readme/countup.gif" width="100%" alt="On a white slide with light titles, three figures count up from zero to 1,240, 14 and 98.5%."/></a><br/><sub><b>Numbers count up</b>, keeping units and thousands separators</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/neon.html#6"><img src="docs/readme/flow.gif" width="100%" alt="On a navy diagram, two sources slide in, wires draw themselves into a glowing hub, three outputs slide in, and dots keep travelling along the wires."/></a><br/><sub><b>Flows draw themselves</b>, then dots keep travelling along them</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/ember.html#7"><img src="docs/readme/timeline.gif" width="100%" alt="A rail grows left to right with a dot riding its tip past four numbered steps, then a timeline below lights its four dates one by one."/></a><br/><sub><b>Steps light up in order</b>: a rail grows, then a timeline</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/mono.html#8"><img src="docs/readme/bars.gif" width="100%" alt="On a black slide, seven violet bars grow from zero with hatched ranges extending after them, while a month of day tiles springs in."/></a><br/><sub><b>Bars grow from zero</b>; the month's tiles spring in</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/neon.html#3"><img src="docs/readme/iris.gif" width="100%" alt="A chapter slide opens as a circle from the centre, pixel squares spring in, and a huge outlined 01 fills with yellow from the bottom."/></a><br/><sub><b>Chapters open with an iris</b>; the big number fills from below</sub></td>
+</tr>
+</table>
+<p align="center"><sub>Each clip is the kit running on a made-up deck, in its three colour themes. Click one to open that slide live and press R to replay it.</sub></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/wan-huiyan/swoosh-that-deck" alt="license"/></a>
@@ -12,12 +27,49 @@
   <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/Claude_Code-skill-orange" alt="Claude Code skill"/></a>
 </p>
 
-> **Ask Claude for a deck and the motion comes as plain classes on plain HTML: `class="a" data-a="up"` to rise in,
-> `class="kt"` for letters that rise out of a mask, `class="count" data-to="98.5"` to count up. One gesture moves
-> exactly one slide, people who asked for less motion get the finished slide, and the whole deck bundles into one
-> file you can email.**
+> **You design the slides; swoosh-that-deck gives Claude the motion that makes each one land: the number counts
+> up, the flow draws itself, the phrase that matters gets its highlight, and nothing moves just to move.**
 
-<p align="center"><b><a href="#-install">Install</a></b> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/">Try the three themes live</a></p>
+<p align="center"><b><a href="#-install">Install</a></b> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/">Open the motion catalogue</a></p>
+
+## 🎯 Motion chosen by what the slide says
+
+Most deck animation is decoration: everything flies in from the left because it can. Here the motion comes from the
+slide's point. Claude reads what each slide is saying and picks from this table:
+
+| The slide's point is… | What moves |
+|---|---|
+| one number | it counts up from zero, keeping its sign, unit and separators |
+| one phrase | a highlight wipes in behind it, or a marker sweeps under it, after the headline lands |
+| things flowing from A to B | the lines draw themselves, then dots keep travelling along them |
+| a sequence of steps or dates | a rail grows left to right; the timeline lights one node at a time |
+| sizes or durations | bars grow from zero, and a hatched range extends after |
+| a set of equal items | they rise one after another, in reading order |
+| several options | an accordion, tabs with a timer underline, or a highlight walking a list, one at a time |
+| a new chapter | an iris opens from the centre; a big outlined number fills from the bottom |
+| a dense table or a lot of text | almost nothing: the block fades in once |
+
+Each of these is a class or an attribute on plain HTML (`class="count" data-to="1240"`, `<path class="draw" data-dot>`),
+so the slides stay yours: your layout, your words, your pictures.
+
+## 🎼 Five rules that make it feel produced
+
+1. **One order on every slide:** eyebrow, headline, supporting line, main visual, details, then any slow loops.
+2. **Done by about 3 seconds.** Past that, the room is waiting for the slide instead of reading it.
+3. **Two easing curves, not ten:** a fast-out, long-settle curve for movement, a slow-fast-slow one for wipes and
+   lines, and a spring only for things that pop.
+4. **Loops are quiet and slow** (5 to 26 seconds), and only on covers, chapters, closes and diagrams.
+5. **One hero motion per slide.** A slide whose numbers count up doesn't also need a ribbon scrolling past.
+
+## 🕹️ What's underneath
+
+| | |
+|---|---|
+| 🖱️ **One gesture, one slide** | A trackpad flick, a mouse-wheel notch, an arrow key or a swipe moves exactly one slide, never three. `R` replays a slide's entrance, `F` goes fullscreen. |
+| 🫥 **Reduced motion** | Viewers who asked their system for less motion get each slide finished: numbers at their final value, lines drawn, no travelling dots, nothing cycling. |
+| 📦 **One file to send** | `deck.py bundle` inlines the CSS, the script and every image, so the deck survives being emailed or dropped in a chat. |
+| 🎨 **Motion follows your colours** | Every colour, weight and glow is a token. Three palettes are included (`ember`, `neon`, `mono`, as in the clips above); your brand is one copied block of variables. |
+| 📐 **A fixed stage** | Slides are drawn on a 1920×1080 stage that scales to any window with even bars, so nothing reflows between your laptop and the projector. |
 
 ## 🚀 Install
 
@@ -34,88 +86,63 @@ cp -r /tmp/swoosh-that-deck/plugins/swoosh-that-deck/skills/swoosh-that-deck ~/.
 ```
 </details>
 
-Then ask Claude something like:
+## 💬 Using it
 
-> *"Make an HTML deck from these notes, with the swoosh-that-deck motion, in the neon theme."*
-> *"Add count-ups and a self-drawing diagram to slide 6 of my deck."*
+> *"Add swoosh motion to my deck at `talk/deck.html`."*
+> *"Turn these notes into an HTML deck. Design the slides first, then add the motion."*
+> *"Slide 6 is about how orders flow to the warehouse. Make the flow draw itself."*
 
-## 🎬 What moves
-
-| | Motion | How you ask for it |
-|---|---|---|
-| 💨 | **Slide changes** that rise in from the bottom while the old slide sinks and dims; an iris wipe for chapter dividers | automatic; `data-wipe` on a slide for the iris |
-| 🔤 | **Letters that rise** out of a mask with a small tilt, one by one or word by word | `class="kt"` / `class="kt words"` |
-| 🖍️ | **Highlights** that wipe in behind words, or a marker stroke that sweeps under them | `class="hlbox"` / `class="hl"` |
-| 🔢 | **Numbers that count up**, keeping prefixes, suffixes and thousands separators | `<span class="count" data-to="1240" data-sep>` |
-| ✏️ | **Lines that draw themselves**, with an optional glowing dot that keeps travelling along them | `<path class="draw" data-dot>` |
-| 🪜 | **10 entrance styles** (rise, slide, scale, spring, wipe, blur-to-sharp, fade) with one stagger attribute for a whole row | `class="a" data-a="pop"`, `data-stagger="1.6,0.15"` |
-| 🔁 | **Auto-cycling sets**: an accordion, a tab selector with a timer underline, a highlight that walks an agenda | `data-cycle data-every="5000"` |
-| 🌫️ | **20 components with motion built in**: drifting colour mesh, bar charts that grow, timelines that light up, a hub with orbit rings, endless chip ribbons, a scrolling stack of outlined words | see `SKILL.md` |
-
-Every slide in the demo uses a different mix, so the demo deck is also the catalogue.
-
-## 🎨 Three themes, one attribute
-
-<p align="center"><img src="docs/themes.png" width="880" alt="The same three slides (cover, a statement with a highlight and four cards, and a diagram) in ember: warm charcoal and terracotta; neon: navy, green and yellow with glows; and mono: black and white with light titles and one violet accent."/></p>
-
-`<body data-theme="ember">`, `"neon"` or `"mono"`. Every colour, font weight and glow is a token, so your own brand is
-one copied block of variables. The wordmark in the corner is text, or an `<img>` of your logo.
-
-## 🧭 How it works
-
-1. **Start from the demo.** `deck.py new my-deck --theme neon` copies a 13-slide deck that uses every motion. Claude
-   rewrites the slides for your content and deletes the ones you don't need.
-2. **Follow one rhythm.** Every slide plays in the same order: eyebrow, headline, supporting line, main visual,
-   details, then any slow loops. Entrances finish by about 3 seconds, and there are two easing curves, not ten.
-3. **Bundle to one file.** `deck.py bundle my-deck/deck.html` inlines the CSS, the script and every local image, so
-   the deck survives being emailed or dropped in a chat. Only the fonts load from Google Fonts.
-4. **Check it.** `check_deck.py` drives the deck in headless Chromium: bursts of trackpad scroll, a mouse-wheel notch,
-   arrow keys and swipes must each move exactly one slide, and with reduced motion on, every element must be visible
-   with its final number. `film.py` saves a strip of frames per slide so you can see the entrance, not only trust it.
+For a new deck, Claude starts from a blank page with the stage and script wired up (`deck.py new`), not from a
+finished deck with the words swapped. The [motion catalogue](https://wan-huiyan.github.io/swoosh-that-deck/) is
+there to watch every motion working and copy its markup; each of its slides is labelled with the motions on it.
 
 ## ✅ Checks that can fail
 
 ```bash
-bash scripts/check.sh            # offline: manifests, tools, bundling in all 3 themes, demos up to date
+bash scripts/check.sh            # offline: manifests, tools, bundling, catalogues up to date
 BROWSER=1 bash scripts/check.sh  # + the deck checks in headless Chromium (CI runs this one)
 ```
 
-The published demos are rebuilt from the kit on every check and compared byte for byte, so a kit change that isn't
-in the demos fails CI.
+The deck check scrolls, flicks, presses keys and swipes, and fails if any gesture moves more or less than one
+slide. Then it turns reduced motion on and fails if any element is hidden or any number short of its final value.
+`film.py` saves a strip of frames per slide, because a passing check doesn't prove a slide looks right.
 
 ## ⚠️ Limitations
 
-- **HTML only.** No PowerPoint or Google Slides export; the motion is CSS and a small script.
-- **A fixed 1920×1080 stage.** The slide scales to the window with black bars; it is not a responsive web page.
-  On a phone it works, but small text gets small.
-- **Fonts load from Google Fonts**, so a deck opened offline falls back to system fonts. The `mono` theme uses
-  Helvetica Neue, which Windows replaces with Arial (no light weight).
-- **Not for one long explainer.** For a captioned, step-by-step animation of a mechanism inside one slide, use
+- **HTML only.** No PowerPoint or Google Slides; the motion is CSS and a small script.
+- **Slides live on a fixed stage.** A deck built as a scrolling web page has to be moved onto the 1920×1080 stage
+  first. On a phone it works, but small text gets small.
+- **Fonts load from Google Fonts**, so a deck opened offline falls back to system fonts. `mono` uses Helvetica
+  Neue, which Windows swaps for Arial (no light weight).
+- **One explainer, step by step, inside a slide** is a different job: use
   [wiggle-that-diagram](https://github.com/wan-huiyan/wiggle-that-diagram).
-- **Motion needs restraint.** The skill tells Claude to keep one hero motion per slide and loops off dense content,
-  but it can't stop you adding a marquee to every slide.
+- **Restraint is a rule, not a lock.** The skill tells Claude one hero motion per slide, but it can't stop a person
+  adding a marquee to every slide.
 
 ## 🧰 Dependencies
 
 | | Needed for | Without it |
 |---|---|---|
-| Python 3 | `deck.py new` and `deck.py bundle` | Copy `kit/` and `template.html` by hand |
+| Python 3 | `deck.py new`, `catalogue`, `bundle` | Copy `kit/` and `shell.html` by hand |
 | [Playwright](https://playwright.dev/python/) + Chromium | `check_deck.py`, `film.py` | The deck works; you just can't run the checks |
-| Pillow | `film.py` frame strips | Skip the strips and watch the deck yourself |
+| Pillow | `film.py` frame strips | Watch the deck yourself instead |
 
 ## 🔗 Related
 
 - [**wiggle-that-diagram**](https://github.com/wan-huiyan/wiggle-that-diagram): a captioned explainer animation to drop inside one slide.
-- [**cutify-this**](https://github.com/wan-huiyan/cutify-this): its `inspire-that-deck` skill has ideas for a cute deck (tape, polaroids, a pixel mascot).
+- [**cutify-this**](https://github.com/wan-huiyan/cutify-this): its `inspire-that-deck` skill has ideas for a cute deck.
 
 ## 🙏 Credits
 
 The motion vocabulary was learned by studying a hand-built HTML pitch deck made by colleagues, and rebuilt here as
-reusable classes. The demo shop, people and numbers are made up.
+reusable classes. The plant shop in the catalogue, its people and its numbers are made up.
 
 ## 📜 Version history
 
-- **1.0.0** (Dec 2026): first public release. Three themes, the 13-slide demo, `deck.py`, `check_deck.py`, `film.py`.
+- **1.1.0** (Dec 2026): motion first. `deck.py new` gives a blank deck to design on; the old demo is now the motion
+  catalogue (`deck.py catalogue`), with each slide labelled by its motions. `R` now really replays an entrance
+  (before, most elements barely moved). The deck check handles decks shorter than five slides.
+- **1.0.0** (Dec 2026): first public release.
 
 ## License
 

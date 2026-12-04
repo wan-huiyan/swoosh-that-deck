@@ -37,21 +37,27 @@ PY
 check "manifests agree (name, version, source path)" versions
 
 new_and_bundle() { local th rc=0
+  "$PY" $S/tools/deck.py new "$TMP/blank" --theme neon >/dev/null || return 1
+  grep -q 'data-theme="neon"' "$TMP/blank/deck.html" || { echo "blank deck: theme not set"; return 1; }
+  [ "$(grep -c '<section class="slide' "$TMP/blank/deck.html")" = 2 ] || { echo "blank deck should have 2 slides"; return 1; }
+  out=$("$PY" $S/tools/deck.py bundle "$TMP/blank/deck.html") || return 1
+  case $out in *"unresolved local refs: none"*) ;; *) echo "$out"; rc=1;; esac
   for th in ember neon mono; do
-    "$PY" $S/tools/deck.py new "$TMP/$th" --theme $th >/dev/null || return 1
+    "$PY" $S/tools/deck.py catalogue "$TMP/$th" --theme $th >/dev/null || return 1
     grep -q "data-theme=\"$th\"" "$TMP/$th/deck.html" || { echo "$th: theme not set"; return 1; }
     out=$("$PY" $S/tools/deck.py bundle "$TMP/$th/deck.html") || return 1
     case $out in *"unresolved local refs: none"*) ;; *) echo "$out"; rc=1;; esac
   done; return $rc; }
-check "deck.py new + bundle in all 3 themes, nothing left unresolved" new_and_bundle
+check "deck.py new (blank) and catalogue in all 3 themes bundle with nothing unresolved" new_and_bundle
 
-demos_fresh() { local th; for th in ember neon mono; do cmp -s "$TMP/$th/deck.single.html" docs/demo/$th.html || { echo "docs/demo/$th.html is stale: rebuild it with deck.py new + bundle"; return 1; }; done; }
-check "published demos match a fresh build byte for byte" demos_fresh
+demos_fresh() { local th; for th in ember neon mono; do cmp -s "$TMP/$th/deck.single.html" docs/demo/$th.html || { echo "docs/demo/$th.html is stale: rebuild it with deck.py catalogue + bundle"; return 1; }; done; }
+check "published catalogues match a fresh build byte for byte" demos_fresh
 
 every_theme_defined() { local th; for th in ember neon mono; do grep -q "\[data-theme=\"$th\"\]{" $S/kit/motion.css || { echo "no token block for $th"; return 1; }; done; }
 check "motion.css defines a token block for every theme" every_theme_defined
 
 if [ "${BROWSER:-0}" = 1 ]; then
+  check "deck checks in Chromium: blank deck" "$PY" $S/tools/check_deck.py "$TMP/blank/deck.single.html"
   for th in ember neon mono; do
     check "deck checks in Chromium: $th (one gesture = one slide, reduced motion)" "$PY" $S/tools/check_deck.py "$TMP/$th/deck.single.html"
   done

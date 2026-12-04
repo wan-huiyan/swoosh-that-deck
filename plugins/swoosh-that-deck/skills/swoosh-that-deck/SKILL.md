@@ -1,35 +1,60 @@
 ---
 name: swoosh-that-deck
-version: "1.0.0"
+version: "1.1.0"
 description: >-
-  Motion kit for animated HTML slide decks: slide changes that swoosh in, letters that rise,
-  highlights that sweep, numbers that count up, lines that draw themselves with travelling dots,
-  auto-cycling tabs and accordions, quiet looping decorations, and one gesture = one slide.
-  Three themes (ember, neon, mono), one-file bundling, and checks that can fail. Use to build an
-  HTML deck with motion or add these motions to one. PowerPoint is not covered; one captioned
-  explainer animation inside a slide is wiggle-that-diagram.
+  Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
+  draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh
+  in, letters rise, and one gesture moves one slide. You design the slides; this adds the motion
+  (classes and attributes on plain HTML) with choreography rules, reduced motion, one-file bundling
+  and checks that can fail. Use to add motion to an HTML deck or build one with motion. PowerPoint is
+  not covered; one captioned explainer animation inside a slide is wiggle-that-diagram.
 metadata:
   short-description: Motion for HTML slide decks
 ---
 
 # swoosh-that-deck
 
-A motion kit for HTML slide decks. The motions that make a deck feel produced (slides that swoosh in, letters
-that rise, numbers that count up, lines that draw themselves) are classes and attributes you put on plain HTML.
-Colours are role tokens, so one attribute switches the theme.
+Motion for HTML slide decks. The slides are yours: their layout, their words, their pictures. This skill adds
+the motion that makes a deck feel produced, as classes and attributes on plain HTML, and the rules for using it
+so that every movement carries a point and nothing moves just to move.
 
-**What this skill owns:** how things move. If you also use a skill for slide copy or layout, let it plan the
-slides and build them on this kit. Keep cards opaque and the accent colour small (under ~5% of a slide).
+**Not a template.** Don't start from the catalogue deck and swap its words. Design each slide for its content
+first, then pick motion for it with the table below. The catalogue (`kit/catalogue.html`) exists to watch every
+motion working and copy the markup, the way you'd flip through a swatch book.
 
-## Start a deck
+## Pick the motion by what the slide says
+
+| The slide's point is… | Motion | Markup |
+|---|---|---|
+| one number ("1,240 plants", "+4.5%") | it counts up from zero, keeping its sign, unit and separators | `<span class="count" data-to="1240" data-sep>` |
+| one phrase that matters most | a highlight wipes in behind it, or a marker sweeps under it | `class="hlbox"` / `class="hl"` with a `--d` after the headline |
+| a headline the room should read first | letters (or words, for long lines) rise out of a mask | `class="kt"` / `class="kt words"` |
+| things flowing from A to B | the lines draw themselves, then dots keep travelling along them | `<path class="draw" data-dot>`; `class="flowdash"` for a marching dash |
+| a sequence of steps or dates | a rail grows left to right; timeline nodes light one by one | `.rail`, `.tl` with `data-stagger` |
+| comparing sizes or durations | bars grow from zero, a hatched range extends after | `.bars` rows |
+| a set of equal items | they rise in one after another, left to right | `class="a" data-a="up"` + `data-stagger="1.6,0.15"` on the row |
+| several options, one at a time | an accordion, tabs with a timer underline, or a highlight walking a list | `data-cycle data-every="5000"` |
+| a new chapter | an iris opens from the centre; a big outlined number fills from the bottom | `data-wipe` on the slide, `.secnum` |
+| a dense table or a lot of text | almost nothing: one fade-in for the block | `class="a" data-a="fade"` |
+
+If a slide's point isn't in the table, the default is a plain rise (`data-a="up"`) in reading order. One hero
+motion per slide; the rest is the quiet entrance (see Choreography).
+
+## Add the kit to a deck
 
 `<skill>` below is this skill's folder (e.g. `~/.claude/skills/swoosh-that-deck`).
 
 ```bash
-python3 <skill>/tools/deck.py new <folder> [--theme ember|neon|mono]
+python3 <skill>/tools/deck.py new <folder> [--theme ember|neon|mono]        # a blank two-slide deck + kit/
+python3 <skill>/tools/deck.py catalogue <folder> [--theme ember|neon|mono]  # every motion working, to copy from
 ```
-This writes `<folder>/deck.html` (a 13-slide demo, a made-up plant shop's year, that uses every motion — edit or
-delete slides) and `<folder>/kit/` (motion.css, motion.js). Write slides in `deck.html`; never edit the kit per deck.
+`new` writes `<folder>/deck.html` (a cover and one empty slide, with the stage, chrome and script wired up) and
+`<folder>/kit/` (motion.css, motion.js). Build your slides in `deck.html`; never edit the kit per deck.
+
+**An existing HTML deck:** the kit needs each slide as `<section class="slide …">` inside
+`<div id="viewport"><div id="stage">`, drawn on a fixed 1920×1080 stage (absolute px are fine), plus the
+`#chrome` block and `<script src="kit/motion.js">` at the end; copy those from `kit/shell.html`. A deck built as a
+scrolling web page has to be moved onto the stage first.
 
 Deliver as **one file** (decks get forwarded):
 ```bash
@@ -38,7 +63,7 @@ python3 <skill>/tools/deck.py bundle <folder>/deck.html
 → `deck.single.html` with CSS, JS and every local image (including CSS `url(...)`) inlined as base64. It
 lists anything it could not inline. Fonts still load from Google Fonts.
 
-## Themes — `<body data-theme="…">`
+## Themes — `<body data-theme="…">` (colour tokens, so motion follows your palette)
 
 | | `ember` (default) | `neon` | `mono` |
 |---|---|---|---|
