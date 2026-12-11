@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """swoosh-that-deck deck tool.
 
-  deck.py new <folder> [--theme ember|neon|mono]        a blank two-slide deck + the kit, for your own layout
-  deck.py catalogue <folder> [--theme ember|neon|mono]  the 13-slide catalogue: every motion working, to watch and copy from
+  deck.py new <folder> [--theme ember|neon|mono|cream]        a blank two-slide deck + the kit, for your own layout
+  deck.py catalogue <folder> [--theme ember|neon|mono|cream]  the 14-slide catalogue: every motion working, to watch and copy from
   deck.py bundle <deck.html> [out.html]     inline motion.css, motion.js and every local image as base64
                                              -> one self-contained file to forward (default: <deck>.single.html)
 """
@@ -10,17 +10,27 @@ import base64, mimetypes, re, shutil, sys
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
+THEMES = ('ember', 'neon', 'mono', 'cream')
+GOOGLE_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+                '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">')
+# cream's type (Cabinet Grotesk titles, Satoshi text) comes from Fontshare, and its wordmark carries the pixel mascot
+CREAM_FONTS = ('<link rel="preconnect" href="https://api.fontshare.com" crossorigin>\n'
+               '<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">')
 
 
 def new(folder: Path, theme: str, source: str = 'shell.html'):
-    if theme not in ('ember', 'neon', 'mono'):
-        sys.exit(f'unknown theme {theme!r}: use ember, neon or mono')
+    if theme not in THEMES:
+        sys.exit(f'unknown theme {theme!r}: use ' + ', '.join(THEMES))
     folder.mkdir(parents=True, exist_ok=True)
     (folder / 'kit').mkdir(exist_ok=True)
     for f in ('motion.css', 'motion.js'):
         shutil.copy(SKILL / 'kit' / f, folder / 'kit' / f)
     html = (SKILL / 'kit' / source).read_text()
     html = html.replace('data-theme="ember"', f'data-theme="{theme}"', 1)
+    if theme == 'cream':
+        assert GOOGLE_FONTS in html, 'font links in the kit page changed: update GOOGLE_FONTS in deck.py'
+        html = html.replace(GOOGLE_FONTS, CREAM_FONTS, 1)
+        html = html.replace('<div id="wordmark">', '<div id="wordmark"><svg class="mascot" aria-hidden="true"><use href="#m-happy"/></svg>', 1)
     out = folder / 'deck.html'
     if out.exists():
         sys.exit(f'{out} exists; not overwriting')

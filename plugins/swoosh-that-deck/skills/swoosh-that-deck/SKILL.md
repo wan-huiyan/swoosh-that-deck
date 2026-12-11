@@ -1,12 +1,13 @@
 ---
 name: swoosh-that-deck
-version: "1.1.1"
+version: "1.2.0"
 description: >-
   Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
   draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh
   in, letters rise, and one gesture moves one slide. You design the slides; this adds the motion
   (classes and attributes on plain HTML) with choreography rules, reduced motion, one-file bundling
-  and checks that can fail. Use to add motion to an HTML deck or build one with motion. PowerPoint is
+  and checks that can fail. Four themes, one (cream) with a light / dark switch and a pixel mascot that
+  says a slide's point. Use to add motion to an HTML deck or build one with motion. PowerPoint is
   not covered; one captioned explainer animation inside a slide is wiggle-that-diagram.
 metadata:
   short-description: Motion for HTML slide decks
@@ -36,6 +37,8 @@ motion working and copy the markup, the way you'd flip through a swatch book.
 | several options, one at a time | an accordion, tabs with a timer underline, or a highlight walking a list | `data-cycle data-every="5000"` |
 | a new chapter | an iris opens from the centre; a big outlined number fills from the bottom | `data-wipe` on the slide, `.secnum` |
 | a dense table or a lot of text | almost nothing: one fade-in for the block | `class="a" data-a="fade"` |
+| one plain-spoken line, the slide's point in a few words | the pixel mascot springs up and a speech bubble rises after | `<div class="says"><svg class="mascot"><use href="#m-happy"/></svg><div class="bubble">…</div></div>` |
+| a headline about something you can picture | a tiny drawing in a pill rides inside the headline and rises with its word | `<span class="pp"><svg>…</svg></span>` inside the `.kt` |
 
 If a slide's point isn't in the table, the default is a plain rise (`data-a="up"`) in reading order. One hero
 motion per slide; the rest is the quiet entrance (see Choreography).
@@ -45,8 +48,8 @@ motion per slide; the rest is the quiet entrance (see Choreography).
 `<skill>` below is this skill's folder (e.g. `~/.claude/skills/swoosh-that-deck`).
 
 ```bash
-python3 <skill>/tools/deck.py new <folder> [--theme ember|neon|mono]        # a blank two-slide deck + kit/
-python3 <skill>/tools/deck.py catalogue <folder> [--theme ember|neon|mono]  # every motion working, to copy from
+python3 <skill>/tools/deck.py new <folder> [--theme ember|neon|mono|cream]        # a blank two-slide deck + kit/
+python3 <skill>/tools/deck.py catalogue <folder> [--theme ember|neon|mono|cream]  # every motion working, to copy from
 ```
 `new` writes `<folder>/deck.html` (a cover and one empty slide, with the stage, chrome and script wired up) and
 `<folder>/kit/` (motion.css, motion.js). Build your slides in `deck.html`; never edit the kit per deck.
@@ -61,23 +64,32 @@ Deliver as **one file** (decks get forwarded):
 python3 <skill>/tools/deck.py bundle <folder>/deck.html
 ```
 → `deck.single.html` with CSS, JS and every local image (including CSS `url(...)`) inlined as base64. It
-lists anything it could not inline. Fonts still load from Google Fonts.
+lists anything it could not inline. Fonts still load from Google Fonts (`cream`: from Fontshare; `deck.py` swaps the
+link for you).
 
 ## Themes — `<body data-theme="…">` (colour tokens, so motion follows your palette)
 
-| | `ember` (default) | `neon` | `mono` |
-|---|---|---|---|
-| Colours | warm charcoal `#14110f`, card `#1e1916`, terracotta `#d96a5b`, sand, rose `#ff245b` as progress tip only | navy `#060A14`, green `#1FD17A`, yellow `#FFD23F`, cream | black, charcoal `#1E1E1E`, white, violet `#7C5CFF` |
-| Big titles | Inter Tight 800 | Inter Tight 800 | Helvetica Neue **Light 300** |
-| Accent words (`<em>`) | Instrument Serif italic, terracotta | Instrument Serif italic, green | violet, same font |
-| `.hlbox` | `#b84f42` block wipes in behind the words | green block | violet words + underline sweep (the accent is never a fill) |
-| Glow | none — depth from surface steps | glows on dots, hub, rails | glows on dots, hub, rails |
-| Chrome | wordmark top-left, section top-right, counter + progress bottom | same as ember | wordmark bottom-left, section top-left, counter top-right |
+| | `ember` (default) | `neon` | `mono` | `cream` |
+|---|---|---|---|---|
+| Colours | warm charcoal `#14110f`, card `#1e1916`, terracotta `#d96a5b`, sand, rose `#ff245b` as progress tip only | navy `#060A14`, green `#1FD17A`, yellow `#FFD23F`, cream | black, charcoal `#1E1E1E`, white, violet `#7C5CFF` | cream `#f6efe8` light slides, dark brown `#14110f` dark slides, terracotta `#d96a5b`; white text on the accent uses `#b84f42` |
+| Big titles | Inter Tight 800 | Inter Tight 800 | Helvetica Neue **Light 300** | Cabinet Grotesk 800 over Satoshi text (Fontshare) |
+| Accent words (`<em>`) | Instrument Serif italic, terracotta | Instrument Serif italic, green | violet, same font | terracotta, same font |
+| `.hlbox` | `#b84f42` block wipes in behind the words | green block | violet words + underline sweep (the accent is never a fill) | `#b84f42` block, as ember |
+| Glow | none — depth from surface steps | glows on dots, hub, rails | glows on dots, hub, rails | none, as ember; cards are opaque surfaces |
+| Chrome | wordmark top-left, section top-right, counter + progress bottom | same as ember | wordmark bottom-left, section top-left, counter top-right | as ember, with the pixel mascot in the wordmark |
+| Light / dark | — | — | — | **T** or the ◐ button: the cream slides turn dark brown and back; dark slides stay dark. Follows the system until switched; the choice is kept in that browser. |
 
 The wordmark is `<div id="wordmark">Name<span>subtitle</span></div>`; put an `<img>` of your logo inside it
 instead if you have one (`deck.py bundle` inlines it). `mono` rules: the accent on 1–3 words per slide only, never
 a background; dark slides for cover, dividers and close. For your own brand, copy a `[data-theme=…]` token block
-in `motion.css`, rename it, and change the tokens only.
+in `motion.css`, rename it, and change the tokens only. A brand that wants light and dark: copy cream's block and
+its two dark-mode blocks (`--modes:1` turns the switch on).
+
+**cream, used well.** It is the friendliest theme, so the fun goes in the layout, the type and the drawings, and
+the words stay plain and the numbers exact. The mascot says at most one line per slide, and not on every slide;
+a picture pill appears once in a headline, not in every one. Give each light-slide surface the tokens
+(`var(--surface)`, `var(--surface-2)`, `var(--sunk)`, `var(--line-strong)`), never a fixed `#fff`, so it turns
+dark with the slide. Look at the deck in both modes before sending it.
 
 ## Slide shell
 
@@ -144,6 +156,9 @@ Delays: put `style="--d:.6s"` on the element. Everything plays when the slide be
 | `.marquee` (+ `.rev`) > `.track` | endless chip ribbon; duplicate the chips once inside the track |
 | `.ostack` | column of outlined words scrolling up forever, every 4th filled (close). `.ostack.tilt > .colw` = rotated, waving variant |
 | `.live` | pulsing "live" dot |
+| `.says` > `svg.mascot` + `.bubble` | the pixel mascot springs up (`--spring`, from `--d`), then the speech bubble rises .35s later. On a dark slide the bubble turns dark |
+| `svg.mascot` with `<use href="#m-happy">` (`#m-hmm`, `#m-wow`) | a little pixel calendar with three moods; motion.js adds the drawings when a deck uses one. Its outline follows the text colour, its top the accent (`--mascot-top` to change it) |
+| `.pp` | picture pill: a small drawing (any inline `<svg>`) in a soft accent pill, sized to the headline; inside `.kt` it rises as one word |
 | `<path class="flowdash">` | dashed line whose dashes march along it forever (1.4s loop) — "data is flowing" |
 | `.lift` | card lifts 8px with an accent shadow on hover |
 | `.drift` | slow float for screenshots |
@@ -170,7 +185,11 @@ optionally, `[data-panel]` items (matched by order). The active tab gets `.on` a
 
 - **One gesture = one slide:** wheel events less than 300ms apart are one gesture and move at
   most one slide; a 50px swipe moves one; arrows, PageUp/Down, Space, Enter, Home/End; `F` fullscreen; `R`
-  replays the current slide's entrance. Do not reintroduce a time lockout or free scroll.
+  replays the current slide's entrance; `T` switches light and dark in a theme with `--modes:1` (cream). Do not
+  reintroduce a time lockout or free scroll.
+- Space or Enter on a button or link you've tabbed to presses it and does not also move the deck, so a switch or
+  tab set inside a slide works from the keyboard. A mouse click on a button leaves no focus behind, so a presenter
+  who clicked one can still press Space to go on. Arrow keys always move the deck.
 - `window.__deck = {go(i), cur(), next(), prev(), onEnter(slide, fn), onLeave(slide, fn)}` — use `onEnter` for
   any custom slide script (dashboards, calculators) so it restarts on each visit and stops on leave.
 - Reduced motion: CSS collapses transitions; JS shows final counter values, skips line drawing and travelling
@@ -192,10 +211,15 @@ uv run --quiet --with playwright --with pillow python3 -I <skill>/tools/film.py 
   centred with even black bars. (CSS grid centring pushes the stage right and down once the window is smaller
   than the stage, so `fit()` centres by hand; keep it that way.)
 - `film.py`: one strip of 5 frames per listed slide in `frames/` — look at each strip; a check that passes does
-  not prove the slide looks right. Check one dark and one light slide per theme.
+  not prove the slide looks right. Check one dark and one light slide per theme, and a cream deck in both modes.
+- Text that fits by eye can still run into the counter and progress bar along the bottom (ember, neon, cream):
+  on each slide, the lowest element should end above the top of `#count`. Measure it in the browser rather than
+  judging from a thumbnail.
 - Windows: Helvetica Neue falls back to Arial, which has no Light weight, so `mono` titles show as Regular there.
   If a Windows audience matters, load a light web font (e.g. Inter 300) and set `--sans` on `[data-theme="mono"]`.
 - Decks for other people: plain language, no internal jargon; send the bundled single file.
+- Phones: a 1920×1080 stage on a phone held upright shows at about a fifth of its size. If people will read the
+  deck on a phone, send a scrolling page of the same content with it.
 
 ## Recipes (not in the kit — build per deck with `__deck.onEnter`)
 - **Agenda that docks into a side menu:** the agenda rail's icons morph (left/top/width/height transitions,

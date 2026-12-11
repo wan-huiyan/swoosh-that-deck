@@ -42,23 +42,28 @@ new_and_bundle() { local th rc=0
   [ "$(grep -c '<section class="slide' "$TMP/blank/deck.html")" = 2 ] || { echo "blank deck should have 2 slides"; return 1; }
   out=$("$PY" $S/tools/deck.py bundle "$TMP/blank/deck.html") || return 1
   case $out in *"unresolved local refs: none"*) ;; *) echo "$out"; rc=1;; esac
-  for th in ember neon mono; do
+  for th in ember neon mono cream; do
     "$PY" $S/tools/deck.py catalogue "$TMP/$th" --theme $th >/dev/null || return 1
     grep -q "data-theme=\"$th\"" "$TMP/$th/deck.html" || { echo "$th: theme not set"; return 1; }
     out=$("$PY" $S/tools/deck.py bundle "$TMP/$th/deck.html") || return 1
     case $out in *"unresolved local refs: none"*) ;; *) echo "$out"; rc=1;; esac
-  done; return $rc; }
-check "deck.py new (blank) and catalogue in all 3 themes bundle with nothing unresolved" new_and_bundle
+  done
+  # cream swaps in its own fonts (Fontshare) and puts the pixel mascot in the wordmark; the others keep Google Fonts
+  grep -q 'api.fontshare.com' "$TMP/cream/deck.html" && ! grep -q 'fonts.googleapis.com' "$TMP/cream/deck.html" || { echo "cream: fonts not swapped"; return 1; }
+  grep -q '<div id="wordmark"><svg class="mascot"' "$TMP/cream/deck.html" || { echo "cream: no mascot in the wordmark"; return 1; }
+  grep -q 'fonts.googleapis.com' "$TMP/ember/deck.html" && ! grep -q '<div id="wordmark"><svg' "$TMP/ember/deck.html" || { echo "ember: cream setup leaked into another theme"; return 1; }
+  return $rc; }
+check "deck.py new (blank) and catalogue in all 4 themes bundle with nothing unresolved" new_and_bundle
 
-demos_fresh() { local th; for th in ember neon mono; do cmp -s "$TMP/$th/deck.single.html" docs/demo/$th.html || { echo "docs/demo/$th.html is stale: rebuild it with deck.py catalogue + bundle"; return 1; }; done; }
+demos_fresh() { local th; for th in ember neon mono cream; do cmp -s "$TMP/$th/deck.single.html" docs/demo/$th.html || { echo "docs/demo/$th.html is stale: rebuild it with deck.py catalogue + bundle"; return 1; }; done; }
 check "published catalogues match a fresh build byte for byte" demos_fresh
 
-every_theme_defined() { local th; for th in ember neon mono; do grep -q "\[data-theme=\"$th\"\]{" $S/kit/motion.css || { echo "no token block for $th"; return 1; }; done; }
+every_theme_defined() { local th; for th in ember neon mono cream; do grep -q "\[data-theme=\"$th\"\]{" $S/kit/motion.css || { echo "no token block for $th"; return 1; }; done; }
 check "motion.css defines a token block for every theme" every_theme_defined
 
 if [ "${BROWSER:-0}" = 1 ]; then
   check "deck checks in Chromium: blank deck" "$PY" $S/tools/check_deck.py "$TMP/blank/deck.single.html"
-  for th in ember neon mono; do
+  for th in ember neon mono cream; do
     check "deck checks in Chromium: $th (one gesture = one slide, reduced motion)" "$PY" $S/tools/check_deck.py "$TMP/$th/deck.single.html"
   done
 fi

@@ -10,7 +10,8 @@
 /* swoosh-that-deck · motion.css
    Every colour is a role token, so one attribute restyles everything:
    <body data-theme="ember"> (default: warm charcoal + terracotta), "neon" (navy / green / yellow, glowing)
-   or "mono" (black / white / one violet accent, light titles). */
+   "mono" (black / white / one violet accent, light titles) or "cream" (warm cream + terracotta, friendly display
+   type, a pixel mascot, and a light / dark switch on T). */
 
 /* ======================= THEME TOKENS ======================= */
 :root, [data-theme="mono"]{
@@ -72,16 +73,61 @@
   --range:repeating-linear-gradient(135deg,rgba(212,181,158,.5) 0 6px,rgba(212,181,158,.15) 6px 12px);
 }
 /* ember: depth from surface steps, not glow; filled highlight uses the darker control colour */
-[data-theme="ember"] .hlbox::before{background:#b84f42}
-[data-theme="ember"] .dot{fill:#f2ebe6;filter:none}
-[data-theme="ember"] .hub{background:#1e1916;box-shadow:none;border-color:rgba(var(--accent-rgb),.6)}
-[data-theme="ember"] .node{background:#1e1916;border-color:rgba(242,235,230,.1)}
-[data-theme="ember"] .orb i::after{box-shadow:none}
-[data-theme="ember"] .orb b{background:#d96a5b;color:#fff}
-[data-theme="ember"] .tiles i.on{box-shadow:none}
-[data-theme="ember"] .rail i{box-shadow:0 0 0 6px rgba(var(--accent-rgb),.2)}
-[data-theme="ember"] .lift:hover{box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
-[data-theme="ember"] .spot path[data-panel].on{filter:none}
+[data-theme="ember"] .hlbox::before,[data-theme="cream"] .hlbox::before{background:#b84f42}
+[data-theme="ember"] .dot,[data-theme="cream"] .dot{fill:#f2ebe6;filter:none}
+[data-theme="ember"] .hub,[data-theme="cream"] .hub{background:#1e1916;box-shadow:none;border-color:rgba(var(--accent-rgb),.6)}
+[data-theme="ember"] .node,[data-theme="cream"] .node{background:#1e1916;border-color:rgba(242,235,230,.1)}
+[data-theme="ember"] .orb i::after,[data-theme="cream"] .orb i::after{box-shadow:none}
+[data-theme="ember"] .orb b,[data-theme="cream"] .orb b{background:#d96a5b;color:#fff}
+[data-theme="ember"] .tiles i.on,[data-theme="cream"] .tiles i.on{box-shadow:none}
+[data-theme="ember"] .rail i,[data-theme="cream"] .rail i{box-shadow:0 0 0 6px rgba(var(--accent-rgb),.2)}
+[data-theme="ember"] .lift:hover,[data-theme="cream"] .lift:hover{box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+[data-theme="ember"] .spot path[data-panel].on,[data-theme="cream"] .spot path[data-panel].on{filter:none}
+
+[data-theme="cream"]{
+  /* cream: warm cream light slides, dark brown dark slides, terracotta accent, Cabinet Grotesk titles over
+     Satoshi text (deck.py loads both from Fontshare), opaque cards, no glow. --modes:1 turns on the light / dark
+     switch (T or the ◐ button): in dark mode the cream slides turn dark brown; dark slides stay as they are. */
+  --modes:1;
+  --bg-dark:#14110f; --bg-dark-2:#1a1512; --bg-light:#f6efe8; --bg-white:#fffaf5; --hero-bg:#14110f;
+  --ink:#2b201b; --ink-2:#5a4a41; --mute:#6b5a50; --on-dark:#f2ebe6; --on-dark-2:rgba(242,235,230,.74);
+  --accent:#d96a5b; --accent-rgb:217,106,91; --accent-on-light:#b84f42;
+  --accent-2:#d4b59e; --accent-2-rgb:212,181,158; --accent-ink:#fff;
+  --card-dark:#1e1916; --line:rgba(43,32,27,.10); --line-strong:rgba(43,32,27,.26);
+  --surface:#fffaf5; --surface-2:#fbf3ec; --sunk:#efe3d8; --solid:#b84f42;
+  --sans:"Satoshi",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Cabinet Grotesk","Satoshi",ui-sans-serif,system-ui,sans-serif;
+  --display-weight:800; --title-weight:800; --outline-weight:800;
+  --accent-font:var(--display); --accent-style:normal; --accent-weight:inherit;
+  --mesh-1:#6b3a2e; --mesh-2:#2a3a4a; --mesh-3:#7a4a3a; --mesh-4:#2a201b; --mesh-opacity:.6;
+  --pill-1:linear-gradient(180deg,rgba(242,235,230,.9),rgba(242,235,230,.1));
+  --pill-2:linear-gradient(180deg,#e8d5c6,#d4b59e);
+  --pill-3:linear-gradient(180deg,#f2c9bf,#d96a5b 60%,#7a3329);
+  --pix-1:#f2ebe6; --pix-2:#d4b59e; --pix-3:#d96a5b;
+  --secnum-fill:#d4b59e; --bar:linear-gradient(90deg,#b84f42,#d96a5b);
+  --range:repeating-linear-gradient(135deg,rgba(212,181,158,.5) 0 6px,rgba(212,181,158,.15) 6px 12px);
+  --mascot-page:#fffaf5;
+}
+/* cream, dark mode: set by T / the ◐ button (data-mode on <html>), otherwise follows the system */
+:root[data-mode="dark"] [data-theme="cream"]{
+  --bg-light:#1e1916; --bg-white:#241e1a; --ink:#f2ebe6; --ink-2:#d3c8bf; --mute:#b3a79f;
+  --line:rgba(242,235,230,.10); --line-strong:rgba(242,235,230,.26); --accent-on-light:#ec8d7e;
+  --surface:#272019; --surface-2:#2c241e; --sunk:#181412;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-mode="light"]) [data-theme="cream"]{
+    --bg-light:#1e1916; --bg-white:#241e1a; --ink:#f2ebe6; --ink-2:#d3c8bf; --mute:#b3a79f;
+    --line:rgba(242,235,230,.10); --line-strong:rgba(242,235,230,.26); --accent-on-light:#ec8d7e;
+    --surface:#272019; --surface-2:#2c241e; --sunk:#181412;
+  }
+}
+/* cream: cards and chips take the surface colour, so they turn dark with the slide */
+[data-theme="cream"] .card,[data-theme="cream"] .chip{background:var(--surface)}
+[data-theme="cream"] .card{border:1px solid var(--line);box-shadow:none}
+[data-theme="cream"] .card .ic{background:var(--solid);color:#fff}
+[data-theme="cream"] .t-white .chip{background:var(--surface-2)}
+[data-theme="cream"] .t-light .seltabs button,[data-theme="cream"] .t-white .seltabs button{color:var(--mute)}
+[data-theme="cream"] .t-light .seltabs button.on,[data-theme="cream"] .t-white .seltabs button.on{color:var(--ink);background:var(--surface)}
 
 /* ======================= STAGE + SLIDE TRANSITIONS ======================= */
 *{box-sizing:border-box;margin:0;padding:0}
@@ -174,6 +220,7 @@ em,.acc-font{font-family:var(--accent-font);font-style:var(--accent-style);font-
 .eyebrow::before{content:"";width:46px;height:2px;background:currentColor;opacity:.7}
 .eyebrow.acc{color:var(--accent)} .t-light .eyebrow.acc,.t-white .eyebrow.acc{color:var(--accent-on-light)}
 h1,h2,h3{font-weight:var(--title-weight);letter-spacing:-.035em;line-height:.95}
+h1,h2,h3,.h-mega,.h-xl,.h-l,.h-m,.h-s,.kt,.stat .n,.secnum,.ostack span{font-family:var(--display,var(--sans))}
 .h-mega{font-size:240px;font-weight:var(--display-weight);letter-spacing:-.055em;line-height:.84}
 .h-xl{font-size:150px;font-weight:var(--display-weight);letter-spacing:-.05em;line-height:.9}
 .h-l{font-size:104px;font-weight:var(--display-weight);letter-spacing:-.045em;line-height:.95}
@@ -315,6 +362,25 @@ b,strong{font-weight:700}
 @keyframes ostackup{to{transform:translateY(-50%)}}
 @keyframes wave{from{transform:translateX(0) skewX(-4deg)}to{transform:translateX(-90px) skewX(4deg)}}
 
+/* pixel mascot: <svg class="mascot"><use href="#m-happy"/></svg> (moods: m-happy, m-hmm, m-wow; motion.js adds
+   the drawings). Outline: the text colour (or --mascot-ink); face: --mascot-face; page: --mascot-page; top: --mascot-top, else the accent. */
+svg.mascot{width:1em;height:1em;display:inline-block;overflow:visible}
+/* mascot says the slide's point: it springs up, then the speech bubble rises in .35s later */
+.says{display:flex;align-items:flex-end;gap:22px}
+.says .mascot{width:180px;height:180px;flex:none;transform:scale(0) rotate(-10deg);transform-origin:50% 100%;transition:transform .7s var(--spring) var(--d,.4s)}
+.in .says .mascot{transform:none}
+.bubble{background:var(--surface-2,var(--bg-white));color:var(--ink);border:1.5px solid var(--line-strong,rgba(0,0,0,.2));border-radius:34px 34px 34px 8px;padding:26px 36px;
+  font-family:var(--display,var(--sans));font-weight:var(--title-weight);font-size:42px;letter-spacing:-.015em;line-height:1.15;
+  opacity:0;transform:translateY(24px) scale(.96);transform-origin:0 100%;transition:opacity .6s var(--ease) calc(var(--d,.4s) + .35s),transform .8s var(--spring) calc(var(--d,.4s) + .35s)}
+.in .bubble{opacity:1;transform:none}
+.dk .bubble{background:var(--card-dark);color:var(--on-dark);border-color:rgba(255,255,255,.2)}
+/* picture pill: a tiny drawing inside a headline, e.g. <span class="pp"><svg>…</svg></span> (moves as one word in .kt) */
+.pp{display:inline-flex;align-items:center;justify-content:center;vertical-align:.04em;height:.82em;width:1.55em;border-radius:99px;background:rgba(var(--accent-rgb),.22);margin:0 .06em}
+.pp svg{height:.62em;width:.62em;overflow:visible}
+/* mono: the accent is never a fill, so the pill and the mascot's top go neutral */
+[data-theme="mono"] .pp{background:rgba(128,128,128,.16)}
+[data-theme="mono"]{--mascot-top:#8c8c8c}
+
 /* marching dashes along a path: <path class="flowdash"> */
 .flowdash{fill:none;stroke-dasharray:6 10;animation:dash 1.4s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-32}}
@@ -371,18 +437,23 @@ b,strong{font-weight:700}
 #prog .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:currentColor;transition:width .9s var(--ease2);box-shadow:0 0 12px currentColor}
 #prog .fill::after{content:"";position:absolute;right:-8px;top:-7px;width:16px;height:16px;border-radius:50%;background:currentColor;box-shadow:0 0 0 5px rgba(255,255,255,.18),0 0 20px currentColor}
 /* ember + neon chrome: wordmark top-left, section top-right, progress + counter along the bottom */
-[data-theme="ember"] #wordmark,[data-theme="neon"] #wordmark{left:140px;top:52px;bottom:auto;font-size:28px}
+[data-theme="ember"] #wordmark,[data-theme="neon"] #wordmark,[data-theme="cream"] #wordmark{left:140px;top:52px;bottom:auto;font-size:28px}
 [data-theme="ember"] #wordmark span,[data-theme="neon"] #wordmark span{font-family:var(--accent-font);font-style:italic;font-size:24px;letter-spacing:0;opacity:.7}
-[data-theme="ember"] #section,[data-theme="neon"] #section{left:auto;right:140px}
-[data-theme="ember"] #count,[data-theme="neon"] #count{top:auto;bottom:78px}
-[data-theme="ember"] #prog,[data-theme="neon"] #prog{left:140px;bottom:58px}
+[data-theme="ember"] #section,[data-theme="neon"] #section,[data-theme="cream"] #section{left:auto;right:140px}
+[data-theme="ember"] #count,[data-theme="neon"] #count,[data-theme="cream"] #count{top:auto;bottom:78px}
+[data-theme="ember"] #prog,[data-theme="neon"] #prog,[data-theme="cream"] #prog{left:140px;bottom:58px}
 /* mono: wordmark bottom-left, so the progress bar starts after it */
 [data-theme="mono"] #prog{left:360px}
-[data-theme="ember"] #prog .fill{box-shadow:none}
+[data-theme="ember"] #prog .fill,[data-theme="cream"] #prog .fill{box-shadow:none}
+[data-theme="cream"] #prog .fill::after{background:var(--accent);box-shadow:none;width:10px;height:10px;top:-4px;right:-5px}
+[data-theme="cream"] #wordmark{display:flex;align-items:center;gap:12px}
+[data-theme="cream"] #wordmark span{margin-left:0}
+#wordmark .mascot{width:34px;height:34px;flex:none}
 [data-theme="ember"] #prog .fill::after{background:#ff245b;box-shadow:none;width:10px;height:10px;top:-4px;right:-5px}
 .nav{position:fixed;bottom:18px;right:18px;z-index:60;display:flex;gap:8px;opacity:0;transition:opacity .3s}
 body:hover .nav{opacity:.85}
 .nav button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(8px)}
+.nav #bmode{font-size:17px}
 
 /* replay (R): contents jump back to their start state without transitioning */
 .slide.noanim *{transition:none!important}
@@ -408,6 +479,7 @@ body:hover .nav{opacity:.85}
 .in .ag-rail{transform:none}
 .ag-ic{position:absolute;left:164px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--card-dark);border:1.5px solid rgba(255,255,255,.18);font-weight:700;transform:scale(0);transition:transform .5s var(--spring) var(--d)}
 .in .ag-ic{transform:scale(1)}
+.modehint{display:none} [data-theme="cream"] .modehint{display:block}
 </style>
 </head>
 <body data-theme="mono">
@@ -606,7 +678,26 @@ body:hover .nav{opacity:.85}
   </div>
 </section>
 
-<!-- 13 · THANKS — iris wipe; endless column of outlined words scrolls up; sign-off letters rise -->
+<!-- 13 · THE POINT, SAID — a picture pill rides in the headline; a figure with a minus sign counts up; the pixel mascot
+     springs up and its speech bubble rises after. In cream, T (or the ◐ button) switches light and dark. -->
+<section class="slide t-light" data-section="Mascot says it · picture pill">
+  <p class="eyebrow acc a" data-a="down" style="--d:.1s">The slow month</p>
+  <h2 class="h-l kt" style="--d:.25s;margin-top:34px;max-width:1600px">August was <span class="pp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" style="stroke:var(--accent-on-light)"><circle cx="12" cy="12" r="4.6" style="fill:var(--accent);stroke:none"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></span> sunny, and <em>quiet</em></h2>
+  <div class="row" style="margin-top:120px;align-items:flex-end;gap:150px">
+    <div class="stat a" data-a="up" style="--d:.9s">
+      <div class="lbl">Plants sold, against July</div>
+      <div class="n"><span class="count" data-to="18" data-pre="−" data-suf="%">−18%</span></div>
+      <div class="u">the one month that dipped</div>
+    </div>
+    <div class="says" style="--d:1.2s;margin-bottom:20px">
+      <svg class="mascot" aria-hidden="true"><use href="#m-hmm"/></svg>
+      <div class="bubble">Everyone was on holiday.<br>So were the ferns.</div>
+    </div>
+  </div>
+  <p class="small modehint a" data-a="fade" style="--d:2s;position:absolute;left:140px;bottom:150px">Press T, or ◐ at the bottom right, to switch light and dark.</p>
+</section>
+
+<!-- 14 · THANKS — iris wipe; endless column of outlined words scrolls up; sign-off letters rise -->
 <section class="slide t-hero" data-section="Iris wipe · word stack" data-wipe>
   <div class="mesh"><i></i><i></i><i></i><i></i></div><div class="grain"></div>
   <div class="ostack z"><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span></div>
@@ -624,11 +715,12 @@ body:hover .nav{opacity:.85}
   <div id="prog"><div class="trk"></div><div class="fill"></div></div>
 </div>
 </div></div>
-<div class="nav"><button id="bprev" aria-label="Previous">←</button><button id="bnext" aria-label="Next">→</button></div>
+<div class="nav"><button id="bmode" aria-label="Switch light or dark">◐</button><button id="bprev" aria-label="Previous">←</button><button id="bnext" aria-label="Next">→</button></div>
 <script>
 /* swoosh-that-deck · motion.js
    Stage scaling, slide transitions, one-gesture-one-slide navigation, and the JS-driven motions:
    kinetic type split, count-ups, self-drawing SVG lines, travelling dots, staggers, auto-cycling sets.
+   Also the pixel mascot drawings and, for themes with modes (cream), the light / dark switch on T.
    API: window.__deck = { go(i), cur(), next(), prev(), onEnter(slideEl, fn), onLeave(slideEl, fn) } */
 (() => {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -643,6 +735,37 @@ let cur = -1;
 
 const isLight = s => s.classList.contains('t-light') || s.classList.contains('t-white');
 slides.forEach(s => { if (!isLight(s)) s.classList.add('dk'); });
+
+/* ---------- pixel mascot: <svg class="mascot"><use href="#m-happy"/></svg>; moods m-happy, m-hmm, m-wow ---------- */
+// a little pixel calendar: its outline follows the text colour (so it shows on dark and light slides), the face stays dark
+// on its light page; the drawings are added once, only when the deck uses them
+if (document.querySelector('use[href^="#m-"]') && !document.getElementById('m-happy')) {
+  const px = (r, f) => r.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"${f ? ` style="fill:${f}"` : ''}/>`).join('');
+  const body = px([[1, 2, 14, 13]], 'var(--mascot-ink,currentColor)') + px([[2, 3, 12, 11]], 'var(--mascot-page,#fffaf5)') +
+    px([[2, 3, 12, 3]], 'var(--mascot-top,var(--accent))') + px([[3, 4, 2, 1]], 'rgba(255,255,255,.45)') +
+    px([[4, 1, 1, 3], [11, 1, 1, 3]], 'var(--mascot-ink,currentColor)') + px([[4, 10, 1, 1], [11, 10, 1, 1]], '#f0a090');
+  const face = { happy: [[5, 7, 1, 2], [10, 7, 1, 2], [6, 11, 1, 1], [9, 11, 1, 1], [7, 12, 2, 1]],
+                 hmm: [[5, 8, 1, 1], [10, 7, 1, 2], [9, 6, 3, 1], [6, 12, 3, 1], [9, 11, 1, 1]],
+                 wow: [[5, 7, 1, 2], [10, 7, 1, 2], [7, 10, 2, 1], [6, 11, 1, 2], [9, 11, 1, 2], [7, 13, 2, 1]] };
+  const sym = Object.entries(face).map(([k, r]) => `<symbol id="m-${k}" viewBox="0 0 16 16"><g shape-rendering="crispEdges">${body}<g style="fill:var(--mascot-face,#2b201b)">${px(r)}</g></g></symbol>`).join('');
+  const sp = document.createElementNS(NS, 'svg');
+  sp.setAttribute('aria-hidden', 'true'); sp.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+  sp.innerHTML = sym; document.body.prepend(sp);
+}
+
+/* ---------- light / dark: a theme that sets --modes:1 (cream) switches with T or the ◐ button ---------- */
+// follows the system until switched; the choice is kept in this browser when storage allows
+let flipMode = null;
+if (getComputedStyle(document.body).getPropertyValue('--modes').trim() === '1') {
+  const root = document.documentElement, KEY = 'swoosh-that-deck-mode';
+  try { const m = localStorage.getItem(KEY); if (m === 'light' || m === 'dark') root.dataset.mode = m; } catch (e) {}
+  flipMode = () => {
+    const dark = root.dataset.mode ? root.dataset.mode === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.mode = dark ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, root.dataset.mode); } catch (e) {}
+  };
+  $('bmode')?.addEventListener('click', flipMode);
+} else $('bmode')?.remove();
 
 /* ---------- scale the 1920×1080 stage to the window ---------- */
 // scale from the top-left corner, then centre by hand: grid centring breaks once the window is smaller than the stage
@@ -673,8 +796,8 @@ document.querySelectorAll('.kt').forEach(el => {
       });
       n.replaceWith(frag);
     } else if (n.nodeType === 1 && n.tagName !== 'BR') {
-      // highlight boxes, counters and .nosplit move as one piece
-      if (n.matches('.hl,.hlbox,.nosplit,.count')) {
+      // highlight boxes, counters, picture pills and .nosplit move as one piece
+      if (n.matches('.hl,.hlbox,.nosplit,.count,.pp')) {
         const w = document.createElement('span'); w.className = 'w'; const c = document.createElement('span'); c.className = 'c'; c.style.setProperty('--i', i); i += 4;
         n.replaceWith(w); c.appendChild(n); w.appendChild(c);
       } else walk(n);
@@ -777,11 +900,15 @@ const next = () => go(cur + 1, 'fwd'), prev = () => go(cur - 1, 'back');
 /* ---------- input: one gesture = one slide ---------- */
 addEventListener('keydown', e => {
   if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  // Space and Enter on a button or link you've tabbed to press it and don't also move the deck (a mouse click gives
+  // the focus back to the deck, below, so a presenter who clicked a button can still press Space to go on)
+  if ((e.key === ' ' || e.key === 'Enter') && e.target?.closest?.('button,a[href],[role="button"]')) return;
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
   else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
   else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
   else if (e.key.toLowerCase() === 'f') { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
   else if (e.key.toLowerCase() === 'r') replay(slides[cur]); // replay this slide's entrance
+  else if (e.key.toLowerCase() === 't' && flipMode && !e.metaKey && !e.ctrlKey) flipMode(); // light / dark
 });
 // wheel / trackpad: events less than 300 ms apart are one gesture (momentum included) and move at most one slide
 let lastWheel = 0, used = false;
@@ -800,6 +927,8 @@ addEventListener('touchstart', e => { t0 = [e.touches[0].clientX, e.touches[0].c
 addEventListener('touchmove', e => { e.preventDefault(); }, { passive: false });
 addEventListener('touchend', e => { if (!t0) return; const t = e.changedTouches[0], dx = t.clientX - t0[0], dy = t.clientY - t0[1]; t0 = null;
   const d = Math.abs(dx) > Math.abs(dy) ? dx : dy; if (Math.abs(d) > 50) (d < 0 ? next : prev)(); });
+// a mouse click on any button leaves no focus behind (detail > 0 means a real click, not Enter or Space)
+addEventListener('click', e => { if (e.detail > 0) e.target.closest?.('button,[role="button"]')?.blur(); }, true);
 document.getElementById('bnext')?.addEventListener('click', next);
 document.getElementById('bprev')?.addEventListener('click', prev);
 addEventListener('hashchange', () => { const n = (parseInt(location.hash.slice(1)) || 1) - 1; if (n !== cur) go(Math.max(0, Math.min(slides.length - 1, n))); });
