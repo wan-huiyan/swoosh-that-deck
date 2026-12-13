@@ -23,6 +23,7 @@
 .in .ag-rail{transform:none}
 .ag-ic{position:absolute;left:164px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--card-dark);border:1.5px solid rgba(255,255,255,.18);font-weight:700;transform:scale(0);transition:transform .5s var(--spring) var(--d)}
 .in .ag-ic{transform:scale(1)}
+.modehint{display:none} [data-theme="cream"] .modehint{display:block}
 </style>
 </head>
 <body data-theme="ember">
@@ -221,7 +222,26 @@
   </div>
 </section>
 
-<!-- 13 · THANKS — iris wipe; endless column of outlined words scrolls up; sign-off letters rise -->
+<!-- 13 · THE POINT, SAID — a picture pill rides in the headline; a figure with a minus sign counts up; the pixel mascot
+     springs up and its speech bubble rises after. In cream, T (or the ◐ button) switches light and dark. -->
+<section class="slide t-light" data-section="Mascot says it · picture pill">
+  <p class="eyebrow acc a" data-a="down" style="--d:.1s">The slow month</p>
+  <h2 class="h-l kt" style="--d:.25s;margin-top:34px;max-width:1600px">August was <span class="pp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" style="stroke:var(--accent-on-light)"><circle cx="12" cy="12" r="4.6" style="fill:var(--accent);stroke:none"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></span> sunny, and <em>quiet</em></h2>
+  <div class="row" style="margin-top:120px;align-items:flex-end;gap:150px">
+    <div class="stat a" data-a="up" style="--d:.9s">
+      <div class="lbl">Plants sold, against July</div>
+      <div class="n"><span class="count" data-to="18" data-pre="−" data-suf="%">−18%</span></div>
+      <div class="u">the one month that dipped</div>
+    </div>
+    <div class="says" style="--d:1.2s;margin-bottom:20px">
+      <svg class="mascot" aria-hidden="true"><use href="#m-hmm"/></svg>
+      <div class="bubble">Everyone was on holiday.<br>So were the ferns.</div>
+    </div>
+  </div>
+  <p class="small modehint a" data-a="fade" style="--d:2s;position:absolute;left:140px;bottom:150px">Press T, or ◐ at the bottom right, to switch light and dark.</p>
+</section>
+
+<!-- 14 · THANKS — iris wipe; endless column of outlined words scrolls up; sign-off letters rise -->
 <section class="slide t-hero" data-section="Iris wipe · word stack" data-wipe>
   <div class="mesh"><i></i><i></i><i></i><i></i></div><div class="grain"></div>
   <div class="ostack z"><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span></div>
@@ -239,7 +259,7 @@
   <div id="prog"><div class="trk"></div><div class="fill"></div></div>
 </div>
 </div></div>
-<div class="nav"><button id="bprev" aria-label="Previous">←</button><button id="bnext" aria-label="Next">→</button></div>
+<div class="nav"><button id="bmode" aria-label="Switch light or dark">◐</button><button id="bprev" aria-label="Previous">←</button><button id="bnext" aria-label="Next">→</button></div>
 <script src="kit/motion.js"></script>
 </body>
 </html>

@@ -18,8 +18,12 @@
 <td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/mono.html#8"><img src="docs/readme/bars.gif" width="100%" alt="On a black slide, seven violet bars grow from zero with hatched ranges extending after them, while a month of day tiles springs in."/></a><br/><sub><b>Bars grow from zero</b>; the month's tiles spring in</sub></td>
 <td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/neon.html#3"><img src="docs/readme/iris.gif" width="100%" alt="A chapter slide opens as a circle from the centre, pixel squares spring in, and a huge outlined 01 fills with yellow from the bottom."/></a><br/><sub><b>Chapters open with an iris</b>; the big number fills from below</sub></td>
 </tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#13"><img src="docs/readme/said.gif" width="100%" alt="A cream slide rises in: its headline carries a small sun drawn in a pill, minus 18% counts up, then a pixel calendar mascot springs up and a speech bubble rises beside it."/></a><br/><sub><b>A mascot says the point</b>; a tiny picture rides in the headline</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#4"><img src="docs/readme/modes.gif" width="100%" alt="A cream slide with a highlighted headline and four cards turns dark brown when T is pressed, then back to cream."/></a><br/><sub><b>Light and dark on T</b>, in the cream theme</sub></td>
+</tr>
 </table>
-<p align="center"><sub>Each clip is the kit running on a made-up deck, in its three colour themes. Click one to open that slide live and press R to replay it.</sub></p>
+<p align="center"><sub>Each clip is the kit running on a made-up deck, in its four colour themes. Click one to open that slide live and press R to replay it.</sub></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/wan-huiyan/swoosh-that-deck" alt="license"/></a>
@@ -48,6 +52,7 @@ slide's point. Claude reads what each slide is saying and picks from this table:
 | several options | an accordion, tabs with a timer underline, or a highlight walking a list, one at a time |
 | a new chapter | an iris opens from the centre; a big outlined number fills from the bottom |
 | a dense table or a lot of text | almost nothing: the block fades in once |
+| one plain-spoken line ("so were the ferns") | a pixel mascot springs up and says it in a speech bubble |
 
 Each of these is a class or an attribute on plain HTML (`class="count" data-to="1240"`, `<path class="draw" data-dot>`),
 so the slides stay yours: your layout, your words, your pictures.
@@ -65,10 +70,11 @@ so the slides stay yours: your layout, your words, your pictures.
 
 | | |
 |---|---|
-| 🖱️ **One gesture, one slide** | A trackpad flick, a mouse-wheel notch, an arrow key or a swipe moves exactly one slide, never three. `R` replays a slide's entrance, `F` goes fullscreen. |
+| 🖱️ **One gesture, one slide** | A trackpad flick, a mouse-wheel notch, an arrow key or a swipe moves exactly one slide, never three. `R` replays a slide's entrance, `F` goes fullscreen, `T` switches light and dark in `cream`. Space or Enter on a button you've tabbed to presses it and leaves the deck where it is; after a mouse click they move the deck as usual. |
 | 🫥 **Reduced motion** | Viewers who asked their system for less motion get each slide finished: numbers at their final value, lines drawn, no travelling dots, nothing cycling. |
 | 📦 **One file to send** | `deck.py bundle` inlines the CSS, the script and every image, so the deck survives being emailed or dropped in a chat. |
-| 🎨 **Motion follows your colours** | Every colour, weight and glow is a token. Three palettes are included (`ember`, `neon`, `mono`, as in the clips above); your brand is one copied block of variables. |
+| 🎨 **Motion follows your colours** | Every colour, weight and glow is a token. Four palettes are included (`ember`, `neon`, `mono`, `cream`, as in the clips above); your brand is one copied block of variables. |
+| ☀️ **`cream`, light and dark** | Warm cream slides with terracotta, friendly display type (Cabinet Grotesk over Satoshi) and a pixel calendar mascot in the corner. `T` turns the cream slides dark brown and back; it follows the system until you switch. |
 | 📐 **A fixed stage** | Slides are drawn on a 1920×1080 stage that scales to any window with even bars, so nothing reflows between your laptop and the projector. |
 
 ## 🚀 Install
@@ -111,9 +117,11 @@ slide. Then it turns reduced motion on and fails if any element is hidden or any
 
 - **HTML only.** No PowerPoint or Google Slides; the motion is CSS and a small script.
 - **Slides live on a fixed stage.** A deck built as a scrolling web page has to be moved onto the 1920×1080 stage
-  first. On a phone it works, but small text gets small.
-- **Fonts load from Google Fonts**, so a deck opened offline falls back to system fonts. `mono` uses Helvetica
-  Neue, which Windows swaps for Arial (no light weight).
+  first.
+- **Fonts load from Google Fonts** (Fontshare for `cream`), so a deck opened offline falls back to system fonts.
+  `mono` uses Helvetica Neue, which Windows swaps for Arial (no light weight).
+- **A 16:9 deck is small on a phone held upright** (about a fifth of full size). For reading on a phone, send a
+  scrolling page alongside the deck.
 - **One explainer, step by step, inside a slide** is a different job: use
   [wiggle-that-diagram](https://github.com/wan-huiyan/wiggle-that-diagram).
 - **Restraint is a rule, not a lock.** The skill tells Claude one hero motion per slide, but it can't stop a person
@@ -139,6 +147,12 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 ## 📜 Version history
 
+- **1.2.0** (Dec 2026): a fourth theme, `cream`: warm cream and terracotta, Cabinet Grotesk titles over Satoshi,
+  a light / dark switch on `T` (or the ◐ button), and a pixel calendar mascot in the wordmark. New pieces for every
+  theme: `.says` (the mascot springs up and a speech bubble rises after) and `.pp` (a tiny drawing in a pill inside a
+  headline). Space or Enter on a button you've tabbed to now presses it instead of also moving the deck, and a mouse click on a
+  button gives the keys back to the deck. The deck check no
+  longer fails a correct counter that starts with a typographic minus (`data-pre="−"`). The catalogue has 14 slides.
 - **1.1.1** (Dec 2026): cards with a hover lift (`class="card lift a"`) now play their entrance and stagger; before,
   the hover rule replaced the entrance and they appeared at once.
 - **1.1.0** (Dec 2026): motion first. `deck.py new` gives a blank deck to design on; the old demo is now the motion

@@ -61,7 +61,9 @@ with sync_playwright() as pw:
           const drawing=[...s.querySelectorAll('.draw')].filter(p=>p.getAnimations().length).length;
           const dots=s.querySelectorAll('animateMotion').length;
           return {hidden,counts,drawing,dots}}""")
-        cnt_ok = all(c[0].replace('%', '').replace(',', '').strip().lstrip('+≈£$€~ ').startswith(str(float(c[1])).rstrip('0').rstrip('.')) for c in r['counts'])
+        # the shown text starts with the final value once any sign or prefix is set aside (+, −, -, ≈, currency);
+        # a typographic minus (U+2212) in data-pre is a correct counter, not a failure
+        cnt_ok = all(c[0].replace('%', '').replace(',', '').strip().lstrip('+−-≈£$€~ ').startswith(str(abs(float(c[1]))).rstrip('0').rstrip('.')) for c in r['counts'])
         ok(r['hidden'] == 0 and r['drawing'] == 0 and r['dots'] == 0 and cnt_ok, f'reduced motion slide {i+1}: {r}')
     ctx.close(); b.close()
 print('\nALL PASS' if not fails else f'\n{len(fails)} FAIL: {fails}')
