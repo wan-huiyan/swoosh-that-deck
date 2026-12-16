@@ -53,7 +53,6 @@ slide's point. Claude reads what each slide is saying and picks from this table:
 | a new chapter | an iris opens from the centre; a big outlined number fills from the bottom |
 | a dense table or a lot of text | almost nothing: the block fades in once |
 | one plain-spoken line ("so were the ferns") | a pixel mascot springs up and says it in a speech bubble |
-
 | a figure that moved | it counts from last year's value to this year's |
 | "17 in every 100 people" | a hundred small figures, and 17 light up one by one |
 

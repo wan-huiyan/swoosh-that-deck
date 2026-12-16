@@ -403,6 +403,8 @@ svg.mascot{width:1em;height:1em;display:inline-block;overflow:visible}
 
 /* one whole, split into its parts: <div class="split"><span style="--w:64%"><b>Regulars 64%</b></span><span style="--w:36%">…</span></div> */
 .split{position:relative;display:flex;height:72px;border-radius:12px;overflow:hidden;font-size:24px;background:rgba(128,128,128,.14)}
+.split>span b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.split>span{container-type:inline-size} @container (max-width:90px){.split>span>b{display:none}} /* no room for words: none, rather than half a letter */
 .split>span{flex:0 0 var(--w);min-width:0;display:flex;align-items:center;padding:0 24px;white-space:nowrap;background:var(--pc);color:var(--pi);clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--ease2) calc(var(--d,.6s) + var(--k,0)*.6s)}
 .in .split>span{clip-path:inset(0 0 0 0)}
 .split>:nth-child(1),.full .p1{--pc:var(--part-1);--pi:var(--part-1-ink);--k:0} .split>:nth-child(2),.full .p2{--pc:var(--part-2);--pi:var(--part-2-ink);--k:1} .split>:nth-child(3),.full .p3{--pc:var(--part-3);--pi:var(--part-3-ink);--k:2}
@@ -436,6 +438,9 @@ svg.mascot{width:1em;height:1em;display:inline-block;overflow:visible}
 .lane .was{left:0;top:30px;font-size:22px;color:var(--mute);font-weight:600}
 .lane .now{left:calc(var(--at) + 4px);top:22px;font-size:22px;font-weight:700;white-space:nowrap;padding:6px 18px;border-radius:99px;border:2px solid var(--accent)} .t-light .lane .now,.t-white .lane .now{border-color:var(--accent-on-light)}
 .lane .nt{left:calc(var(--cut) + 16px);top:106px;font-size:24px;font-weight:700;white-space:nowrap;transform-origin:0 0} .lane .nt.l{left:auto;right:calc(100% - var(--cut) + 16px);transform-origin:100% 0}
+.dk .lane .was{color:var(--on-dark-2)}
+/* a change close to either end: no room for the "before" label, or the "after" label sits left of the diamond */
+.lane.near-start .was{display:none} .lane.near-end .now{left:auto;right:calc(100% - var(--at) + 18px)}
 .lanes .ax{position:absolute;left:var(--lw);right:0;top:60px;bottom:10px;pointer-events:none}
 .lanes .cut{position:absolute;top:0;bottom:0;margin-left:-1px;border-left:3px dashed var(--accent)} .t-light .lanes .cut,.t-white .lanes .cut{border-color:var(--accent-on-light)}
 .lanes .cut span{position:absolute;bottom:100%;left:0;transform:translateX(-50%);white-space:nowrap;font-size:22px;font-weight:700;padding-bottom:8px;color:var(--accent)} .t-light .lanes .cut span,.t-white .lanes .cut span{color:var(--accent-on-light)}
@@ -495,6 +500,9 @@ svg.mascot{width:1em;height:1em;display:inline-block;overflow:visible}
 #wordmark img{height:28px;display:block}
 /* two versions of a logo: class="for-dark" shows on dark slides, class="for-light" on light ones */
 #wordmark .for-light,#chrome.ink #wordmark .for-dark{display:none} #chrome.ink #wordmark .for-light{display:block}
+/* cream in dark mode: its light slides are dark now, so they take the dark-slide logo */
+:root[data-mode="dark"] [data-theme="cream"] #chrome.ink #wordmark .for-light{display:none} :root[data-mode="dark"] [data-theme="cream"] #chrome.ink #wordmark .for-dark{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-mode="light"]) [data-theme="cream"] #chrome.ink #wordmark .for-light{display:none} :root:not([data-mode="light"]) [data-theme="cream"] #chrome.ink #wordmark .for-dark{display:block}}
 #section{position:absolute;left:140px;top:58px;font-size:16px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
 #count{position:absolute;right:140px;top:58px;font-size:17px;font-weight:600;letter-spacing:.12em;font-variant-numeric:tabular-nums;opacity:.6}
 #prog{position:absolute;left:260px;right:140px;bottom:62px;height:2px}
@@ -522,6 +530,9 @@ body:hover .nav{opacity:.85}
 
 /* replay (R): contents jump back to their start state without transitioning */
 .slide.noanim *{transition:none!important}
+
+/* print: PDF viewers drop the hatching and box in the shadows, so paper gets flat colour */
+@media print{.split>:nth-child(2){background:var(--pc)} .card,.chip{box-shadow:none!important}}
 
 /* ======================= REDUCED MOTION ======================= */
 /* CSS side; motion.js also skips counters, line drawing, travelling dots and auto-cycling */

@@ -1,5 +1,5 @@
 # Checks a swoosh-that-deck deck: one gesture = one slide (wheel bursts, a mouse notch, keys, swipes),
-# that scenes play, can be skipped and leave the finished slide, and that reduced-motion viewers get every element
+# that scenes play, can be skipped, print finished and leave the finished slide, and that reduced-motion viewers get every element
 # visible with final values and no JS motion.
 # Slides sit on a scaled 1920x1080 stage and never scroll.
 # Run: uv run --quiet --with playwright python3 -I check_deck.py <deck.html>     (full navigation test from 5 slides; a shorter deck gets a short one)
@@ -51,7 +51,9 @@ with sync_playwright() as pw:
     on = lambda: pg.evaluate("[...document.querySelectorAll('.slide')].flatMap((s,i)=>s.classList.contains('scene-on')?[i]:[])")
     cur = lambda: pg.evaluate("window.__deck.cur()")
     total = pg.evaluate("document.querySelectorAll('.slide').length")
-    for i in pg.evaluate("[...document.querySelectorAll('.slide')].flatMap((s,i)=>'scene' in s.dataset?[i]:[])"):
+    clash = pg.evaluate("[...document.querySelectorAll('.slide')].flatMap((s,i)=>s.dataset.scene==='clash'?[i+1]:[])")
+    ok(not clash, f'scenes: at most one per slide (more than one on {clash})' if clash else 'scenes: at most one per slide')
+    for i in pg.evaluate("[...document.querySelectorAll('.slide')].flatMap((s,i)=>s.dataset.scene===''?[i]:[])"):
         L = f'scene on slide {i + 1}:'
         if i > 0:
             pg.evaluate(f'window.__deck.go({i - 1})'); pg.wait_for_timeout(300); pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(700)
@@ -60,6 +62,12 @@ with sync_playwright() as pw:
             pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(250); ok(cur() == i + 1 and i not in on(), L + ' next skips it and moves one slide')
             pg.keyboard.press('ArrowLeft'); pg.wait_for_timeout(700); ok(cur() == i and on() == [], L + ' is quiet on the way back')
         pg.keyboard.press('r'); pg.wait_for_timeout(700); ok(on() == [i], L + ' R replays it')
+        pg.evaluate("dispatchEvent(new Event('beforeprint'))")
+        r = pg.evaluate("""()=>{const s=document.querySelector('.slide.active');return {on:s.classList.contains('scene-on'),
+          hidden:[...s.querySelectorAll('.a')].filter(e=>+getComputedStyle(e).opacity<.99).length,
+          counts:[...s.querySelectorAll('.count')].filter(e=>!e.textContent.replace(/[^0-9.]/g,'').startsWith(String(Math.abs(parseFloat(e.dataset.to))))).length}}""")
+        ok(r == {'on': False, 'hidden': 0, 'counts': 0}, L + f' printing catches it finished ({r})')
+        pg.keyboard.press('r'); pg.wait_for_timeout(700)
         try: pg.wait_for_function("!document.querySelector('.scene-on')", timeout=15000)
         except Exception: pass
         pg.wait_for_timeout(2800)

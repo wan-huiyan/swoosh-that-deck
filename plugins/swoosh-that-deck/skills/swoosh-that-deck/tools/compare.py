@@ -10,19 +10,26 @@ from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
 
 args = sys.argv[1:]
+USAGE = 'usage: compare.py <last-good.html> <new.html> [--allow 4,7] [--out folder]'
 
 
 def opt(name: str) -> str:
     if name not in args:
         return ''
     i = args.index(name)
+    if i + 1 >= len(args):
+        sys.exit(f'{name} needs a value\n{USAGE}')
     v = args[i + 1]
     del args[i:i + 2]
     return v
 
 
-allow = {int(x) for x in opt('--allow').split(',') if x}
-out = opt('--out')
+allow_text, out = opt('--allow'), opt('--out')
+if not all(x.strip().isdigit() for x in allow_text.split(',') if x.strip()):
+    sys.exit(f'--allow takes slide numbers, like 4,7\n{USAGE}')
+allow = {int(x) for x in allow_text.split(',') if x.strip()}
+if len(args) != 2 or not all(pathlib.Path(a).is_file() for a in args):
+    sys.exit(USAGE)
 
 
 def shoot(browser, path: str) -> list:
@@ -46,7 +53,7 @@ with sync_playwright() as pw:
     b.close()
 surprise = []
 for i, (o, n) in enumerate(zip(old, new), 1):
-    box = ImageChops.difference(o, n).convert('L').point(lambda v: 255 if v > 24 else 0).getbbox()
+    box = ImageChops.difference(o, n).point(lambda v: 255 if v > 8 else 0).getbbox()
     if not box:
         continue
     print(f"slide {i}: {'changed, as you said' if i in allow else 'CHANGED'}, inside x {box[0]}-{box[2]}, y {box[1]}-{box[3]}")

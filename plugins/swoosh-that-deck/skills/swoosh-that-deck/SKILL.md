@@ -201,10 +201,14 @@ forwards and on `R`, never on the way back; pressing next skips it; print and re
 `[data-late]` on an `.a` element makes it wait for the scene to end (the total, the takeaway line, the source note).
 
 **Using them well**
+- **One scene per slide** (with two, neither plays and the deck check fails). A chapter that opens on a crowd is two slides:
+  the opener's, then the crowd's.
 - **Two or three in a deck, and never two in a row** (a chapter's opener aside). If every slide performs, none of them is the finding.
 - **The finished slide says everything the scene says.** People jump to a slide, print it, or get it without motion.
 - **Let the size match the evidence.** A full-screen moment tells the room "this is big"; don't give it to a group of
   12 people or a difference you'd call small in words.
+- **Leave room for the labels.** A `.split` part under about 12% has no room for its words: say it in the line below
+  instead. A `.lanes` change in the first 14% of the axis loses its "before" label.
 - **Grey until it means something.** In a crowd, colour arrives only when each dot is in its group.
 - **Draw the numbers you have.** `data-n`, `--w` and `data-at` come from the data; a dot stands for a stated count.
 - **Rehearse the pause.** It's 3 to 6 seconds in which the presenter lets the slide talk. Cut the scene if they'd talk over it.
@@ -217,7 +221,7 @@ __deck.scene(document.querySelector('#map'), k => {
   k.at(2600, k.end);            // always finish with k.end
 });
 ```
-`k.at(ms, fn)` timer · `k.an(el, keyframes, options)` animation · `k.frame(fn)` every frame · `k.box(el)` its place on the
+`k.at(ms, fn)` timer · `k.an(el, keyframes, options)` animation · `k.frame(ms => …)` every frame, until it returns `false` · `k.box(el)` its place on the
 stage · `k.style(el, prop, value)` a style that is undone after. `{cover:true}` is for a layer over the whole slide: the slide
 stays in its start state until `k.entrance()`. Style the layer under `.scene-on` in CSS, so it's hidden the rest of the time.
 

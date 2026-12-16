@@ -97,13 +97,15 @@ function runCounters(s, late){
     if (late !== undefined && !!el.closest('[data-late]') !== late) return;
     const from = parseFloat(el.dataset.from || 0), to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0), pre = el.dataset.pre || '', suf = el.dataset.suf || '', sep = 'sep' in el.dataset;
     const fmt = v => pre + (sep ? Math.round(v).toLocaleString('en-US') : v.toFixed(dec)) + suf;
+    const run = el._run = {}; // a newer run, or finishing early, stops this one
+    el._done = () => { el._run = null; el.textContent = fmt(to); };
     clearTimeout(el._t);
     if (RM) { el.textContent = fmt(to); return; }
     const host = el.closest('.a,[style*="--d"]');
     const delay = host ? (parseFloat(getComputedStyle(host).getPropertyValue('--d')) || 0) * 1000 : 0;
     const dur = +(el.dataset.dur || 1800); let t0 = null;
     el.textContent = fmt(from);
-    const tick = t => { if (!t0) t0 = t; const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(from + (to - from) * (1 - Math.pow(1 - k, 4)));
+    const tick = t => { if (el._run !== run) return; if (!t0) t0 = t; const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(from + (to - from) * (1 - Math.pow(1 - k, 4)));
       if (k < 1 && s.classList.contains('in')) requestAnimationFrame(tick); else el.textContent = fmt(to); };
     el._t = setTimeout(() => requestAnimationFrame(tick), delay + 200);
   });
@@ -136,7 +138,7 @@ if (!RM) document.querySelectorAll('path[data-dot]').forEach((p, i) => {
 /* ---------- auto-cycling sets: [data-cycle data-every=ms] with [data-tab] items and optional [data-panel]s ---------- */
 document.querySelectorAll('[data-cycle]').forEach(root => {
   const tabs = [...root.querySelectorAll('[data-tab]')], panels = [...root.querySelectorAll('[data-panel]')];
-  const every = +(root.dataset.every || 5000), wait = +(root.dataset.wait || 0), once = parseFloat(root.dataset.once || 0) * 1000;
+  const every = +(root.dataset.every || 5000), wait = +(root.dataset.wait || 0), once = 'once' in root.dataset ? (parseFloat(root.dataset.once) || 3) * 1000 : 0;
   if (once) root.classList.add('nobar'); // data-once="3": a switch that moves to its second option by itself, once
   let idx = -1, iv = null, to = null, hover = false;
   root.style.setProperty('--dur', every + 'ms');
@@ -161,28 +163,39 @@ document.querySelectorAll('[data-cycle]').forEach(root => {
 /* ---------- scenes: a few seconds that act out the finding, then settle into the finished slide ---------- */
 // scene(slide, play, { cover }): play(k) starts everything through k, so leaving the slide stops all of it.
 //   k.at(ms, fn)        a timer                    k.an(el, keyframes, options)   an animation (fill both, --ease)
-//   k.frame(fn(ms))     every frame until it returns false             k.box(el)  [x, y, w, h] on the 1920×1080 slide
+//   k.frame(fn(ms))     every frame until fn returns false             k.box(el)  [x, y, w, h] on the 1920×1080 slide
 //   k.entrance()        cover scenes only: play the slide's own entrance, under the scene
 //   k.chrome(x)         'dark' | 'light' (the slide colour under the logo and counter) or 'hide'
 //   k.end()             done: the slide is left exactly as it looks without the scene
+// One scene per slide: with two, neither plays and the slide just shows finished (with a console warning).
 // The slide has .scene-on while it plays. [data-late] elements wait for the end, then enter with their own --d.
 const EASE = 'cubic-bezier(.16,1,.3,1)', EASE2 = 'cubic-bezier(.7,0,.2,1)';
 const scenes = new Map(); let live = null;
-function scene(s, play, { cover = false } = {}){ scenes.set(s, { play, cover }); s.dataset.scene = ''; }
+function scene(s, play, { cover = false } = {}){
+  if ('scene' in s.dataset) { scenes.delete(s); s.dataset.scene = 'clash'; console.warn(`swoosh: slide ${slides.indexOf(s) + 1} has more than one scene, so none of them plays. Keep one.`); return; }
+  scenes.set(s, { play, cover }); s.dataset.scene = '';
+}
+// finish whatever is moving on a slide: the scene, entrances, lines and counters all jump to their end
+function settle(s){
+  entering++; s.classList.remove('scene-on');
+  if (live) live.end(); else if (!s.classList.contains('in')) begin(s);
+  s.getAnimations({ subtree: true }).forEach(a => { if (a.effect.getComputedTiming().endTime !== Infinity) a.finish(); });
+  s.querySelectorAll('.count').forEach(el => el._done?.());
+}
 function playScene(s, sc){
-  const T = [], A = [], undo = []; let raf = 0, entered = !sc.cover;
-  const me = { stop(){ T.forEach(clearTimeout); cancelAnimationFrame(raf); A.forEach(a => a.cancel()); undo.forEach(f => f());
+  const T = [], A = [], undo = []; let entered = !sc.cover;
+  const me = { stop(){ T.forEach(clearTimeout); A.forEach(a => a.cancel()); undo.forEach(f => f());
     s.classList.remove('scene-on', 'scene-set'); if (chrome) chrome.style.opacity = ''; if (live === me) live = null; } };
   const k = { s,
     at: (ms, f) => { T.push(setTimeout(f, ms)); },
     an: (el, frames, o) => { const a = el.animate(frames, { fill: 'both', easing: EASE, ...o }); A.push(a); return a; },
-    frame: f => { const t0 = performance.now(), step = n => { if (f(Math.max(0, n - t0)) !== false) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); },
+    frame: f => { const t0 = performance.now(), step = n => { if (live === me && f(Math.max(0, n - t0)) !== false) requestAnimationFrame(step); }; requestAnimationFrame(step); },
     box: el => { let x = 0, y = 0, e = el; while (e && e !== s) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x, y, el.offsetWidth, el.offsetHeight]; },
     style: (el, prop, v) => { el.style.setProperty(prop, v); undo.push(() => el.style.removeProperty(prop)); },
     entrance: () => { if (!entered) { entered = true; begin(s, false); } },
     chrome: x => { if (!chrome) return; if (x === 'hide') chrome.style.opacity = 0; else { chrome.style.opacity = ''; chrome.className = x === 'light' ? 'ink' : ''; } },
     end: () => { if (live !== me) return; me.stop(); if (chrome) chrome.className = isLight(s) ? 'ink' : ''; if (!entered) { entered = true; begin(s, false); } runCounters(s, true); } };
-  live = me; sc.play(k);
+  me.end = k.end; live = me; sc.play(k);
 }
 const mkEl = (cls, txt, tag = 'div') => { const e = document.createElement(tag); e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
 
@@ -208,7 +221,7 @@ document.querySelectorAll('.split[data-full]').forEach(bar => { const s = bar.cl
   full.insertBefore(whole, panels[n - 1].nextSibling); // on the last part, under the ones that wipe over it
   scene(s, k => { k.chrome('hide');
     const W = bar.offsetWidth, ends = parts.map(p => (p.offsetLeft + p.offsetWidth) / W), starts = parts.map(p => p.offsetLeft / W); ends[n - 1] = 1;
-    const fit = (d, avail) => { const b = d.firstChild; b.style.fontSize = ''; const f = parseFloat(getComputedStyle(b).fontSize), w = b.offsetWidth; if (w > avail) b.style.fontSize = Math.max(60, f * avail / w) + 'px'; };
+    const fit = (d, avail) => { const b = d.firstChild; d.style.display = avail < 150 ? 'none' : ''; b.style.fontSize = ''; const f = parseFloat(getComputedStyle(b).fontSize), w = b.offsetWidth; if (w > avail) b.style.fontSize = Math.max(60, f * avail / w) + 'px'; };
     whole.className = 'fig p' + n; fit(whole, 1640);
     panels.forEach((p, i) => { const f = p.firstChild, l = starts[i] * 1920 + (i ? 60 : 140), a = (ends[i] * 1920 - l) - 50; p.style.width = ends[i] * 1920 + 'px'; f.style.left = l + 'px'; f.style.width = a + 'px'; fit(f, a); });
     k.an(whole, [{ opacity: 0, transform: 'translateY(120px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 350 });
@@ -251,7 +264,7 @@ document.querySelectorAll('.crowd').forEach(cr => { const s = cr.closest('.slide
    <div class="lanes" data-cut="55" data-cut-label="Stocktake"><div class="lane" data-at="78" data-before="Nursery" data-after="On the shelf" data-note="not yet">Last year</div>…
    data-at and data-cut are % of the time axis; motion.js builds the drawing */
 document.querySelectorAll('.lanes').forEach(L => { const s = L.closest('.slide'), cut = +L.dataset.cut, lanes = [...L.querySelectorAll('.lane')];
-  lanes.forEach(l => { const at = +l.dataset.at, name = mkEl('nm'), tk = mkEl('trk'); name.append(...l.childNodes); l.append(name, tk); l.style.setProperty('--at', at + '%');
+  lanes.forEach(l => { const at = +l.dataset.at, name = mkEl('nm'), tk = mkEl('trk'); name.append(...l.childNodes); l.classList.toggle('near-start', at < 14); l.classList.toggle('near-end', at > 84); l.append(name, tk); l.style.setProperty('--at', at + '%');
     tk.append(mkEl('bf'), mkEl('af'), mkEl('dm'), mkEl('was', l.dataset.before), mkEl('now', l.dataset.after));
     const nt = tk.appendChild(mkEl('nt' + (at > cut ? ' l' : ''), l.dataset.note)); nt.style.setProperty('--cut', cut + '%'); });
   const ax = L.appendChild(mkEl('ax')), cl = ax.appendChild(mkEl('cut')), clk = ax.appendChild(mkEl('clk')); cl.style.left = cut + '%'; cl.append(mkEl('', L.dataset.cutLabel, 'span')); clk.setAttribute('aria-hidden', 'true');
@@ -292,6 +305,7 @@ const begin = (s, late) => { s.classList.add('in'); runCounters(s, late); runDra
 function enter(s, dir){
   live?.stop();
   const my = ++entering, sc = !RM && dir !== 'back' && scenes.get(s);
+  slides.forEach(x => x.classList.remove('scene-on'));
   s.classList.remove('in'); s.classList.toggle('scene-on', !!sc); void s.offsetWidth;
   requestAnimationFrame(() => requestAnimationFrame(() => { if (my !== entering) return; // already moved on
     if (!sc) return begin(s);
@@ -306,7 +320,7 @@ function replay(s){
 function go(n, dir){
   if (n < 0 || n >= slides.length || n === cur) return;
   const prev = slides[cur], next = slides[n];
-  live?.stop();
+  if (live) settle(prev); // leaving mid-scene: the finished slide is what sinks away, not an empty one
   dir = dir || (n > cur ? 'fwd' : 'back');
   if (prev) { prev.classList.remove('active', 'fwd', 'back', 'wipe'); prev.classList.add('leaving', dir); leaveFns.forEach(f => f(prev));
     setTimeout(() => { if (!prev.classList.contains('active')) prev.classList.remove('leaving', 'fwd', 'back', 'in'); }, 1000); }
@@ -358,9 +372,14 @@ document.getElementById('bnext')?.addEventListener('click', next);
 document.getElementById('bprev')?.addEventListener('click', prev);
 addEventListener('hashchange', () => { const n = (parseInt(location.hash.slice(1)) || 1) - 1; if (n !== cur) go(Math.max(0, Math.min(slides.length - 1, n))); });
 
+// printing catches the slide finished, whatever was still moving
+addEventListener('beforeprint', () => settle(slides[cur]));
+
 window.__deck = { go: i => go(i), cur: () => cur, next, prev, scene, replay: () => replay(slides[cur]),
   onEnter: (s, f) => enterFns.push(x => { if (x === s) f(s); }), onLeave: (s, f) => leaveFns.push(x => { if (x === s) f(s); }) };
 const start = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
 let started = false; const boot = () => { if (!started) { started = true; go(start, 'fwd'); } };
-(document.fonts?.ready || Promise.resolve()).then(boot); setTimeout(boot, 1500);
+// wait for the whole page, so scripts after this one can register their scenes before the first slide plays
+const dom = document.readyState === 'loading' ? new Promise(r => addEventListener('DOMContentLoaded', r)) : Promise.resolve();
+Promise.all([dom, document.fonts?.ready]).then(boot); dom.then(() => setTimeout(boot, 1500));
 })();
