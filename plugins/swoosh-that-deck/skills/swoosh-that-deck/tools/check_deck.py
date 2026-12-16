@@ -1,5 +1,6 @@
 # Checks a swoosh-that-deck deck: one gesture = one slide (wheel bursts, a mouse notch, keys, swipes),
-# and that reduced-motion viewers get every element visible with final values and no JS motion.
+# that scenes play, can be skipped, print finished and leave the finished slide, and that reduced-motion viewers get every element
+# visible with final values and no JS motion.
 # Slides sit on a scaled 1920x1080 stage and never scroll.
 # Run: uv run --quiet --with playwright python3 -I check_deck.py <deck.html>     (full navigation test from 5 slides; a shorter deck gets a short one)
 import sys, pathlib
@@ -43,6 +44,39 @@ with sync_playwright() as pw:
         s = st(); ok(s['nact'] == 1 and s['scroll'] == 0, L + f' exactly one active slide, page not scrolled ({s})')
         ok(not errs, L + f' no page errors {errs[:2]}')
         pg.close()
+    # scenes: play on arriving forwards, pressing next skips them, they don't play on the way back, R replays them, and
+    # they end on the finished slide with nothing left running over it
+    pg = b.new_page(viewport={'width': 1440, 'height': 900}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(url); pg.wait_for_timeout(1200)
+    on = lambda: pg.evaluate("[...document.querySelectorAll('.slide')].flatMap((s,i)=>s.classList.contains('scene-on')?[i]:[])")
+    cur = lambda: pg.evaluate("window.__deck.cur()")
+    total = pg.evaluate("document.querySelectorAll('.slide').length")
+    clash = pg.evaluate("[...document.querySelectorAll('.slide')].flatMap((s,i)=>s.dataset.scene==='clash'?[i+1]:[])")
+    ok(not clash, f'scenes: at most one per slide (more than one on {clash})' if clash else 'scenes: at most one per slide')
+    for i in pg.evaluate("[...document.querySelectorAll('.slide')].flatMap((s,i)=>s.dataset.scene===''?[i]:[])"):
+        L = f'scene on slide {i + 1}:'
+        if i > 0:
+            pg.evaluate(f'window.__deck.go({i - 1})'); pg.wait_for_timeout(300); pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(700)
+            ok(on() == [i], L + f' plays on arriving forwards ({on()})')
+        if i < total - 1:
+            pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(250); ok(cur() == i + 1 and i not in on(), L + ' next skips it and moves one slide')
+            pg.keyboard.press('ArrowLeft'); pg.wait_for_timeout(700); ok(cur() == i and on() == [], L + ' is quiet on the way back')
+        pg.keyboard.press('r'); pg.wait_for_timeout(700); ok(on() == [i], L + ' R replays it')
+        pg.evaluate("dispatchEvent(new Event('beforeprint'))")
+        r = pg.evaluate("""()=>{const s=document.querySelector('.slide.active');return {on:s.classList.contains('scene-on'),
+          hidden:[...s.querySelectorAll('.a')].filter(e=>+getComputedStyle(e).opacity<.99).length,
+          counts:[...s.querySelectorAll('.count')].filter(e=>!e.textContent.replace(/[^0-9.]/g,'').startsWith(String(Math.abs(parseFloat(e.dataset.to))))).length}}""")
+        ok(r == {'on': False, 'hidden': 0, 'counts': 0}, L + f' printing catches it finished ({r})')
+        pg.keyboard.press('r'); pg.wait_for_timeout(700)
+        try: pg.wait_for_function("!document.querySelector('.scene-on')", timeout=15000)
+        except Exception: pass
+        pg.wait_for_timeout(2800)
+        left = pg.evaluate("""()=>{const s=document.querySelector('.slide.active');
+          return {on:s.classList.contains('scene-on'),hidden:[...s.querySelectorAll('.a')].filter(e=>+getComputedStyle(e).opacity<.99).length,
+            over:[...s.querySelectorAll('.opener,.full,.crowd-cv')].filter(e=>getComputedStyle(e).display!=='none').length,
+            chrome:+getComputedStyle(document.getElementById('chrome')||s).opacity}}""")
+        ok(left == {'on': False, 'hidden': 0, 'over': 0, 'chrome': 1}, L + f' ends on the finished slide ({left})')
+    ok(not errs, f'scenes: no page errors {errs[:2]}'); pg.close()
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True); pg = ctx.new_page()
     pg.goto(url); pg.wait_for_timeout(1200); cur = lambda: pg.evaluate("window.__deck.cur()")
     pg.evaluate(SWIPE, [600, 300]); pg.wait_for_timeout(500); ok(cur() == 1, 'swipe up -> slide 2')
@@ -60,11 +94,12 @@ with sync_playwright() as pw:
           const counts=[...s.querySelectorAll('.count')].map(e=>[e.textContent,e.dataset.to]);
           const drawing=[...s.querySelectorAll('.draw')].filter(p=>p.getAnimations().length).length;
           const dots=s.querySelectorAll('animateMotion').length;
-          return {hidden,counts,drawing,dots}}""")
+          const scene=document.querySelectorAll('.scene-on').length;
+          return {hidden,counts,drawing,dots,scene}}""")
         # the shown text starts with the final value once any sign or prefix is set aside (+, −, -, ≈, currency);
         # a typographic minus (U+2212) in data-pre is a correct counter, not a failure
         cnt_ok = all(c[0].replace('%', '').replace(',', '').strip().lstrip('+−-≈£$€~ ').startswith(str(abs(float(c[1]))).rstrip('0').rstrip('.')) for c in r['counts'])
-        ok(r['hidden'] == 0 and r['drawing'] == 0 and r['dots'] == 0 and cnt_ok, f'reduced motion slide {i+1}: {r}')
+        ok(r['hidden'] == 0 and r['drawing'] == 0 and r['dots'] == 0 and r['scene'] == 0 and cnt_ok, f'reduced motion slide {i+1}: {r}')
     ctx.close(); b.close()
 print('\nALL PASS' if not fails else f'\n{len(fails)} FAIL: {fails}')
 sys.exit(1 if fails else 0)

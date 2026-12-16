@@ -53,14 +53,37 @@ slide's point. Claude reads what each slide is saying and picks from this table:
 | a new chapter | an iris opens from the centre; a big outlined number fills from the bottom |
 | a dense table or a lot of text | almost nothing: the block fades in once |
 | one plain-spoken line ("so were the ferns") | a pixel mascot springs up and says it in a speech bubble |
+| a figure that moved | it counts from last year's value to this year's |
+| "17 in every 100 people" | a hundred small figures, and 17 light up one by one |
 
 Each of these is a class or an attribute on plain HTML (`class="count" data-to="1240"`, `<path class="draw" data-dot>`),
 so the slides stay yours: your layout, your words, your pictures.
 
+## 🎬 Scenes, for the two or three slides that carry the finding
+
+New in 1.3.0. A scene acts the point out for a few seconds, then leaves the finished slide. Pressing next skips it, going
+back doesn't replay it, and anyone with reduced motion gets the finished slide straight away.
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#15"><img src="docs/readme/crowd.gif" width="100%" alt="Grey dots scattered on a cream slide gather into two bars, then sort themselves into terracotta regulars and sand first-time buyers."/></a><br/><sub><b>The mix changed</b>: a crowd gathers into the bars, then sorts itself</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/ember.html#16"><img src="docs/readme/split.gif" width="100%" alt="18% fills the whole screen, a terracotta 12 takes two thirds of it, then everything shrinks into one bar on the slide."/></a><br/><sub><b>One part explains most of it</b>: it fills the screen, then shrinks into the bar</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/neon.html#17"><img src="docs/readme/lanes.gif" width="100%" alt="A white clock line runs along two rows, pauses on a dashed stocktake date while two notes pop in, then runs on."/></a><br/><sub><b>Earlier, not fewer</b>: one clock runs along both years and pauses on the date</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#18"><img src="docs/readme/stage.gif" width="100%" alt="Four cards take the middle of the slide one at a time, small figures light up in each, and each goes to its place in the row."/></a><br/><sub><b>One at a time</b>: each card takes the stage while its people light up</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/neon.html#14"><img src="docs/readme/opener.gif" width="100%" alt="A giant outlined 2 fills with yellow beside the words Who came back, then a circle closes into the heading of the next slide."/></a><br/><sub><b>A chapter opens</b>, then closes into the slide’s own heading</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/mono.html#19"><img src="docs/readme/switch.gif" width="100%" alt="A switch moves by itself from Same date to Same weekday, and minus 22% becomes plus 4%."/></a><br/><sub><b>A switch shows itself once</b>: the misleading view, then the fair one</sub></td>
+</tr>
+</table>
+
 ## 🎼 Five rules that make it feel produced
 
 1. **One order on every slide:** eyebrow, headline, supporting line, main visual, details, then any slow loops.
-2. **Done by about 3 seconds.** Past that, the room is waiting for the slide instead of reading it.
+2. **Done by about 3 seconds.** Past that, the room is waiting for the slide instead of reading it. A scene takes 3 to 6,
+   which is why a deck gets two or three of them.
 3. **Two easing curves, not ten:** a fast-out, long-settle curve for movement, a slow-fast-slow one for wipes and
    lines, and a spring only for things that pop.
 4. **Loops are quiet and slow** (5 to 26 seconds), and only on covers, chapters, closes and diagrams.
@@ -110,8 +133,10 @@ BROWSER=1 bash scripts/check.sh  # + the deck checks in headless Chromium (CI ru
 ```
 
 The deck check scrolls, flicks, presses keys and swipes, and fails if any gesture moves more or less than one
-slide. Then it turns reduced motion on and fails if any element is hidden or any number short of its final value.
-`film.py` saves a strip of frames per slide, because a passing check doesn't prove a slide looks right.
+slide. It plays every scene, skips it, replays it, and fails if one doesn't end on the finished slide. Then it turns
+reduced motion on and fails if any element is hidden or any number short of its final value.
+`film.py` saves a strip of frames per slide, because a passing check doesn't prove a slide looks right, and `compare.py`
+names every slide that differs from your last good build, because editing one slide can quietly break another.
 
 ## ⚠️ Limitations
 
@@ -132,8 +157,8 @@ slide. Then it turns reduced motion on and fails if any element is hidden or any
 | | Needed for | Without it |
 |---|---|---|
 | Python 3 | `deck.py new`, `catalogue`, `bundle` | Copy `kit/` and `shell.html` by hand |
-| [Playwright](https://playwright.dev/python/) + Chromium | `check_deck.py`, `film.py` | The deck works; you just can't run the checks |
-| Pillow | `film.py` frame strips | Watch the deck yourself instead |
+| [Playwright](https://playwright.dev/python/) + Chromium | `check_deck.py`, `film.py`, `compare.py` | The deck works; you just can't run the checks |
+| Pillow | `film.py` frame strips, `compare.py` | Watch the deck yourself instead |
 
 ## 🔗 Related
 
@@ -147,6 +172,11 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 ## 📜 Version history
 
+- **1.3.0** (Dec 2026): scenes. Five that act out a finding before the slide settles (`.opener`, `.crowd`, `.split data-full`,
+  `.lanes`, `data-stage`), and `__deck.scene` to write your own. Smaller pieces: counters that start from an earlier
+  value (`data-from`), `.split` bars, `.people` crowds, a `.seg` switch that can show itself once (`data-once`), a `.nudge`
+  ring, and a logo pair for light and dark slides. `compare.py` names the slides an edit changed, and the deck check now
+  tests every scene. The catalogue has 20 slides; the first 13 look exactly as before.
 - **1.2.0** (Dec 2026): a fourth theme, `cream`: warm cream and terracotta, Cabinet Grotesk titles over Satoshi,
   a light / dark switch on `T` (or the ◐ button), and a pixel calendar mascot in the wordmark. New pieces for every
   theme: `.says` (the mascot springs up and a speech bubble rises after) and `.pp` (a tiny drawing in a pill inside a
