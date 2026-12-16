@@ -1246,7 +1246,7 @@ document.getElementById('bprev')?.addEventListener('click', prev);
 addEventListener('hashchange', () => { const n = (parseInt(location.hash.slice(1)) || 1) - 1; if (n !== cur) go(Math.max(0, Math.min(slides.length - 1, n))); });
 
 // printing catches the slide finished, whatever was still moving
-addEventListener('beforeprint', () => settle(slides[cur]));
+addEventListener('beforeprint', () => { if (slides[cur]) settle(slides[cur]); });
 
 window.__deck = { go: i => go(i), cur: () => cur, next, prev, scene, replay: () => replay(slides[cur]),
   onEnter: (s, f) => enterFns.push(x => { if (x === s) f(s); }), onLeave: (s, f) => leaveFns.push(x => { if (x === s) f(s); }) };
