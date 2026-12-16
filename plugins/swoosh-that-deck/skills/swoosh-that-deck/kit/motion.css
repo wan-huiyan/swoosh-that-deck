@@ -22,6 +22,7 @@
   --pix-1:#fff; --pix-2:#8c8c8c; --pix-3:var(--accent);
   --secnum-fill:#fff; --bar:linear-gradient(90deg,var(--accent),var(--accent-2));
   --range:repeating-linear-gradient(135deg,rgba(255,255,255,.45) 0 6px,rgba(255,255,255,.12) 6px 12px);
+  --part-1:#1A1A1A; --part-1-ink:#fff; --part-2:#bdbdbd; --part-2-ink:#1A1A1A; --part-3:#6b6b6b; --part-3-ink:#fff; --dot-idle:#8c8c8c;
   --ease:cubic-bezier(.16,1,.3,1); --ease2:cubic-bezier(.7,0,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
 }
 [data-theme="neon"]{
@@ -42,6 +43,7 @@
   --pix-1:#f4ecd8; --pix-2:var(--accent-2); --pix-3:var(--accent);
   --secnum-fill:var(--accent-2); --bar:linear-gradient(90deg,var(--accent),#7CF0B2);
   --range:repeating-linear-gradient(135deg,rgba(255,210,63,.55) 0 6px,rgba(255,210,63,.18) 6px 12px);
+  --part-1:#1FD17A; --part-1-ink:#04170D; --part-2:#FFD23F; --part-2-ink:#0A0F1C; --part-3:#2F5BEA; --part-3-ink:#fff; --dot-idle:#7d8193;
 }
 
 [data-theme="ember"]{
@@ -62,6 +64,7 @@
   --pix-1:#f2ebe6; --pix-2:#d4b59e; --pix-3:#d96a5b;
   --secnum-fill:#d4b59e; --bar:linear-gradient(90deg,#b84f42,#d96a5b);
   --range:repeating-linear-gradient(135deg,rgba(212,181,158,.5) 0 6px,rgba(212,181,158,.15) 6px 12px);
+  --part-1:#b84f42; --part-1-ink:#fff; --part-2:#d4b59e; --part-2-ink:#14110f; --part-3:#6b5a50; --part-3-ink:#fff; --dot-idle:#8a7f78;
 }
 /* ember: depth from surface steps, not glow; filled highlight uses the darker control colour */
 [data-theme="ember"] .hlbox::before,[data-theme="cream"] .hlbox::before{background:#b84f42}
@@ -98,6 +101,7 @@
   --secnum-fill:#d4b59e; --bar:linear-gradient(90deg,#b84f42,#d96a5b);
   --range:repeating-linear-gradient(135deg,rgba(212,181,158,.5) 0 6px,rgba(212,181,158,.15) 6px 12px);
   --mascot-page:#fffaf5;
+  --part-1:#b84f42; --part-1-ink:#fff; --part-2:#d4b59e; --part-2-ink:#14110f; --part-3:#6b5a50; --part-3-ink:#fff; --dot-idle:#8a7f78;
 }
 /* cream, dark mode: set by T / the ◐ button (data-mode on <html>), otherwise follows the system */
 :root[data-mode="dark"] [data-theme="cream"]{
@@ -380,6 +384,74 @@ svg.mascot{width:1em;height:1em;display:inline-block;overflow:visible}
 .drift{animation:drift 9s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translateY(0)}to{transform:translateY(-18px)}}
 
+/* ======================= SCENES + WHAT THEY SETTLE INTO ======================= */
+/* A scene plays before or inside a slide for a few seconds and then leaves the finished slide (motion.js, "scenes").
+   .scene-on is on the slide while one plays. The finished look below never depends on it. */
+[data-theme="mono"] .dk{--part-1:#fff;--part-1-ink:#1A1A1A} /* mono: the accent is never a fill, so parts are black, white and grey */
+.opener,.full,.crowd-cv,.crowd-key,.lanes .clk{display:none}
+@media screen{.scene-on>.opener,.scene-on>.full,.scene-on>.crowd-cv,.scene-on>.crowd-key,.scene-on .lanes .clk{display:block}}
+/* [data-late]: waits for the scene to end, then enters as usual with its own --d */
+.slide.scene-on .a[data-late]{opacity:0;transition:none}
+.slide.scene-on .a[data-late][data-a=up]{transform:translateY(70px)} .slide.scene-on .a[data-late][data-a=left]{transform:translateX(-90px)} .slide.scene-on .a[data-late][data-a=right]{transform:translateX(90px)}
+
+/* chapter opening: <div class="opener"><div class="no">2</div><p class="eyebrow">…</p><h2 class="h-xl">…</h2></div>, first inside the slide */
+.opener{position:absolute;inset:0;z-index:30;background:var(--bg-dark);color:var(--on-dark);padding:390px 140px 0}
+.opener .no{position:absolute;right:190px;bottom:120px;font-family:var(--display,var(--sans));font-size:880px;line-height:.74;font-weight:var(--outline-weight);letter-spacing:-.07em;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.3);font-variant-numeric:lining-nums}
+.opener .no .fill{position:absolute;inset:-40px -60px -40px 0;padding:40px 60px 40px 0;color:var(--secnum-fill);-webkit-text-stroke:0}
+.opener>:not(.no){position:relative;z-index:1}
+.opener .eyebrow{margin-bottom:34px} .opener .eyebrow.acc,.t-light .opener .eyebrow.acc,.t-white .opener .eyebrow.acc{color:var(--accent)} .t-light .opener em,.t-white .opener em{color:var(--accent)}
+
+/* one whole, split into its parts: <div class="split"><span style="--w:64%"><b>Regulars 64%</b></span><span style="--w:36%">…</span></div> */
+.split{position:relative;display:flex;height:72px;border-radius:12px;overflow:hidden;font-size:24px;background:rgba(128,128,128,.14)}
+.split>span{flex:0 0 var(--w);min-width:0;display:flex;align-items:center;padding:0 24px;white-space:nowrap;background:var(--pc);color:var(--pi);clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--ease2) calc(var(--d,.6s) + var(--k,0)*.6s)}
+.in .split>span{clip-path:inset(0 0 0 0)}
+.split>:nth-child(1),.full .p1{--pc:var(--part-1);--pi:var(--part-1-ink);--k:0} .split>:nth-child(2),.full .p2{--pc:var(--part-2);--pi:var(--part-2-ink);--k:1} .split>:nth-child(3),.full .p3{--pc:var(--part-3);--pi:var(--part-3-ink);--k:2}
+/* the second part is hatched, so the parts differ by more than colour */
+.split>:nth-child(2){background:repeating-linear-gradient(135deg,var(--pc) 0 10px,color-mix(in srgb,var(--pc) 62%,#fff) 10px 20px)}
+.split>:nth-child(2) b{background:#fff;border-radius:99px;padding:3px 16px}
+/* …filling the screen first */
+.full{position:absolute;inset:0;z-index:30;overflow:hidden}
+.full .pt{position:absolute;left:0;top:0;bottom:0;background:var(--pc);color:var(--pi)}
+.full .p2.pt{background:repeating-linear-gradient(135deg,var(--pc) 0 26px,color-mix(in srgb,var(--pc) 62%,#fff) 26px 52px)}
+.full .fig{position:absolute;top:320px;left:140px;color:var(--pi)}
+.full .fig b{display:inline-block;font-family:var(--display,var(--sans));font-size:380px;line-height:.9;letter-spacing:-.06em;font-weight:var(--display-weight);white-space:nowrap}
+.full .fig span{display:block;width:fit-content;margin-top:26px;font-size:42px;line-height:1.15;font-weight:700;letter-spacing:-.02em} .full .p2.pt .fig span{background:#fff;color:#14110f;border-radius:99px;padding:10px 32px}
+.scene-on .split[data-full]{opacity:1;transform:none;transition:none} .scene-on .split[data-full]>span{clip-path:none;transition:none}
+
+/* crowd: rows of a name, a .split with data-n, and a figure */
+.crow{display:grid;grid-template-columns:240px 1fr 260px;align-items:center;gap:30px;padding:16px 0} .crow>b{font-size:30px}
+.crowd .split{height:74px;font-size:22px}
+.crowd-cv{position:absolute;inset:0;z-index:8;pointer-events:none}
+.crowd-key{position:absolute;z-index:9;right:140px;top:930px;font-size:24px;font-weight:600;color:var(--mute)}
+.scene-on .crowd .split>span{clip-path:none;opacity:0;transition:none} .scene-on.scene-set .crowd .split>span{opacity:1;transition:opacity .5s}
+
+/* lanes: a name, a time line per lane, a dashed cut-off date across all of them */
+.lanes{position:relative;padding:74px 0 26px;--lw:260px}
+.lane{display:grid;grid-template-columns:var(--lw) 1fr;align-items:center;height:170px} .lane .nm{font-size:30px;font-weight:700}
+.lane .trk{position:relative;height:170px}
+.lane .trk>*{position:absolute}
+.lane .bf{left:0;width:var(--at);top:82px;height:6px;background:repeating-linear-gradient(90deg,var(--mute) 0 14px,transparent 14px 22px)}
+.lane .af{left:var(--at);right:0;top:82px;height:6px;border-radius:3px;background:var(--pl,var(--accent))} .t-light .lane .af,.t-white .lane .af{background:var(--accent-on-light)}
+.lane .dm{left:calc(var(--at) - 11px);top:74px;width:22px;height:22px;background:currentColor;transform:rotate(45deg)}
+.lane .was{left:0;top:30px;font-size:22px;color:var(--mute);font-weight:600}
+.lane .now{left:calc(var(--at) + 4px);top:22px;font-size:22px;font-weight:700;white-space:nowrap;padding:6px 18px;border-radius:99px;border:2px solid var(--accent)} .t-light .lane .now,.t-white .lane .now{border-color:var(--accent-on-light)}
+.lane .nt{left:calc(var(--cut) + 16px);top:106px;font-size:24px;font-weight:700;white-space:nowrap;transform-origin:0 0} .lane .nt.l{left:auto;right:calc(100% - var(--cut) + 16px);transform-origin:100% 0}
+.lanes .ax{position:absolute;left:var(--lw);right:0;top:60px;bottom:10px;pointer-events:none}
+.lanes .cut{position:absolute;top:0;bottom:0;margin-left:-1px;border-left:3px dashed var(--accent)} .t-light .lanes .cut,.t-white .lanes .cut{border-color:var(--accent-on-light)}
+.lanes .cut span{position:absolute;bottom:100%;left:0;transform:translateX(-50%);white-space:nowrap;font-size:22px;font-weight:700;padding-bottom:8px;color:var(--accent)} .t-light .lanes .cut span,.t-white .lanes .cut span{color:var(--accent-on-light)}
+.lanes .clk{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;border-radius:3px;background:currentColor}
+
+/* people: 100 small figures, data-n of them lit one by one. Inside [data-stage] they light up while their card is in the middle */
+.people svg{display:block;width:100%;height:auto} .people g{fill:color-mix(in srgb,currentColor 18%,transparent)}
+.in .people .on{fill:var(--accent);transition:fill .2s calc(var(--pd,var(--d,.8s)) + var(--i)*.014s)} .t-light.in .people .on,.t-white.in .people .on{fill:var(--accent-on-light)} .people .part{fill-opacity:.5}
+
+/* two-way switch (with data-cycle data-once="3": it shows its second option by itself, once) and the ring that says "press me" */
+.seg{display:inline-flex;gap:6px;padding:6px;border-radius:99px;background:color-mix(in srgb,currentColor 9%,transparent)}
+.seg button{all:unset;box-sizing:border-box;position:relative;cursor:pointer;font:600 24px var(--sans);padding:14px 30px;border-radius:99px;color:inherit;opacity:.7;transition:background .35s,color .35s,opacity .35s}
+.seg button.on{opacity:1;background:var(--ink);color:var(--bg-white)} .dk .seg button.on{background:var(--on-dark);color:var(--bg-dark)}
+.seg button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.in .nudge{animation:nudge 1.5s var(--d,2.4s) 3 both} @keyframes nudge{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.55)}80%,100%{box-shadow:0 0 0 18px rgba(var(--accent-rgb),0)}}
+
 /* ======================= AUTO-CYCLING SETS (data-cycle, run by motion.js) ======================= */
 /* progress underline on the active tab, timed by --dur */
 [data-cycle] [data-tab].on::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--accent);transform-origin:left;animation:tabprog var(--dur,5s) linear forwards}
@@ -421,6 +493,8 @@ svg.mascot{width:1em;height:1em;display:inline-block;overflow:visible}
 #wordmark{position:absolute;left:60px;bottom:48px;font-weight:700;font-size:26px;letter-spacing:-.03em;white-space:nowrap}
 #wordmark span{font-weight:400;opacity:.6;margin-left:12px}
 #wordmark img{height:28px;display:block}
+/* two versions of a logo: class="for-dark" shows on dark slides, class="for-light" on light ones */
+#wordmark .for-light,#chrome.ink #wordmark .for-dark{display:none} #chrome.ink #wordmark .for-light{display:block}
 #section{position:absolute;left:140px;top:58px;font-size:16px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
 #count{position:absolute;right:140px;top:58px;font-size:17px;font-weight:600;letter-spacing:.12em;font-variant-numeric:tabular-nums;opacity:.6}
 #prog{position:absolute;left:260px;right:140px;bottom:62px;height:2px}

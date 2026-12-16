@@ -1,10 +1,12 @@
 ---
 name: swoosh-that-deck
-version: "1.2.0"
+version: "1.3.0"
 description: >-
   Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
   draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh
-  in, letters rise, and one gesture moves one slide. You design the slides; this adds the motion
+  in, letters rise, and one gesture moves one slide. For the two or three slides that carry the finding,
+  a scene acts it out first: a crowd sorts itself into bars, a figure fills the screen and shrinks into
+  its chart. You design the slides; this adds the motion
   (classes and attributes on plain HTML) with choreography rules, reduced motion, one-file bundling
   and checks that can fail. Four themes, one (cream) with a light / dark switch and a pixel mascot that
   says a slide's point. Use to add motion to an HTML deck or build one with motion. PowerPoint is
@@ -28,6 +30,9 @@ motion working and copy the markup, the way you'd flip through a swatch book.
 | The slide's point is… | Motion | Markup |
 |---|---|---|
 | one number ("1,240 plants", "+4.5%") | it counts up from zero, keeping its sign, unit and separators | `<span class="count" data-to="1240" data-sep>` |
+| a figure that moved ("31.5% last year, 46% now") | it counts from the old value to the new one | `<span class="count" data-from="31.5" data-to="46">` |
+| "17 in every 100 people" | 100 small figures, 17 of them light up one by one | `<div class="people" data-n="17">` |
+| "the fair comparison is this one" | a switch starts on the misleading view and moves to the fair one by itself, once | `data-cycle data-once="3"` with `.seg` and `.panels` |
 | one phrase that matters most | a highlight wipes in behind it, or a marker sweeps under it | `class="hlbox"` / `class="hl"` with a `--d` after the headline |
 | a headline the room should read first | letters (or words, for long lines) rise out of a mask | `class="kt"` / `class="kt words"` |
 | things flowing from A to B | the lines draw themselves, then dots keep travelling along them | `<path class="draw" data-dot>`; `class="flowdash"` for a marching dash |
@@ -39,6 +44,9 @@ motion working and copy the markup, the way you'd flip through a swatch book.
 | a dense table or a lot of text | almost nothing: one fade-in for the block | `class="a" data-a="fade"` |
 | one plain-spoken line, the slide's point in a few words | the pixel mascot springs up and a speech bubble rises after | `<div class="says"><svg class="mascot"><use href="#m-happy"/></svg><div class="bubble">…</div></div>` |
 | a headline about something you can picture | a tiny drawing in a pill rides inside the headline and rises with its word | `<span class="pp"><svg>…</svg></span>` inside the `.kt` |
+
+**The two or three slides that carry the finding can get a scene**: a few seconds that act it out before the slide
+settles. See "Scenes" below.
 
 If a slide's point isn't in the table, the default is a plain rise (`data-a="up"`) in reading order. One hero
 motion per slide; the rest is the quiet entrance (see Choreography).
@@ -80,7 +88,8 @@ link for you).
 | Light / dark | — | — | — | **T** or the ◐ button: the cream slides turn dark brown and back; dark slides stay dark. Follows the system until switched; the choice is kept in that browser. |
 
 The wordmark is `<div id="wordmark">Name<span>subtitle</span></div>`; put an `<img>` of your logo inside it
-instead if you have one (`deck.py bundle` inlines it). `mono` rules: the accent on 1–3 words per slide only, never
+instead if you have one (`deck.py bundle` inlines it). A logo with a light and a dark version: put both in, the one for
+dark slides with `class="for-dark"`, the one for light slides with `class="for-light"`. `mono` rules: the accent on 1–3 words per slide only, never
 a background; dark slides for cover, dividers and close. For your own brand, copy a `[data-theme=…]` token block
 in `motion.css`, rename it, and change the tokens only. A brand that wants light and dark: copy cream's block and
 its two dark-mode blocks (`--modes:1` turns the switch on).
@@ -135,7 +144,7 @@ Delays: put `style="--d:.6s"` on the element. Everything plays when the slide be
 **Numbers and lines (motion.js)**
 | Markup | What |
 |---|---|
-| `<span class="count" data-to="98.5" data-dec="1" data-pre="£" data-suf="%" data-sep>` | counts up from 0 over 1.8s, ease-out (quartic); starts after the parent's `--d` |
+| `<span class="count" data-to="98.5" data-dec="1" data-pre="£" data-suf="%" data-sep>` | counts up from 0 over 1.8s, ease-out (quartic); starts after the parent's `--d`. `data-from="48"` starts from an earlier value instead of 0 |
 | `<path class="draw" style="--d:1s">` (also `line`, `polyline`) | line draws itself over 1.8s |
 | `<path class="draw" data-dot>` / `data-dot="var(--accent-2)"` | + a glowing dot loops along it forever (2.2s), appearing 1s after the line starts |
 | `data-stagger="1.6,0.15"` on a parent | sets `--d` on each child: 1.6s, 1.75s, 1.9s… |
@@ -160,22 +169,64 @@ Delays: put `style="--d:.6s"` on the element. Everything plays when the slide be
 | `svg.mascot` with `<use href="#m-happy">` (`#m-hmm`, `#m-wow`) | a little pixel calendar with three moods; motion.js adds the drawings when a deck uses one. Its outline follows the text colour, its top the accent (`--mascot-top` to change it) |
 | `.pp` | picture pill: a small drawing (any inline `<svg>`) in a soft accent pill, sized to the headline; inside `.kt` it rises as one word |
 | `<path class="flowdash">` | dashed line whose dashes march along it forever (1.4s loop) — "data is flowing" |
+| `.split` > `<span style="--w:64%"><b>…</b></span>` (up to three) | one bar divided into its parts, which wipe in left to right; the second is hatched so the parts differ by more than colour |
+| `.people data-n="17"` (`data-of="100"`) | draws a crowd of small figures and lights up `data-n` of them one by one, from the bottom row |
+| `.seg` of `<button data-tab>` | a pill-shaped two-way switch |
+| `.nudge` on a control | a soft ring pulses three times to say "press me"; the first click ends it |
 | `.lift` | card lifts 8px with an accent shadow on hover |
 | `.drift` | slow float for screenshots |
 
 **Auto-cycling sets** — `data-cycle data-every="5000"` on a container holding `[data-tab]` items and,
 optionally, `[data-panel]` items (matched by order). The active tab gets `.on` and a progress underline timed to
 `data-every`; click pauses. `data-wait="2600"` = start with nothing selected, begin after 2.6s.
-`data-hover` = hovering a tab selects it. `.nobar` hides the underline.
+`data-hover` = hovering a tab selects it. `.nobar` hides the underline. `data-once="3"` = don't cycle: show the first
+option, move to the second after 3s, and stay there (the switch demonstrates itself, then it's the viewer's).
 - `.accord` — accordion: active column widens 1→3.2, its `.bd` rises in after .35s (the "Recurring reports" slide)
 - `.seltabs` + `.panels` — vertical selector, panels cross-fade and rise 14px (dashboards gallery)
 - `.spot` — highlight one of many: the others dim to 42%, `path[data-panel]` lines glow (agenda)
+
+## Scenes — for the two or three slides that carry the finding
+
+A scene acts out the slide's point for a few seconds, then leaves the finished slide. It plays when you arrive
+forwards and on `R`, never on the way back; pressing next skips it; print and reduced motion get the finished slide.
+
+| The finding | Scene | Markup |
+|---|---|---|
+| a new chapter starts | a giant outlined number fills a dark screen beside the chapter's title, then a circle closes into the slide's small heading (3s) | `<div class="opener"><div class="no">2</div><p class="eyebrow acc">…</p><h2 class="h-xl">…</h2></div>` first in the slide; it closes into the slide's `.eyebrow` (or `data-into="selector"`) |
+| "the mix changed": who is in each group | a crowd of grey dots gathers into the bars, then sorts itself by colour (4.5s) | `<div class="crowd" data-per="10" data-key="One dot is 10 plants">` around rows (`.crow`) that hold a `.split data-n="1240"` |
+| one part explains most of a total | the total fills the whole screen, its parts take their share, then it all shrinks into the slide's bar (5s) | `.split data-full data-whole="18%" data-whole-label="…"`, each part with `data-big="12" data-label="…"` |
+| "it happened earlier, not more": timing across two or more rows | one clock runs along every row and pauses on the cut-off date, so the room sees who has changed by then (6s) | `<div class="lanes" data-cut="55" data-cut-label="Stocktake">` with `<div class="lane" data-at="76" data-before="…" data-after="…" data-note="…">Last year</div>`; positions are % of the time axis |
+| a ranking the room should take in one item at a time | each card takes the middle of the slide, then goes to its place (1.2s each) | `data-stage` on the row of cards: last card first, building to the first; `data-stage="forward"` starts from the first |
+
+`[data-late]` on an `.a` element makes it wait for the scene to end (the total, the takeaway line, the source note).
+
+**Using them well**
+- **Two or three in a deck, and never two in a row** (a chapter's opener aside). If every slide performs, none of them is the finding.
+- **The finished slide says everything the scene says.** People jump to a slide, print it, or get it without motion.
+- **Let the size match the evidence.** A full-screen moment tells the room "this is big"; don't give it to a group of
+  12 people or a difference you'd call small in words.
+- **Grey until it means something.** In a crowd, colour arrives only when each dot is in its group.
+- **Draw the numbers you have.** `data-n`, `--w` and `data-at` come from the data; a dot stands for a stated count.
+- **Rehearse the pause.** It's 3 to 6 seconds in which the presenter lets the slide talk. Cut the scene if they'd talk over it.
+
+**Your own scene:** `__deck.scene(slide, play, {cover})` after `motion.js` loads. Start everything through `k`, and leaving
+the slide stops all of it:
+```js
+__deck.scene(document.querySelector('#map'), k => {
+  k.an(k.s.querySelector('.van'), [{ transform: 'translateX(-600px)' }, { transform: 'none' }], { duration: 1800, delay: 600 });
+  k.at(2600, k.end);            // always finish with k.end
+});
+```
+`k.at(ms, fn)` timer · `k.an(el, keyframes, options)` animation · `k.frame(fn)` every frame · `k.box(el)` its place on the
+stage · `k.style(el, prop, value)` a style that is undone after. `{cover:true}` is for a layer over the whole slide: the slide
+stays in its start state until `k.entrance()`. Style the layer under `.scene-on` in CSS, so it's hidden the rest of the time.
 
 ## Choreography — the rhythm that makes it feel produced
 
 1. **One order per slide:** eyebrow (0–.2s) → headline `.kt` (.15–.35s) → supporting line `up` (.5–1.2s) → main
    visual (.6–1.6s) → details staggered .08–.2s apart → ambient loops last (dots, pulses).
-2. **Every slide finishes its entrance by ~3s.** Past that, the audience is waiting.
+2. **Every slide finishes its entrance by ~3s.** Past that, the audience is waiting. A scene is the one exception, which is
+   why a deck gets two or three.
 3. **Two easings only:** `--ease` (.16,1,.3,1 — fast out, long settle) for movement, `--ease2` (.7,0,.2,1 —
    slow-fast-slow) for wipes, rails and drawing; `--spring` only for pops.
 4. **Loops are quiet and slow** (5–26s), and only on hero, chapter, close and diagrams — never on dense content.
@@ -190,13 +241,16 @@ optionally, `[data-panel]` items (matched by order). The active tab gets `.on` a
 - Space or Enter on a button or link you've tabbed to presses it and does not also move the deck, so a switch or
   tab set inside a slide works from the keyboard. A mouse click on a button leaves no focus behind, so a presenter
   who clicked one can still press Space to go on. Arrow keys always move the deck.
-- `window.__deck = {go(i), cur(), next(), prev(), onEnter(slide, fn), onLeave(slide, fn)}` — use `onEnter` for
+- `window.__deck = {go(i), cur(), next(), prev(), replay(), onEnter(slide, fn), onLeave(slide, fn), scene(slide, play)}` — use `onEnter` for
   any custom slide script (dashboards, calculators) so it restarts on each visit and stops on leave.
 - Reduced motion: CSS collapses transitions; JS shows final counter values, skips line drawing and travelling
   dots, and stops auto-cycling.
 - Never put an inline `opacity` on an element with class `a` — it overrides the fade (use an rgba colour).
 - Class names in the kit are global: check a new deck class does not collide with one in `motion.css`
   (`grep -n '^\.<name>' kit/motion.css`). (`.acc` once collided and pushed a slide's content 640px down.)
+- **Check it against the rest of the deck too:** `grep -c '<name>' deck.html` must be 0 before you add it. In a deck built
+  over several days, short names such as `.row2`, `.st` or `.r` clash, and it is often a *different* slide that breaks.
+  Name new classes after the slide (`.prices-card`), then compare every slide with the last good build (below).
 
 ## Check before sending
 
@@ -204,13 +258,18 @@ optionally, `[data-panel]` items (matched by order). The active tab gets `.on` a
 cd <folder>
 uv run --quiet --with playwright python3 -I <skill>/tools/check_deck.py deck.single.html
 uv run --quiet --with playwright --with pillow python3 -I <skill>/tools/film.py deck.single.html frames 1,2,3 0.15,0.5,1.0,2.0,3.5
+uv run --quiet --with playwright --with pillow python3 -I <skill>/tools/compare.py last-good.html deck.single.html --allow 4
 ```
-- `check_deck.py`: wheel bursts, mouse notch, keys and swipes each move exactly one slide; reduced-motion viewers
-  see every element with final values. Run it 3 times (timing-based).
+- `check_deck.py`: wheel bursts, mouse notch, keys and swipes each move exactly one slide; every scene plays, can be
+  skipped, and ends on the finished slide; reduced-motion viewers see every element with final values. Run it 3 times
+  (timing-based).
+- `compare.py`: photographs every finished slide of two builds and names the ones that differ. Keep the last good
+  `deck.single.html` and run it after each edit: `--allow` lists the slides you meant to change, `--out` saves before | after
+  pictures. One edited slide can break another through a shared class name.
 - Window size: the checks run at 1920×1080. Also open the deck in a smaller window (e.g. 1280×800): the stage must sit
   centred with even black bars. (CSS grid centring pushes the stage right and down once the window is smaller
   than the stage, so `fit()` centres by hand; keep it that way.)
-- `film.py`: one strip of 5 frames per listed slide in `frames/` — look at each strip; a check that passes does
+- `film.py`: one strip of 5 frames per listed slide in `frames/` (for a scene, spread the times over its length) — look at each strip; a check that passes does
   not prove the slide looks right. Check one dark and one light slide per theme, and a cream deck in both modes.
 - Text that fits by eye can still run into the counter and progress bar along the bottom (ember, neon, cream):
   on each slide, the lowest element should end above the top of `#count`. Measure it in the browser rather than
