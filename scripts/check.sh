@@ -50,6 +50,8 @@ new_and_bundle() { local th rc=0
   done
   # cream swaps in its own fonts (Fontshare) and puts the pixel mascot in the wordmark; the others keep Google Fonts
   grep -q 'api.fontshare.com' "$TMP/cream/deck.html" && ! grep -q 'fonts.googleapis.com' "$TMP/cream/deck.html" || { echo "cream: fonts not swapped"; return 1; }
+  # one link per font: Fontshare can send the wrong font when one link asks for two
+  grep -q 'f\[\]=cabinet-grotesk@' "$TMP/cream/deck.html" && grep -q 'f\[\]=satoshi@' "$TMP/cream/deck.html" && ! grep -q 'f\[\]=.*f\[\]=' "$TMP/cream/deck.html" || { echo "cream: each font needs its own link"; return 1; }
   grep -q '<div id="wordmark"><svg class="mascot"' "$TMP/cream/deck.html" || { echo "cream: no mascot in the wordmark"; return 1; }
   grep -q 'fonts.googleapis.com' "$TMP/ember/deck.html" && ! grep -q '<div id="wordmark"><svg' "$TMP/ember/deck.html" || { echo "ember: cream setup leaked into another theme"; return 1; }
   return $rc; }
