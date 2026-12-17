@@ -13,9 +13,11 @@ SKILL = Path(__file__).resolve().parent.parent
 THEMES = ('ember', 'neon', 'mono', 'cream')
 GOOGLE_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
                 '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">')
-# cream's type (Cabinet Grotesk titles, Satoshi text) comes from Fontshare, and its wordmark carries the pixel mascot
+# cream's type (Cabinet Grotesk titles, Satoshi text) comes from Fontshare, and its wordmark carries the pixel mascot.
+# One link per font: asked for both in one link, Fontshare sent Switzer instead of Satoshi (Dec 2026)
 CREAM_FONTS = ('<link rel="preconnect" href="https://api.fontshare.com" crossorigin>\n'
-               '<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">')
+               '<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&display=swap" rel="stylesheet">\n'
+               '<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">')
 
 
 def new(folder: Path, theme: str, source: str = 'shell.html'):

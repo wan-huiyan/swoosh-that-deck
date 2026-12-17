@@ -226,6 +226,8 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 ## 📜 Version history
 
+- **1.4.1** (Dec 2026): the `cream` theme loads each font with its own link. Asked for both in one link, Fontshare sent the wrong
+  body font. To fix a deck you already made, split its Fontshare link into one link per font.
 - **1.4.0** (Dec 2026): `data-rowlight` lights up the row under the mouse in any table, grid or list, so a presenter can point at
   one row of many. Bar charts already did this; tables now can too.
 - **1.3.0** (Dec 2026): scenes. Five that act out a finding before the slide settles (`.opener`, `.crowd`, `.split data-full`,
