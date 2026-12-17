@@ -1,6 +1,6 @@
 ---
 name: swoosh-that-deck
-version: "1.3.0"
+version: "1.4.0"
 description: >-
   Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
   draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh
@@ -41,7 +41,7 @@ motion working and copy the markup, the way you'd flip through a swatch book.
 | a set of equal items | they rise in one after another, left to right | `class="a" data-a="up"` + `data-stagger="1.6,0.15"` on the row |
 | several options, one at a time | an accordion, tabs with a timer underline, or a highlight walking a list | `data-cycle data-every="5000"` |
 | a new chapter | an iris opens from the centre; a big outlined number fills from the bottom | `data-wipe` on the slide, `.secnum` |
-| a dense table or a lot of text | almost nothing: one fade-in for the block | `class="a" data-a="fade"` |
+| a dense table or a lot of text | almost nothing: one fade-in for the block, and the row under the mouse lights up | `class="a" data-a="fade"`; `data-rowlight` on the rows |
 | one plain-spoken line, the slide's point in a few words | the pixel mascot springs up and a speech bubble rises after | `<div class="says"><svg class="mascot"><use href="#m-happy"/></svg><div class="bubble">…</div></div>` |
 | a headline about something you can picture | a tiny drawing in a pill rides inside the headline and rises with its word | `<span class="pp"><svg>…</svg></span>` inside the `.kt` |
 
@@ -174,6 +174,7 @@ Delays: put `style="--d:.6s"` on the element. Everything plays when the slide be
 | `.seg` of `<button data-tab>` | a pill-shaped two-way switch |
 | `.nudge` on a control | a soft ring pulses three times to say "press me"; the first click ends it |
 | `.lift` | card lifts 8px with an accent shadow on hover |
+| `data-rowlight` on whatever holds the rows (a `<tbody>`, a grid table, a list) | the row under the mouse lights up: its first cell turns accent, the row gets a soft tint, anything in it marked `.lit` glows. Header rows take class `hd`. Use it on every table or chart of 5 rows or more, so the presenter can point at a row; `.bars` has it built in. If you rebuild a `.bars` chart as a table, put it back with this |
 | `.drift` | slow float for screenshots |
 
 **Auto-cycling sets** — `data-cycle data-every="5000"` on a container holding `[data-tab]` items and,
