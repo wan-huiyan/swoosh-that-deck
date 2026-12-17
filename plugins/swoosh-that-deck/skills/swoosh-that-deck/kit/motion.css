@@ -315,6 +315,17 @@ b,strong{font-weight:700}
 .bars .row-b:hover .lb{color:var(--accent)}
 .bars .row-b:hover .bx{filter:brightness(1.2) drop-shadow(0 0 12px rgba(var(--accent-rgb),.7))}
 
+/* the row under the mouse lights up: its first cell turns accent, the row gets a soft tint, and anything in it marked .lit (a bar,
+   a key cell) glows. Put data-rowlight on the element that holds the rows: a <tbody>, a grid table, a list. A header row with
+   class hd stays still. Only for a mouse: nothing happens on touch, so never hide information behind it */
+@media (hover:hover){
+[data-rowlight]>:not(.hd):hover{background-color:var(--row-tint,rgba(var(--accent-rgb),.12))}
+[data-rowlight]>:not(.hd)>:first-child:not(.a){transition:color .2s}
+[data-rowlight]>:not(.hd):hover>:first-child{color:var(--accent);color:color-mix(in srgb,var(--accent) 80%,currentColor)}
+[data-rowlight]>:not(.hd):hover .lit{filter:drop-shadow(0 0 10px rgba(var(--accent-rgb),.7))}
+}
+[data-theme="mono"]{--row-tint:rgba(127,127,127,.16)} /* the accent is never a fill in this theme */
+
 /* grid of tiles that spring in with a stagger (team squares, calendar days, matrix ticks) */
 .tiles{display:grid;gap:8px}
 .tiles i{aspect-ratio:1;border-radius:9px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700;color:rgba(255,255,255,.5);transform:scale(0);transition:transform .45s var(--spring) var(--d)}
