@@ -548,3 +548,8 @@ body:hover .nav{opacity:.85}
 /* ======================= REDUCED MOTION ======================= */
 /* CSS side; motion.js also skips counters, line drawing, travelling dots and auto-cycling */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}}
+
+/* key number (.keynum): the one figure to read, in the accent; motion.js grows and flashes it once the numbers land */
+.keynum{display:inline-block;color:var(--key-color,var(--accent));transform-origin:center 70%;font-variant-numeric:tabular-nums}
+.t-light .keynum,.t-white .keynum{color:var(--key-color-light,var(--accent-on-light))}
+[data-theme="neon"],[data-theme="mono"]{--key-flash:var(--accent-2)}
