@@ -226,6 +226,8 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 ## 📜 Version history
 
+- **1.5.1** (Dec 2026): the key number now eases into its peak and out again, step by step, so it swells and settles
+  instead of popping and fading.
 - **1.5.0** (Dec 2026): `.keynum` marks the one number to read. After the bars grow and the counts land, it grows 12%, flashes amber
   and settles back in the accent colour, so the eye lands on it last. Reduced motion keeps the accent colour only.
 - **1.4.1** (Dec 2026): the `cream` theme loads each font with its own link. Asked for both in one link, Fontshare sent the wrong

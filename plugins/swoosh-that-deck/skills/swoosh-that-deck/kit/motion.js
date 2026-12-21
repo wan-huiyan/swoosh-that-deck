@@ -122,8 +122,9 @@ function runKeys(s, late){
     if (RM) return; // the accent colour alone marks it
     const cs = getComputedStyle(el), cnt = el.matches('.count') ? el : el.querySelector('.count');
     const wait = (parseFloat(cs.getPropertyValue('--d')) || 0) * 1000 + (cnt ? 200 + +(cnt.dataset.dur || 1800) : 900) + 300 + (parseFloat(cs.getPropertyValue('--kd')) || 0) * 1000;
-    el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)', color: cs.getPropertyValue('--key-flash').trim() || '#e8a33d', offset: .4 }, { transform: 'scale(1)' }],
-      { duration: 1600, delay: wait, easing: 'cubic-bezier(.22,.7,.2,1)' });
+    const E = 'cubic-bezier(.22,.7,.2,1)'; // eased per step, as a CSS keyframe animation is: a slow swell to the peak at 40%, then a slow settle
+    el.animate([{ transform: 'scale(1)', easing: E }, { transform: 'scale(1.12)', color: cs.getPropertyValue('--key-flash').trim() || '#e8a33d', offset: .4, easing: E }, { transform: 'scale(1)' }],
+      { duration: 1600, delay: wait });
   });
 }
 
