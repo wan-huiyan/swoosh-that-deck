@@ -1,6 +1,6 @@
 ---
 name: swoosh-that-deck
-version: "1.5.0"
+version: "1.5.1"
 description: >-
   Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
   draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh
@@ -146,7 +146,7 @@ Delays: put `style="--d:.6s"` on the element. Everything plays when the slide be
 | Markup | What |
 |---|---|
 | `<span class="count" data-to="98.5" data-dec="1" data-pre="£" data-suf="%" data-sep>` | counts up from 0 over 1.8s, ease-out (quartic); starts after the parent's `--d`. `data-from="48"` starts from an earlier value instead of 0 |
-| `<span class="keynum">…</span>` around a number (or on the `.count` itself) | **key number:** the one figure to read. It shows in the accent colour; once the numbers have landed it grows 12%, flashes amber (`--key-flash`) and settles back, so the eye lands on it last. `style="--kd:1.6s"` waits longer, for a second key number after the first. One or two per slide; leave the rest of the figures in the plain text colour |
+| `<span class="keynum">…</span>` around a number (or on the `.count` itself) | **key number:** the one figure to read. It shows in the accent colour; once the numbers have landed it swells 12%, flashes `--key-flash` (amber on the warm themes, the second accent on the others) and settles back, so the eye lands on it last. `style="--kd:1.6s"` waits longer, for a second key number after the first. One or two per slide; leave the rest of the figures in the plain text colour |
 | `<path class="draw" style="--d:1s">` (also `line`, `polyline`) | line draws itself over 1.8s |
 | `<path class="draw" data-dot>` / `data-dot="var(--accent-2)"` | + a glowing dot loops along it forever (2.2s), appearing 1s after the line starts |
 | `data-stagger="1.6,0.15"` on a parent | sets `--d` on each child: 1.6s, 1.75s, 1.9s… |
