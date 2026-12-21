@@ -1,6 +1,6 @@
 ---
 name: swoosh-that-deck
-version: "1.5.1"
+version: "1.6.0"
 description: >-
   Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
   draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh
@@ -8,8 +8,8 @@ description: >-
   a scene acts it out first: a crowd sorts itself into bars, a figure fills the screen and shrinks into
   its chart. You design the slides; this adds the motion
   (classes and attributes on plain HTML) with choreography rules, reduced motion, one-file bundling
-  and checks that can fail. Four themes, one (cream) with a light / dark switch and a pixel mascot that
-  says a slide's point. Use to add motion to an HTML deck or build one with motion. PowerPoint is
+  and checks that can fail. Six themes: three soft ones (scrapbook, the default; quest; cream) with a light /
+  dark switch, a pixel mascot that says a slide's point and a tab icon each, and three plain ones. Use to add motion to an HTML deck or build one with motion. PowerPoint is
   not covered; one captioned explainer animation inside a slide is wiggle-that-diagram.
 metadata:
   short-description: Motion for HTML slide decks
@@ -57,8 +57,8 @@ motion per slide; the rest is the quiet entrance (see Choreography).
 `<skill>` below is this skill's folder (e.g. `~/.claude/skills/swoosh-that-deck`).
 
 ```bash
-python3 <skill>/tools/deck.py new <folder> [--theme ember|neon|mono|cream]        # a blank two-slide deck + kit/
-python3 <skill>/tools/deck.py catalogue <folder> [--theme ember|neon|mono|cream]  # every motion working, to copy from
+python3 <skill>/tools/deck.py new <folder> [--theme scrapbook|quest|cream|ember|neon|mono]  # a blank two-slide deck + kit/
+python3 <skill>/tools/deck.py catalogue <folder> [--theme scrapbook|quest|cream|ember|neon|mono]  # every motion working, to copy from
 ```
 `new` writes `<folder>/deck.html` (a cover and one empty slide, with the stage, chrome and script wired up) and
 `<folder>/kit/` (motion.css, motion.js). Build your slides in `deck.html`; never edit the kit per deck.
@@ -74,11 +74,26 @@ python3 <skill>/tools/deck.py bundle <folder>/deck.html
 ```
 → `deck.single.html` with CSS, JS and every local image (including CSS `url(...)`) inlined as base64. It
 lists anything it could not inline. Fonts still load from Google Fonts (`cream`: from Fontshare; `deck.py` swaps the
-link for you).
+links for each theme).
 
 ## Themes — `<body data-theme="…">` (colour tokens, so motion follows your palette)
 
-| | `ember` (default) | `neon` | `mono` | `cream` |
+**The soft themes** (`scrapbook` default, `quest`, `cream`) share their own pieces in place of the corporate-deck
+ones: small labels are sentence-case tags with a dot (not spaced capitals behind a rule), backgrounds are dot paper or
+stars (not a blueprint grid), chapter numbers and word stacks are solid (not outlined), the slide counter is a pill,
+and each has a tab icon (`deck.py` adds it). All three switch light / dark on **T**.
+
+| | `scrapbook` (default) | `quest` |
+|---|---|---|
+| Colours | peach desk `#f4e3da`, paper `#fffaf3`, plum dark slides `#3b2a38`, rose `#ee8fa6` (text on light: `#b8476a`), lilac `#cdb8ee`, butter `#fbe3a0` | night `#1a1931` / `#2b2a55`, lilac light slides `#f5f0fb`, gold `#ffd36e`, pink `#f7a9c4` (text on light: `#b0436d`) |
+| Type | Caveat 700 titles (handwritten) over Atkinson Hyperlegible | Nunito 900 titles and text, Silkscreen for small labels |
+| Extras | washi tape on light cards, a heart riding the progress bar, hearts and sparkles drifting on covers | twinkling star backgrounds, a pixel star on the progress bar, pixel stars drifting on covers |
+
+`check.sh` fails if scrapbook or quest reuses a colour from ember, neon or mono.
+
+The plain themes stay in the kit for decks that need them:
+
+| | `ember` | `neon` | `mono` | `cream` |
 |---|---|---|---|---|
 | Colours | warm charcoal `#14110f`, card `#1e1916`, terracotta `#d96a5b`, sand, rose `#ff245b` as progress tip only | navy `#060A14`, green `#1FD17A`, yellow `#FFD23F`, cream | black, charcoal `#1E1E1E`, white, violet `#7C5CFF` | cream `#f6efe8` light slides, dark brown `#14110f` dark slides, terracotta `#d96a5b`; white text on the accent uses `#b84f42` |
 | Big titles | Inter Tight 800 | Inter Tight 800 | Helvetica Neue **Light 300** | Cabinet Grotesk 800 over Satoshi text (Fontshare) |
@@ -187,6 +202,11 @@ option, move to the second after 3s, and stay there (the switch demonstrates its
 - `.accord` — accordion: active column widens 1→3.2, its `.bd` rises in after .35s (the "Recurring reports" slide)
 - `.seltabs` + `.panels` — vertical selector, panels cross-fade and rise 14px (dashboards gallery)
 - `.spot` — highlight one of many: the others dim to 42%, `path[data-panel]` lines glow (agenda)
+
+**Status pieces** (from a call-prep deck; catalogue slide 20): `.bento` holds one `.ptile.big` lead tile beside
+four `.ptile`s; `.pnum` is a tile's big number (a `.count` inside it counts up); `.pchip.c-done` / `.c-todo` / `.c-open` /
+`.c-warn` is a status chip; `.pcal` is a row of day chips that spring in (`.used` filled, `.same` outlined); `.ask` is the
+question to raise on the call; `.pnote` a quiet note. Light slides; colours come from the theme.
 
 ## Scenes — for the two or three slides that carry the finding
 

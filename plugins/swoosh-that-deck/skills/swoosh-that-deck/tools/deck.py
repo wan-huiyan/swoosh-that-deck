@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """swoosh-that-deck deck tool.
 
-  deck.py new <folder> [--theme ember|neon|mono|cream|scrapbook|quest]        a blank two-slide deck + the kit, for your own layout
-  deck.py catalogue <folder> [--theme ember|neon|mono|cream|scrapbook|quest]  the 14-slide catalogue: every motion working, to watch and copy from
+  deck.py new <folder> [--theme scrapbook|quest|cream|ember|neon|mono]        a blank two-slide deck + the kit, for your own layout
+  deck.py catalogue <folder> [--theme scrapbook|quest|cream|ember|neon|mono]  the 21-slide catalogue: every motion working, to watch and copy from
   deck.py bundle <deck.html> [out.html]     inline motion.css, motion.js and every local image as base64
                                              -> one self-contained file to forward (default: <deck>.single.html)
 """
@@ -10,7 +10,7 @@ import base64, mimetypes, re, shutil, sys
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
-THEMES = ('ember', 'neon', 'mono', 'cream', 'scrapbook', 'quest')
+THEMES = ('scrapbook', 'quest', 'cream', 'ember', 'neon', 'mono')
 # themes with the pixel mascot in the wordmark, their own fonts and a tab icon
 SOFT = ('cream', 'scrapbook', 'quest')
 GOOGLE_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
@@ -98,7 +98,7 @@ def bundle(deck: Path, out: Path):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if len(a) >= 2 and a[0] in ('new', 'catalogue'):
-        new(Path(a[1]), a[a.index('--theme') + 1] if '--theme' in a else 'ember',
+        new(Path(a[1]), a[a.index('--theme') + 1] if '--theme' in a else 'scrapbook',
             'shell.html' if a[0] == 'new' else 'catalogue.html')
     elif len(a) >= 2 and a[0] == 'bundle':
         d = Path(a[1])

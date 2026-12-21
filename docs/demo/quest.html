@@ -9,10 +9,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Crect width='32' height='32' rx='7' fill='%232b2a55'/%3E%3Cg transform='translate(3 4) scale(2.6)'%3E%3Cpath d='M4 0h1v1h-1zM5 0h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1z' fill='%23ffd36e' stroke='%23ffd36e' stroke-width='.08'/%3E%3Crect x='3.5' y='4' width='.9' height='1.2' fill='%232a2540'/%3E%3Crect x='5.6' y='4' width='.9' height='1.2' fill='%232a2540'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 /* swoosh-that-deck · motion.css
-   Every colour is a role token, so one attribute restyles everything:
-   <body data-theme="ember"> (default: warm charcoal + terracotta), "neon" (navy / green / yellow, glowing)
-   "mono" (black / white / one violet accent, light titles) or "cream" (warm cream + terracotta, friendly display
-   type, a pixel mascot, and a light / dark switch on T). */
+   Every colour is a role token, so one attribute restyles everything: <body data-theme="…">.
+   Soft themes: "scrapbook" (peach paper, handwritten titles, washi tape, a heart on the progress bar), "quest" (night
+   sky, pixel labels, twinkling stars) and "cream" (warm cream, a pixel mascot); all three switch light / dark on T.
+   Plain themes: "ember" (warm charcoal + terracotta), "neon" (navy / green / yellow, glowing), "mono" (black / white /
+   one violet accent, light titles). */
 
 /* ======================= THEME TOKENS ======================= */
 :root, [data-theme="mono"]{
@@ -237,6 +238,37 @@
   background:var(--floaters) 0 0/600px 600px;opacity:.8;animation:floatup 40s linear infinite}
 @keyframes floatup{to{background-position:0 -600px}}
 @media (prefers-reduced-motion:reduce){:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .t-hero::after,[data-theme="quest"] .grid-bg::before{animation:none}}
+
+/* ======================= STATUS PIECES (from a call-prep deck) =======================
+   .bento: one big lead tile beside small tiles. .ptile: a tile; .pnum: its big number; .pchip: a status chip
+   (.c-done / .c-todo / .c-open / .c-warn); .pcal: a row of day chips (.used filled, .same outlined);
+   .ask: the question to raise; .pnote: a quiet note. Light slides only; every colour comes from the theme tokens. */
+.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:20px;height:470px;margin-top:34px}
+.ptile{background:var(--surface,#fff);border:1px solid var(--line);border-radius:30px;padding:30px 34px;position:relative;overflow:hidden}
+.dk .ptile,.t-dark .ptile{background:var(--card-dark);border-color:rgba(255,255,255,.08)}
+.ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.ptile h3{font-size:26px;letter-spacing:-.01em;line-height:1.15}
+.ptile p{font-size:20px;line-height:1.4;color:var(--ink-2);margin-top:6px}
+.pnum{display:block;font-family:var(--display,var(--sans));font-weight:var(--display-weight);letter-spacing:-.04em;line-height:.9;font-size:92px;margin:14px 0 6px;font-variant-numeric:tabular-nums}
+.bento .big{grid-row:span 2;background:var(--solid,var(--accent-on-light));border-color:transparent;color:#fff}
+.bento .big .pnum{font-size:200px;margin-top:30px}
+.bento .big p{color:rgba(255,255,255,.92);font-size:24px;max-width:19em}
+.pchip{display:inline-flex;align-items:center;gap:9px;font-size:18px;font-weight:700;border-radius:99px;padding:6px 16px;white-space:nowrap;flex:none}
+.pchip::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.bento .big .pchip{background:rgba(255,255,255,.22);color:#fff}
+.c-done{background:#dcefe2;color:#2c6e4a} .c-open{background:#ebe4fb;color:#5f46a8} .c-warn{background:#fbe5cc;color:#8a5519}
+.c-todo{background:rgba(var(--accent-rgb),.18);color:var(--accent-on-light)}
+.pcal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px}
+.pcal span{display:flex;flex-direction:column;align-items:center;justify-content:center;height:58px;border-radius:14px;background:var(--sunk,rgba(0,0,0,.06));font-weight:700;font-size:20px;line-height:1.05;color:var(--ink-2);border:3px solid transparent;transform:scale(0);transition:transform .45s var(--spring) var(--d,0s)}
+.in .pcal span{transform:none}
+.pcal span i{font-style:normal;font-size:13px;font-weight:500;color:var(--mute)}
+.pcal span.same{border-color:var(--accent-2)}
+.pcal span.used{background:var(--solid,var(--accent-on-light));color:#fff} .pcal span.used i{color:rgba(255,255,255,.85)}
+.ask{background:rgba(var(--accent-rgb),.16);border-radius:24px;padding:22px 30px;font-size:25px;line-height:1.4}
+.ask b{color:var(--accent-on-light)}
+.pnote{background:var(--surface-2,rgba(0,0,0,.04));border-radius:24px;padding:20px 28px;font-size:21px;line-height:1.45;color:var(--ink-2)}
+.pnote b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.pcal span{transform:none;transition:none}}
 
 /* ======================= STAGE + SLIDE TRANSITIONS ======================= */
 *{box-sizing:border-box;margin:0;padding:0}
@@ -662,6 +694,11 @@ body:hover .nav{opacity:.85}
 /* ======================= REDUCED MOTION ======================= */
 /* CSS side; motion.js also skips counters, line drawing, travelling dots and auto-cycling */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}}
+
+/* key number (.keynum): the one figure to read, in the accent; motion.js grows and flashes it once the numbers land */
+.keynum{display:inline-block;color:var(--key-color,var(--accent));transform-origin:center 70%;font-variant-numeric:tabular-nums}
+.t-light .keynum,.t-white .keynum{color:var(--key-color-light,var(--accent-on-light))}
+[data-theme="neon"],[data-theme="mono"]{--key-flash:var(--accent-2)}
 /* soft themes: the waving word stack is solid and faint too, not outlined (its accent word stays) */
 :is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .ostack.tilt span:not(:nth-child(5n+2)){-webkit-text-stroke:0;color:rgba(255,255,255,.1)}
 
@@ -757,7 +794,7 @@ body:hover .nav{opacity:.85}
   <div class="nums">
     <div class="stat a" data-a="up" style="--d:.6s"><div class="lbl">Plants sold</div><div class="n"><span class="count" data-to="1240" data-sep>0</span></div><div class="u">made-up demo figure</div></div>
     <div class="stat a" data-a="up" style="--d:.75s"><div class="lbl">Streets we cycle to</div><div class="n"><span class="count" data-to="14">0</span></div><div class="u">made-up demo figure</div></div>
-    <div class="stat a" data-a="up" style="--d:.9s"><div class="lbl">Still alive a year later</div><div class="n"><span class="count" data-to="98.5" data-dec="1" data-suf="%">0</span></div><div class="u">made-up demo figure</div></div>
+    <div class="stat a" data-a="up" style="--d:.9s"><div class="lbl">Still alive a year later</div><div class="n"><span class="keynum"><span class="count" data-to="98.5" data-dec="1" data-suf="%">0</span></span></div><div class="u">made-up demo figure</div></div>
   </div>
 </section>
 
@@ -974,7 +1011,23 @@ body:hover .nav{opacity:.85}
   </div>
 </section>
 
-<!-- 20 · THANKS — iris wipe; endless column of outlined words scrolls up; sign-off letters rise -->
+<!-- 20 · STATUS BOARD — one big lead tile beside small tiles, status chips, a row of day chips, the ask -->
+<section class="slide t-light" data-section="Status board · day chips · ask">
+  <p class="eyebrow acc a" data-a="up" style="--d:0s">Where things stand</p>
+  <h2 class="h-m kt" style="--d:.15s;margin-top:22px">One number to lead with, <em>two to fix</em></h2>
+  <div class="bento" data-stagger=".55,0.12">
+    <div class="ptile big a" data-a="up"><div class="ptop"><h3>Repeat buyers this spring</h3><span class="pchip">lead with</span></div>
+      <span class="pnum"><span class="count" data-to="38" data-pre="+" data-suf="%">0</span></span><p>More people came back within a month than last spring, on the same weeks. Made-up demo figure.</p></div>
+    <div class="ptile a" data-a="up"><div class="ptop"><h3>Shipped</h3><span class="pchip c-done">done</span></div><span class="pnum">12</span><p>Orders out on the bike this week.</p></div>
+    <div class="ptile a" data-a="up"><div class="ptop"><h3>Late deliveries</h3><span class="pchip c-todo">to fix</span></div><span class="pnum">2</span><p>Both on rainy Fridays.</p></div>
+    <div class="ptile a" data-a="up"><div class="ptop"><h3>Busiest day</h3><span class="pchip c-open">open</span></div>
+      <div class="pcal" data-stagger="1.2,0.06"><span>3<i>Mon</i></span><span>4<i>Tue</i></span><span class="same">5<i>Wed</i></span><span>6<i>Thu</i></span><span>7<i>Fri</i></span><span class="used">8<i>Sat</i></span><span>9<i>Sun</i></span></div></div>
+    <div class="ptile a" data-a="up"><div class="ptop"><h3>Low stock</h3><span class="pchip c-warn">watch</span></div><span class="pnum">4</span><p>Ferns, on the window shelf.</p></div>
+  </div>
+  <p class="ask a" data-a="up" style="--d:1.4s;margin-top:22px;max-width:1300px"><b>Ask:</b> could Saturday deliveries move to the morning run?</p>
+</section>
+
+<!-- 21 · THANKS — iris wipe; endless column of outlined words scrolls up; sign-off letters rise -->
 <section class="slide t-hero" data-section="Iris wipe · word stack" data-wipe>
   <div class="mesh"><i></i><i></i><i></i><i></i></div><div class="grain"></div>
   <div class="ostack z"><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span></div>
@@ -996,7 +1049,7 @@ body:hover .nav{opacity:.85}
 <script>
 /* swoosh-that-deck · motion.js
    Stage scaling, slide transitions, one-gesture-one-slide navigation, and the JS-driven motions:
-   kinetic type split, count-ups, self-drawing SVG lines, travelling dots, staggers, auto-cycling sets.
+   kinetic type split, count-ups, key-number highlights, self-drawing SVG lines, travelling dots, staggers, auto-cycling sets.
    Also the pixel mascot drawings and, for themes with modes (cream), the light / dark switch on T.
    Scenes (a few seconds that act out a slide's finding, then settle into the slide): .opener, .crowd,
    .split[data-full], .lanes, [data-stage], or your own with __deck.scene.
@@ -1077,7 +1130,7 @@ document.querySelectorAll('.kt').forEach(el => {
       n.replaceWith(frag);
     } else if (n.nodeType === 1 && n.tagName !== 'BR') {
       // highlight boxes, counters, picture pills and .nosplit move as one piece
-      if (n.matches('.hl,.hlbox,.nosplit,.count,.pp')) {
+      if (n.matches('.hl,.hlbox,.nosplit,.count,.keynum,.pp')) {
         const w = document.createElement('span'); w.className = 'w'; const c = document.createElement('span'); c.className = 'c'; c.style.setProperty('--i', i); i += 4;
         n.replaceWith(w); c.appendChild(n); w.appendChild(c);
       } else walk(n);
@@ -1104,6 +1157,23 @@ function runCounters(s, late){
     const tick = t => { if (el._run !== run) return; if (!t0) t0 = t; const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(from + (to - from) * (1 - Math.pow(1 - k, 4)));
       if (k < 1 && s.classList.contains('in')) requestAnimationFrame(tick); else el.textContent = fmt(to); };
     el._t = setTimeout(() => requestAnimationFrame(tick), delay + 200);
+  });
+}
+
+/* ---------- key number: <span class="keynum">22.7%</span>, the one figure the slide is about ---------- */
+// It already shows in the accent colour. Once the slide's numbers have landed (a .count on or inside it finishes,
+// otherwise 0.9 s after its --d), it grows 12%, flashes --key-flash and settles back: the eye lands on it last.
+// style="--kd:1.6s" waits that much longer, for a second key number after the first. One or two per slide.
+function runKeys(s, late){
+  s.querySelectorAll('.keynum').forEach(el => {
+    if (late !== undefined && !!el.closest('[data-late]') !== late) return;
+    el.getAnimations().forEach(a => a.cancel());
+    if (RM) return; // the accent colour alone marks it
+    const cs = getComputedStyle(el), cnt = el.matches('.count') ? el : el.querySelector('.count');
+    const wait = (parseFloat(cs.getPropertyValue('--d')) || 0) * 1000 + (cnt ? 200 + +(cnt.dataset.dur || 1800) : 900) + 300 + (parseFloat(cs.getPropertyValue('--kd')) || 0) * 1000;
+    const E = 'cubic-bezier(.22,.7,.2,1)'; // eased per step, as a CSS keyframe animation is: a slow swell to the peak at 40%, then a slow settle
+    el.animate([{ transform: 'scale(1)', easing: E }, { transform: 'scale(1.12)', color: cs.getPropertyValue('--key-flash').trim() || '#e8a33d', offset: .4, easing: E }, { transform: 'scale(1)' }],
+      { duration: 1600, delay: wait });
   });
 }
 
@@ -1190,7 +1260,7 @@ function playScene(s, sc){
     style: (el, prop, v) => { el.style.setProperty(prop, v); undo.push(() => el.style.removeProperty(prop)); },
     entrance: () => { if (!entered) { entered = true; begin(s, false); } },
     chrome: x => { if (!chrome) return; if (x === 'hide') chrome.style.opacity = 0; else { chrome.style.opacity = ''; chrome.className = x === 'light' ? 'ink' : ''; } },
-    end: () => { if (live !== me) return; me.stop(); if (chrome) chrome.className = isLight(s) ? 'ink' : ''; if (!entered) { entered = true; begin(s, false); } runCounters(s, true); } };
+    end: () => { if (live !== me) return; me.stop(); if (chrome) chrome.className = isLight(s) ? 'ink' : ''; if (!entered) { entered = true; begin(s, false); } runCounters(s, true); runKeys(s, true); } };
   me.end = k.end; live = me; sc.play(k);
 }
 const mkEl = (cls, txt, tag = 'div') => { const e = document.createElement(tag); e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
@@ -1296,7 +1366,7 @@ document.querySelectorAll('.nudge').forEach(b => b.addEventListener('click', () 
 
 /* ---------- enter / go ---------- */
 let entering = 0;
-const begin = (s, late) => { s.classList.add('in'); runCounters(s, late); runDraw(s); enterFns.forEach(f => f(s)); };
+const begin = (s, late) => { s.classList.add('in'); runCounters(s, late); runDraw(s); runKeys(s, late); enterFns.forEach(f => f(s)); };
 // a scene plays when you arrive forwards or press R, never on the way back and never under reduced motion
 function enter(s, dir){
   live?.stop();

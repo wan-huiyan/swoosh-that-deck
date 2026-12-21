@@ -65,11 +65,29 @@ new_and_bundle() { local th rc=0
   return $rc; }
 check "deck.py new (blank) and catalogue in all 6 themes bundle with nothing unresolved" new_and_bundle
 
-demos_fresh() { local th; for th in ember neon mono cream scrapbook quest; do cmp -s "$TMP/$th/deck.single.html" docs/demo/$th.html || { echo "docs/demo/$th.html is stale: rebuild it with deck.py catalogue + bundle"; return 1; }; done; }
+demos_fresh() { local th; for th in scrapbook quest cream; do cmp -s "$TMP/$th/deck.single.html" docs/demo/$th.html || { echo "docs/demo/$th.html is stale: rebuild it with deck.py catalogue + bundle"; return 1; }; done; }
 check "published catalogues match a fresh build byte for byte" demos_fresh
+
+no_retired_demos() { local th; for th in ember neon mono; do [ ! -e docs/demo/$th.html ] || { echo "docs/demo/$th.html: ember, neon and mono are kept in the kit but not shown in the demos"; return 1; }; grep -q "demo/$th.html" README.md docs/index.html && { echo "README or docs/index.html links demo/$th.html"; return 1; }; done; return 0; }
+check "ember, neon and mono stay out of the demos and README links" no_retired_demos
 
 every_theme_defined() { local th; for th in ember neon mono cream scrapbook quest; do grep -q "\[data-theme=\"$th\"\]{" $S/kit/motion.css || { echo "no token block for $th"; return 1; }; done; }
 check "motion.css defines a token block for every theme" every_theme_defined
+
+own_palettes() { "$PY" - "$S/kit/motion.css" <<'PY2'
+import re, sys
+css = open(sys.argv[1]).read()
+def block(th):
+    m = re.search(r'(?:^|\n)(?::root, )?\[data-theme="' + th + r'"\]\{(.*?)\n\}', css, re.S)
+    return m.group(1) if m else sys.exit(f'no token block for {th}')
+hexes = lambda t: {h.lower() for h in re.findall(r'#[0-9a-fA-F]{6}\b', t)}
+corporate = hexes(block('mono') + block('neon') + block('ember'))
+bad = {th: sorted(hexes(block(th)) & corporate) for th in ('scrapbook', 'quest')}
+bad = {k: v for k, v in bad.items() if v}
+sys.exit(f'colours shared with ember/neon/mono: {bad}' if bad else 0)
+PY2
+}
+check "scrapbook and quest share no colour with ember, neon or mono" own_palettes
 
 if [ "${BROWSER:-0}" = 1 ]; then
   check "deck checks in Chromium: blank deck" "$PY" $S/tools/check_deck.py "$TMP/blank/deck.single.html"

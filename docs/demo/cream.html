@@ -10,10 +10,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='23' rx='5' fill='%23fffaf5' stroke='%232b201b' stroke-width='2.5'/%3E%3Cpath d='M3 12h26' stroke='%232b201b' stroke-width='2.5'/%3E%3Crect x='3' y='6' width='26' height='6' rx='3' fill='%23d96a5b'/%3E%3Ccircle cx='12' cy='19' r='2' fill='%232b201b'/%3E%3Ccircle cx='20' cy='19' r='2' fill='%232b201b'/%3E%3Cpath d='M13 24q3 2 6 0' stroke='%232b201b' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 /* swoosh-that-deck · motion.css
-   Every colour is a role token, so one attribute restyles everything:
-   <body data-theme="ember"> (default: warm charcoal + terracotta), "neon" (navy / green / yellow, glowing)
-   "mono" (black / white / one violet accent, light titles) or "cream" (warm cream + terracotta, friendly display
-   type, a pixel mascot, and a light / dark switch on T). */
+   Every colour is a role token, so one attribute restyles everything: <body data-theme="…">.
+   Soft themes: "scrapbook" (peach paper, handwritten titles, washi tape, a heart on the progress bar), "quest" (night
+   sky, pixel labels, twinkling stars) and "cream" (warm cream, a pixel mascot); all three switch light / dark on T.
+   Plain themes: "ember" (warm charcoal + terracotta), "neon" (navy / green / yellow, glowing), "mono" (black / white /
+   one violet accent, light titles). */
 
 /* ======================= THEME TOKENS ======================= */
 :root, [data-theme="mono"]{
@@ -238,6 +239,37 @@
   background:var(--floaters) 0 0/600px 600px;opacity:.8;animation:floatup 40s linear infinite}
 @keyframes floatup{to{background-position:0 -600px}}
 @media (prefers-reduced-motion:reduce){:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .t-hero::after,[data-theme="quest"] .grid-bg::before{animation:none}}
+
+/* ======================= STATUS PIECES (from a call-prep deck) =======================
+   .bento: one big lead tile beside small tiles. .ptile: a tile; .pnum: its big number; .pchip: a status chip
+   (.c-done / .c-todo / .c-open / .c-warn); .pcal: a row of day chips (.used filled, .same outlined);
+   .ask: the question to raise; .pnote: a quiet note. Light slides only; every colour comes from the theme tokens. */
+.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:20px;height:470px;margin-top:34px}
+.ptile{background:var(--surface,#fff);border:1px solid var(--line);border-radius:30px;padding:30px 34px;position:relative;overflow:hidden}
+.dk .ptile,.t-dark .ptile{background:var(--card-dark);border-color:rgba(255,255,255,.08)}
+.ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.ptile h3{font-size:26px;letter-spacing:-.01em;line-height:1.15}
+.ptile p{font-size:20px;line-height:1.4;color:var(--ink-2);margin-top:6px}
+.pnum{display:block;font-family:var(--display,var(--sans));font-weight:var(--display-weight);letter-spacing:-.04em;line-height:.9;font-size:92px;margin:14px 0 6px;font-variant-numeric:tabular-nums}
+.bento .big{grid-row:span 2;background:var(--solid,var(--accent-on-light));border-color:transparent;color:#fff}
+.bento .big .pnum{font-size:200px;margin-top:30px}
+.bento .big p{color:rgba(255,255,255,.92);font-size:24px;max-width:19em}
+.pchip{display:inline-flex;align-items:center;gap:9px;font-size:18px;font-weight:700;border-radius:99px;padding:6px 16px;white-space:nowrap;flex:none}
+.pchip::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.bento .big .pchip{background:rgba(255,255,255,.22);color:#fff}
+.c-done{background:#dcefe2;color:#2c6e4a} .c-open{background:#ebe4fb;color:#5f46a8} .c-warn{background:#fbe5cc;color:#8a5519}
+.c-todo{background:rgba(var(--accent-rgb),.18);color:var(--accent-on-light)}
+.pcal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px}
+.pcal span{display:flex;flex-direction:column;align-items:center;justify-content:center;height:58px;border-radius:14px;background:var(--sunk,rgba(0,0,0,.06));font-weight:700;font-size:20px;line-height:1.05;color:var(--ink-2);border:3px solid transparent;transform:scale(0);transition:transform .45s var(--spring) var(--d,0s)}
+.in .pcal span{transform:none}
+.pcal span i{font-style:normal;font-size:13px;font-weight:500;color:var(--mute)}
+.pcal span.same{border-color:var(--accent-2)}
+.pcal span.used{background:var(--solid,var(--accent-on-light));color:#fff} .pcal span.used i{color:rgba(255,255,255,.85)}
+.ask{background:rgba(var(--accent-rgb),.16);border-radius:24px;padding:22px 30px;font-size:25px;line-height:1.4}
+.ask b{color:var(--accent-on-light)}
+.pnote{background:var(--surface-2,rgba(0,0,0,.04));border-radius:24px;padding:20px 28px;font-size:21px;line-height:1.45;color:var(--ink-2)}
+.pnote b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.pcal span{transform:none;transition:none}}
 
 /* ======================= STAGE + SLIDE TRANSITIONS ======================= */
 *{box-sizing:border-box;margin:0;padding:0}
@@ -663,13 +695,13 @@ body:hover .nav{opacity:.85}
 /* ======================= REDUCED MOTION ======================= */
 /* CSS side; motion.js also skips counters, line drawing, travelling dots and auto-cycling */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}}
-/* soft themes: the waving word stack is solid and faint too, not outlined (its accent word stays) */
-:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .ostack.tilt span:not(:nth-child(5n+2)){-webkit-text-stroke:0;color:rgba(255,255,255,.1)}
 
 /* key number (.keynum): the one figure to read, in the accent; motion.js grows and flashes it once the numbers land */
 .keynum{display:inline-block;color:var(--key-color,var(--accent));transform-origin:center 70%;font-variant-numeric:tabular-nums}
 .t-light .keynum,.t-white .keynum{color:var(--key-color-light,var(--accent-on-light))}
 [data-theme="neon"],[data-theme="mono"]{--key-flash:var(--accent-2)}
+/* soft themes: the waving word stack is solid and faint too, not outlined (its accent word stays) */
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .ostack.tilt span:not(:nth-child(5n+2)){-webkit-text-stroke:0;color:rgba(255,255,255,.1)}
 
 </style>
 <style>
@@ -980,7 +1012,23 @@ body:hover .nav{opacity:.85}
   </div>
 </section>
 
-<!-- 20 · THANKS — iris wipe; endless column of outlined words scrolls up; sign-off letters rise -->
+<!-- 20 · STATUS BOARD — one big lead tile beside small tiles, status chips, a row of day chips, the ask -->
+<section class="slide t-light" data-section="Status board · day chips · ask">
+  <p class="eyebrow acc a" data-a="up" style="--d:0s">Where things stand</p>
+  <h2 class="h-m kt" style="--d:.15s;margin-top:22px">One number to lead with, <em>two to fix</em></h2>
+  <div class="bento" data-stagger=".55,0.12">
+    <div class="ptile big a" data-a="up"><div class="ptop"><h3>Repeat buyers this spring</h3><span class="pchip">lead with</span></div>
+      <span class="pnum"><span class="count" data-to="38" data-pre="+" data-suf="%">0</span></span><p>More people came back within a month than last spring, on the same weeks. Made-up demo figure.</p></div>
+    <div class="ptile a" data-a="up"><div class="ptop"><h3>Shipped</h3><span class="pchip c-done">done</span></div><span class="pnum">12</span><p>Orders out on the bike this week.</p></div>
+    <div class="ptile a" data-a="up"><div class="ptop"><h3>Late deliveries</h3><span class="pchip c-todo">to fix</span></div><span class="pnum">2</span><p>Both on rainy Fridays.</p></div>
+    <div class="ptile a" data-a="up"><div class="ptop"><h3>Busiest day</h3><span class="pchip c-open">open</span></div>
+      <div class="pcal" data-stagger="1.2,0.06"><span>3<i>Mon</i></span><span>4<i>Tue</i></span><span class="same">5<i>Wed</i></span><span>6<i>Thu</i></span><span>7<i>Fri</i></span><span class="used">8<i>Sat</i></span><span>9<i>Sun</i></span></div></div>
+    <div class="ptile a" data-a="up"><div class="ptop"><h3>Low stock</h3><span class="pchip c-warn">watch</span></div><span class="pnum">4</span><p>Ferns, on the window shelf.</p></div>
+  </div>
+  <p class="ask a" data-a="up" style="--d:1.4s;margin-top:22px;max-width:1300px"><b>Ask:</b> could Saturday deliveries move to the morning run?</p>
+</section>
+
+<!-- 21 · THANKS — iris wipe; endless column of outlined words scrolls up; sign-off letters rise -->
 <section class="slide t-hero" data-section="Iris wipe · word stack" data-wipe>
   <div class="mesh"><i></i><i></i><i></i><i></i></div><div class="grain"></div>
   <div class="ostack z"><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span></div>

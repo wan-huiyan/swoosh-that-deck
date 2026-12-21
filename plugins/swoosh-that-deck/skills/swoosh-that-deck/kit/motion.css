@@ -1,8 +1,9 @@
 /* swoosh-that-deck · motion.css
-   Every colour is a role token, so one attribute restyles everything:
-   <body data-theme="ember"> (default: warm charcoal + terracotta), "neon" (navy / green / yellow, glowing)
-   "mono" (black / white / one violet accent, light titles) or "cream" (warm cream + terracotta, friendly display
-   type, a pixel mascot, and a light / dark switch on T). */
+   Every colour is a role token, so one attribute restyles everything: <body data-theme="…">.
+   Soft themes: "scrapbook" (peach paper, handwritten titles, washi tape, a heart on the progress bar), "quest" (night
+   sky, pixel labels, twinkling stars) and "cream" (warm cream, a pixel mascot); all three switch light / dark on T.
+   Plain themes: "ember" (warm charcoal + terracotta), "neon" (navy / green / yellow, glowing), "mono" (black / white /
+   one violet accent, light titles). */
 
 /* ======================= THEME TOKENS ======================= */
 :root, [data-theme="mono"]{
@@ -227,6 +228,37 @@
   background:var(--floaters) 0 0/600px 600px;opacity:.8;animation:floatup 40s linear infinite}
 @keyframes floatup{to{background-position:0 -600px}}
 @media (prefers-reduced-motion:reduce){:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .t-hero::after,[data-theme="quest"] .grid-bg::before{animation:none}}
+
+/* ======================= STATUS PIECES (from a call-prep deck) =======================
+   .bento: one big lead tile beside small tiles. .ptile: a tile; .pnum: its big number; .pchip: a status chip
+   (.c-done / .c-todo / .c-open / .c-warn); .pcal: a row of day chips (.used filled, .same outlined);
+   .ask: the question to raise; .pnote: a quiet note. Light slides only; every colour comes from the theme tokens. */
+.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:20px;height:470px;margin-top:34px}
+.ptile{background:var(--surface,#fff);border:1px solid var(--line);border-radius:30px;padding:30px 34px;position:relative;overflow:hidden}
+.dk .ptile,.t-dark .ptile{background:var(--card-dark);border-color:rgba(255,255,255,.08)}
+.ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.ptile h3{font-size:26px;letter-spacing:-.01em;line-height:1.15}
+.ptile p{font-size:20px;line-height:1.4;color:var(--ink-2);margin-top:6px}
+.pnum{display:block;font-family:var(--display,var(--sans));font-weight:var(--display-weight);letter-spacing:-.04em;line-height:.9;font-size:92px;margin:14px 0 6px;font-variant-numeric:tabular-nums}
+.bento .big{grid-row:span 2;background:var(--solid,var(--accent-on-light));border-color:transparent;color:#fff}
+.bento .big .pnum{font-size:200px;margin-top:30px}
+.bento .big p{color:rgba(255,255,255,.92);font-size:24px;max-width:19em}
+.pchip{display:inline-flex;align-items:center;gap:9px;font-size:18px;font-weight:700;border-radius:99px;padding:6px 16px;white-space:nowrap;flex:none}
+.pchip::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.bento .big .pchip{background:rgba(255,255,255,.22);color:#fff}
+.c-done{background:#dcefe2;color:#2c6e4a} .c-open{background:#ebe4fb;color:#5f46a8} .c-warn{background:#fbe5cc;color:#8a5519}
+.c-todo{background:rgba(var(--accent-rgb),.18);color:var(--accent-on-light)}
+.pcal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px}
+.pcal span{display:flex;flex-direction:column;align-items:center;justify-content:center;height:58px;border-radius:14px;background:var(--sunk,rgba(0,0,0,.06));font-weight:700;font-size:20px;line-height:1.05;color:var(--ink-2);border:3px solid transparent;transform:scale(0);transition:transform .45s var(--spring) var(--d,0s)}
+.in .pcal span{transform:none}
+.pcal span i{font-style:normal;font-size:13px;font-weight:500;color:var(--mute)}
+.pcal span.same{border-color:var(--accent-2)}
+.pcal span.used{background:var(--solid,var(--accent-on-light));color:#fff} .pcal span.used i{color:rgba(255,255,255,.85)}
+.ask{background:rgba(var(--accent-rgb),.16);border-radius:24px;padding:22px 30px;font-size:25px;line-height:1.4}
+.ask b{color:var(--accent-on-light)}
+.pnote{background:var(--surface-2,rgba(0,0,0,.04));border-radius:24px;padding:20px 28px;font-size:21px;line-height:1.45;color:var(--ink-2)}
+.pnote b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.pcal span{transform:none;transition:none}}
 
 /* ======================= STAGE + SLIDE TRANSITIONS ======================= */
 *{box-sizing:border-box;margin:0;padding:0}
