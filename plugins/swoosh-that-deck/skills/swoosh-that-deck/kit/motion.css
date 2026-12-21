@@ -657,3 +657,5 @@ body:hover .nav{opacity:.85}
 .keynum{display:inline-block;color:var(--key-color,var(--accent));transform-origin:center 70%;font-variant-numeric:tabular-nums}
 .t-light .keynum,.t-white .keynum{color:var(--key-color-light,var(--accent-on-light))}
 [data-theme="neon"],[data-theme="mono"]{--key-flash:var(--accent-2)}
+/* soft themes: the waving word stack is solid and faint too, not outlined (its accent word stays) */
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .ostack.tilt span:not(:nth-child(5n+2)){-webkit-text-stroke:0;color:rgba(255,255,255,.1)}

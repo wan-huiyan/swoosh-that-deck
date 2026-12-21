@@ -661,6 +661,8 @@ body:hover .nav{opacity:.85}
 /* ======================= REDUCED MOTION ======================= */
 /* CSS side; motion.js also skips counters, line drawing, travelling dots and auto-cycling */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}}
+/* soft themes: the waving word stack is solid and faint too, not outlined (its accent word stays) */
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .ostack.tilt span:not(:nth-child(5n+2)){-webkit-text-stroke:0;color:rgba(255,255,255,.1)}
 
 /* key number (.keynum): the one figure to read, in the accent; motion.js grows and flashes it once the numbers land */
 .keynum{display:inline-block;color:var(--key-color,var(--accent));transform-origin:center 70%;font-variant-numeric:tabular-nums}
