@@ -4,19 +4,19 @@
 <table>
 <tr>
 <td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#15"><img src="docs/readme/crowd.gif" width="100%" alt="Grey dots scattered on a cream slide gather into two bars, then sort themselves into terracotta regulars and sand first-time buyers."/></a><br/><sub><b>The mix changed</b>: a crowd gathers into the bars, then sorts itself</sub></td>
-<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/ember.html#16"><img src="docs/readme/split.gif" width="100%" alt="18% fills the whole screen, a terracotta 12 takes two thirds of it, then everything shrinks into one bar on the slide."/></a><br/><sub><b>One part explains most of it</b>: it fills the screen, then shrinks into the bar</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#16"><img src="docs/readme/split.gif" width="100%" alt="18% fills the whole screen in handwritten type, a pink 12 takes two thirds of it, then everything shrinks into one bar on the slide."/></a><br/><sub><b>One part explains most of it</b>: it fills the screen, then shrinks into the bar</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/neon.html#17"><img src="docs/readme/lanes.gif" width="100%" alt="A white clock line runs along two rows, pauses on a dashed stocktake date while two notes pop in, then runs on."/></a><br/><sub><b>Earlier, not fewer</b>: one clock runs along both years and pauses on the date</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#17"><img src="docs/readme/lanes.gif" width="100%" alt="A clock line runs along two rows on a night-blue slide, pauses on the stocktake date while two notes pop in, then runs on in gold."/></a><br/><sub><b>Earlier, not fewer</b>: one clock runs along both years and pauses on the date</sub></td>
 <td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#18"><img src="docs/readme/stage.gif" width="100%" alt="Four cards take the middle of the slide one at a time, small figures light up in each, and each goes to its place in the row."/></a><br/><sub><b>One at a time</b>: each card takes the stage while its people light up</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/neon.html#14"><img src="docs/readme/opener.gif" width="100%" alt="A giant outlined 2 fills with yellow beside the words Who came back, then a circle closes into the heading of the next slide."/></a><br/><sub><b>A chapter opens</b>, then closes into the slide’s own heading</sub></td>
-<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/mono.html#19"><img src="docs/readme/switch.gif" width="100%" alt="A switch moves by itself from Same date to Same weekday, and minus 22% becomes plus 4%."/></a><br/><sub><b>A switch shows itself once</b>: the misleading view, then the fair one</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#14"><img src="docs/readme/opener.gif" width="100%" alt="A giant solid 2 fills with gold beside the words Who came back, then a circle closes into the heading of the next slide."/></a><br/><sub><b>A chapter opens</b>, then closes into the slide’s own heading</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#19"><img src="docs/readme/switch.gif" width="100%" alt="On a paper-white slide, a switch moves by itself from Same date to Same weekday, and minus 22% becomes plus 4%."/></a><br/><sub><b>A switch shows itself once</b>: the misleading view, then the fair one</sub></td>
 </tr>
 </table>
-<p align="center"><b>▶ Play the live demo:</b> <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/ember.html#14">ember</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/neon.html#14">neon</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/mono.html#14">mono</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#14">cream</a><br/><sub>Starts at the scenes. Press → for the next slide, R to replay, Home for the first of all 20.</sub></p>
-<p align="center"><sub>Each clip is the kit running on a made-up deck, in its four colour themes. Click one to open that slide live and press R to replay it.</sub></p>
+<p align="center"><b>▶ Play the live demo:</b> <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#14">scrapbook</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#14">quest</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#14">cream</a><br/><sub>Starts at the scenes. Press → for the next slide, R to replay, Home for the first of all 20.</sub></p>
+<p align="center"><sub>Each clip is the kit running on a made-up deck, in its three demo themes. Click one to open that slide live and press R to replay it.</sub></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/wan-huiyan/swoosh-that-deck" alt="license"/></a>
@@ -54,20 +54,20 @@ so the slides stay yours: your layout, your words, your pictures.
 
 <table>
 <tr>
-<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/ember.html#5"><img src="docs/readme/swoosh.gif" width="100%" alt="A cream slide sinks and dims as the next slide rises in from the bottom; its three numbers count up to 1,240, 14 and 98.5%."/></a><br/><sub><b>Slides swoosh in</b>: the next one rises while this one sinks and dims</sub></td>
-<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/neon.html#1"><img src="docs/readme/letters.gif" width="100%" alt="On a green and blue cover, the title rises letter by letter out of a mask, the subtitle follows, then three round name badges spring in."/></a><br/><sub><b>Letters rise</b> out of a mask, then the faces spring in</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#5"><img src="docs/readme/swoosh.gif" width="100%" alt="A paper slide sinks and dims as the next slide rises from the bottom, then its three handwritten numbers count up."/></a><br/><sub><b>Slides swoosh in</b>: the next one rises while this one sinks and dims</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#1"><img src="docs/readme/letters.gif" width="100%" alt="On a night-sky cover with twinkling stars, the title rises letter by letter and three pills spring up beside it."/></a><br/><sub><b>Letters rise</b> out of a mask, then the faces spring in</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/ember.html#4"><img src="docs/readme/highlight.gif" width="100%" alt="A headline rises word by word, then a terracotta block wipes in behind its last phrase, and four cards rise one after another."/></a><br/><sub><b>The phrase that matters gets the highlight</b>, after the headline lands</sub></td>
-<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/mono.html#5"><img src="docs/readme/countup.gif" width="100%" alt="On a white slide with light titles, three figures count up from zero to 1,240, 14 and 98.5%."/></a><br/><sub><b>Numbers count up</b>, keeping units and thousands separators</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#4"><img src="docs/readme/highlight.gif" width="100%" alt="A handwritten headline rises word by word, then a rose block wipes in behind its last words and four taped cards rise in."/></a><br/><sub><b>The phrase that matters gets the highlight</b>, after the headline lands</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#5"><img src="docs/readme/countup.gif" width="100%" alt="On a lilac slide, three figures count up from zero under pixel-font labels."/></a><br/><sub><b>Numbers count up</b>, keeping units and thousands separators</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/neon.html#6"><img src="docs/readme/flow.gif" width="100%" alt="On a navy diagram, two sources slide in, wires draw themselves into a glowing hub, three outputs slide in, and dots keep travelling along the wires."/></a><br/><sub><b>Flows draw themselves</b>, then dots keep travelling along them</sub></td>
-<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/ember.html#7"><img src="docs/readme/timeline.gif" width="100%" alt="A rail grows left to right with a dot riding its tip past four numbered steps, then a timeline below lights its four dates one by one."/></a><br/><sub><b>Steps light up in order</b>: a rail grows, then a timeline</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#6"><img src="docs/readme/flow.gif" width="100%" alt="On a plum diagram, two sources slide in, wires draw to a potting bench, and pink dots travel along them."/></a><br/><sub><b>Flows draw themselves</b>, then dots keep travelling along them</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#7"><img src="docs/readme/timeline.gif" width="100%" alt="A rail grows left to right with a gold dot riding its tip, steps rise under it, and timeline points light one by one."/></a><br/><sub><b>Steps light up in order</b>: a rail grows, then a timeline</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/mono.html#8"><img src="docs/readme/bars.gif" width="100%" alt="On a black slide, seven violet bars grow from zero with hatched ranges extending after them, while a month of day tiles springs in."/></a><br/><sub><b>Bars grow from zero</b>; the month's tiles spring in</sub></td>
-<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/neon.html#3"><img src="docs/readme/iris.gif" width="100%" alt="A chapter slide opens as a circle from the centre, pixel squares spring in, and a huge outlined 01 fills with yellow from the bottom."/></a><br/><sub><b>Chapters open with an iris</b>; the big number fills from below</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#8"><img src="docs/readme/bars.gif" width="100%" alt="On a plum slide, seven pink bars grow from zero with striped ranges and a calendar of day tiles springs in."/></a><br/><sub><b>Bars grow from zero</b>; the month's tiles spring in</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#3"><img src="docs/readme/iris.gif" width="100%" alt="A chapter slide opens as a circle from the centre, pixel squares spring in, and a giant gold 01 fills from the bottom."/></a><br/><sub><b>Chapters open with an iris</b>; the big number fills from below</sub></td>
 </tr>
 <tr>
 <td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#13"><img src="docs/readme/said.gif" width="100%" alt="A cream slide rises in: its headline carries a small sun drawn in a pill, minus 18% counts up, then a pixel calendar mascot springs up and a speech bubble rises beside it."/></a><br/><sub><b>A mascot says the point</b>; a tiny picture rides in the headline</sub></td>
@@ -91,13 +91,13 @@ Eighteen more, on top of the sixteen above. Click one to open a slide that uses 
 <table>
 <tr>
 <td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#8"><img src="docs/readme/rowlight.gif" width="100%" alt="A pointer moves down a table of six plants; the row under it gets a soft tint, its name turns terracotta and its bar glows."/></a><br/><sub><b>The row under the mouse lights up</b>: in any table, grid or list</sub></td>
-<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/neon.html#8"><img src="docs/readme/barhover.gif" width="100%" alt="A pointer moves down seven green bars; the one under it glows and its label turns green."/></a><br/><sub><b>Bars glow</b>: as the mouse runs down them</sub></td>
-<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/ember.html#4"><img src="docs/readme/lift.gif" width="100%" alt="A pointer crosses four white cards and each one rises as it passes."/></a><br/><sub><b>Cards lift</b>: when you point at them</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#8"><img src="docs/readme/barhover.gif" width="100%" alt="A pointer moves down seven gold bars; the one under it lights up and its label turns gold."/></a><br/><sub><b>Bars glow</b>: as the mouse runs down them</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#4"><img src="docs/readme/lift.gif" width="100%" alt="A pointer crosses four cards and each one rises as it passes."/></a><br/><sub><b>Cards lift</b>: when you point at them</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/ember.html#9"><img src="docs/readme/accordion.gif" width="100%" alt="A pointer clicks three columns in turn; each widens and shows its text while the others narrow."/></a><br/><sub><b>Columns open</b>: one at a time, on a timer or a click</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#9"><img src="docs/readme/accordion.gif" width="100%" alt="A pointer clicks three columns in turn; each widens and shows its text while the others narrow."/></a><br/><sub><b>Columns open</b>: one at a time, on a timer or a click</sub></td>
 <td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#10"><img src="docs/readme/tabs.gif" width="100%" alt="Three tabs take turns by themselves; a line fills under the active one and its panel fades in."/></a><br/><sub><b>Tabs take turns</b>: with a line that counts down</sub></td>
-<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/ember.html#19"><img src="docs/readme/nudge.gif" width="100%" alt="A soft ring pulses around the second half of a switch, then the switch moves and minus 22% becomes plus 4%."/></a><br/><sub><b>A ring says press me</b>: and stops after the first click</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#19"><img src="docs/readme/nudge.gif" width="100%" alt="A soft ring pulses around the second half of a switch, then the switch moves and minus 22% becomes plus 4%."/></a><br/><sub><b>A ring says press me</b>: and stops after the first click</sub></td>
 </tr>
 </table>
 
@@ -105,14 +105,14 @@ Eighteen more, on top of the sixteen above. Click one to open a slide that uses 
 
 <table>
 <tr>
-<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/ember.html#5"><img src="docs/readme/entrances.gif" width="100%" alt="Eight labelled tiles arrive one after another, each in its own way: up, down, left, right, scale, pop, mask and blur."/></a><br/><sub><b>Eight ways in</b>: rise, drop, slide, grow, spring, wipe, sharpen</sub></td>
-<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/neon.html#2"><img src="docs/readme/agenda.gif" width="100%" alt="Lines run from a rail to four agenda items, then the items light up in turn while the others dim."/></a><br/><sub><b>An agenda draws itself</b>: then lights one item at a time</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#5"><img src="docs/readme/entrances.gif" width="100%" alt="Eight labelled cards arrive one after another, each in its own way: up, down, left, right, scale, pop, mask and blur."/></a><br/><sub><b>Eight ways in</b>: rise, drop, slide, grow, spring, wipe, sharpen</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#2"><img src="docs/readme/agenda.gif" width="100%" alt="Lines run from a rail to four agenda items in handwritten type, then a highlight walks down them one by one."/></a><br/><sub><b>An agenda draws itself</b>: then lights one item at a time</sub></td>
 <td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#12"><img src="docs/readme/marker.gif" width="100%" alt="A large headline rises, a terracotta marker stroke sweeps under one word, and a frame wipes up below."/></a><br/><sub><b>A marker sweeps</b>: under the words that matter</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/ember.html#8"><img src="docs/readme/tiles.gif" width="100%" alt="Twenty-one day tiles spring in one after another, with two of them highlighted."/></a><br/><sub><b>Tiles spring in</b>: one by one, for days or a grid</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#8"><img src="docs/readme/tiles.gif" width="100%" alt="Twenty-one day tiles spring in one after another, with two of them highlighted in gold and pink."/></a><br/><sub><b>Tiles spring in</b>: one by one, for days or a grid</sub></td>
 <td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#18"><img src="docs/readme/people.gif" width="100%" alt="A hundred small grey figures; seventeen turn terracotta one by one, then the line 17 in 100 came back rises."/></a><br/><sub><b>17 in every 100</b>: light up one by one</sub></td>
-<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/ember.html#5"><img src="docs/readme/back.gif" width="100%" alt="A dark slide sinks away as the previous cream slide drops in from the top."/></a><br/><sub><b>Going back</b>: drops the last slide in from the top</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#5"><img src="docs/readme/back.gif" width="100%" alt="A slide sinks away as the previous paper slide drops in from the top."/></a><br/><sub><b>Going back</b>: drops the last slide in from the top</sub></td>
 </tr>
 </table>
 
@@ -120,13 +120,13 @@ Eighteen more, on top of the sixteen above. Click one to open a slide that uses 
 
 <table>
 <tr>
-<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/neon.html#1"><img src="docs/readme/mesh.gif" width="100%" alt="Green, blue and gold clouds drift slowly behind a title while four capsules breathe up and down."/></a><br/><sub><b>Covers drift</b>: colour clouds and breathing pills</sub></td>
-<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/neon.html#6"><img src="docs/readme/orbit.gif" width="100%" alt="A glowing green hub with two dots circling it, while other dots travel along wires on both sides."/></a><br/><sub><b>A hub turns</b>: with dots arriving along its wires</sub></td>
-<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/ember.html#12"><img src="docs/readme/livedash.gif" width="100%" alt="Dashes march from a box called Till to one called Shop report, above a pulsing dot marked Live."/></a><br/><sub><b>Data on the move</b>: marching dashes and a live dot</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#1"><img src="docs/readme/mesh.gif" width="100%" alt="Pink, lilac and butter clouds drift slowly behind a cover while hearts and sparkles float up."/></a><br/><sub><b>Covers drift</b>: colour clouds and breathing pills</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#6"><img src="docs/readme/orbit.gif" width="100%" alt="A hub with two gold dots circling it, wired to three outputs on a starry slide."/></a><br/><sub><b>A hub turns</b>: with dots arriving along its wires</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#12"><img src="docs/readme/livedash.gif" width="100%" alt="Gold dashes march from a box called Till to one called Shop report, above a pulsing dot marked Live."/></a><br/><sub><b>Data on the move</b>: marching dashes and a live dot</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/mono.html#11"><img src="docs/readme/marquee.gif" width="100%" alt="Two rows of rounded labels scroll past each other in opposite directions."/></a><br/><sub><b>Ribbons scroll</b>: in opposite directions</sub></td>
-<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/neon.html#20"><img src="docs/readme/stack.gif" width="100%" alt="The word thanks repeats in a tall scrolling column, outlined, with every fourth one filled in white."/></a><br/><sub><b>A word column scrolls</b>: for the last slide</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#11"><img src="docs/readme/marquee.gif" width="100%" alt="Two rows of rounded labels scroll past each other in opposite directions."/></a><br/><sub><b>Ribbons scroll</b>: in opposite directions</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#21"><img src="docs/readme/stack.gif" width="100%" alt="The word thanks repeats in a tall scrolling column in handwritten type, with hearts floating up behind it."/></a><br/><sub><b>A word column scrolls</b>: for the last slide</sub></td>
 <td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#13"><img src="docs/readme/moods.gif" width="100%" alt="Three pixel calendars with faces spring up: happy, hmm and wow."/></a><br/><sub><b>A mascot with moods</b>: happy, hmm and wow</sub></td>
 </tr>
 </table>
@@ -147,10 +147,11 @@ Hover effects need a mouse, so nothing important hides behind them: on a touchsc
 
 | | |
 |---|---|
-| 🖱️ **One gesture, one slide** | A trackpad flick, a mouse-wheel notch, an arrow key or a swipe moves exactly one slide, never three. `R` replays a slide's entrance, `F` goes fullscreen, `T` switches light and dark in `cream`. Space or Enter on a button you've tabbed to presses it and leaves the deck where it is; after a mouse click they move the deck as usual. |
+| 🖱️ **One gesture, one slide** | A trackpad flick, a mouse-wheel notch, an arrow key or a swipe moves exactly one slide, never three. `R` replays a slide's entrance, `F` goes fullscreen, `T` switches light and dark in `scrapbook`, `quest` and `cream`. Space or Enter on a button you've tabbed to presses it and leaves the deck where it is; after a mouse click they move the deck as usual. |
 | 🫥 **Reduced motion** | Viewers who asked their system for less motion get each slide finished: numbers at their final value, lines drawn, no travelling dots, nothing cycling. |
 | 📦 **One file to send** | `deck.py bundle` inlines the CSS, the script and every image, so the deck survives being emailed or dropped in a chat. |
-| 🎨 **Motion follows your colours** | Every colour, weight and glow is a token. Four palettes are included (`ember`, `neon`, `mono`, `cream`, as in the clips above); your brand is one copied block of variables. |
+| 🎨 **Motion follows your colours** | Every colour, weight and glow is a token. Three soft palettes are shown in the clips above (`scrapbook`, `quest`, `cream`); three plainer ones (`ember`, `neon`, `mono`) stay in the kit. Your own look is one copied block of variables. |
+| 📒 **`scrapbook` and 🌙 `quest`** | `scrapbook`: peach paper, handwritten Caveat titles, washi tape on cards, dot-paper backgrounds and a heart riding the progress bar. `quest`: a night sky, Nunito titles with pixel-font labels, twinkling stars and a pixel star on the progress bar. Both use small rounded tags instead of spaced capitals, and each has its own tab icon. |
 | ☀️ **`cream`, light and dark** | Warm cream slides with terracotta, friendly display type (Cabinet Grotesk over Satoshi) and a pixel calendar mascot in the corner. `T` turns the cream slides dark brown and back; it follows the system until you switch. |
 | 📐 **A fixed stage** | Slides are drawn on a 1920×1080 stage that scales to any window with even bars, so nothing reflows between your laptop and the projector. |
 
@@ -226,6 +227,11 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 ## 📜 Version history
 
+- **1.6.0** (Dec 2026): two new themes, `scrapbook` (now the default) and `quest`, with their own fonts, tab icons, and a heart
+  or star riding the progress bar. The soft themes (`scrapbook`, `quest`, `cream`) swap the corporate-deck pieces for their
+  own: rounded tags instead of spaced capitals, dot paper or stars instead of a grid, solid instead of outlined numbers.
+  New status pieces (`.bento`, `.ptile`, `.pchip`, `.pcal`, `.ask`, `.pnote`) on catalogue slide 20. The demos and README
+  clips now show the soft themes only; `ember`, `neon` and `mono` stay in the kit.
 - **1.5.1** (Dec 2026): the key number now eases into its peak and out again, step by step, so it swells and settles
   instead of popping and fading.
 - **1.5.0** (Dec 2026): `.keynum` marks the one number to read. After the bars grow and the counts land, it grows 12%, flashes amber
