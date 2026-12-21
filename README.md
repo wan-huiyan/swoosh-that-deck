@@ -226,6 +226,8 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 ## 📜 Version history
 
+- **1.5.0** (Dec 2026): `.keynum` marks the one number to read. After the bars grow and the counts land, it grows 12%, flashes amber
+  and settles back in the accent colour, so the eye lands on it last. Reduced motion keeps the accent colour only.
 - **1.4.1** (Dec 2026): the `cream` theme loads each font with its own link. Asked for both in one link, Fontshare sent the wrong
   body font. To fix a deck you already made, split its Fontshare link into one link per font.
 - **1.4.0** (Dec 2026): `data-rowlight` lights up the row under the mouse in any table, grid or list, so a presenter can point at

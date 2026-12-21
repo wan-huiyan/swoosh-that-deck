@@ -1,6 +1,6 @@
 ---
 name: swoosh-that-deck
-version: "1.4.1"
+version: "1.5.0"
 description: >-
   Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
   draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh
@@ -30,6 +30,7 @@ motion working and copy the markup, the way you'd flip through a swatch book.
 | The slide's point is… | Motion | Markup |
 |---|---|---|
 | one number ("1,240 plants", "+4.5%") | it counts up from zero, keeping its sign, unit and separators | `<span class="count" data-to="1240" data-sep>` |
+| the one number to read in a table or chart full of them | it shows in the accent; after the bars and counts land it grows, flashes and settles, so the eye lands on it last | `<span class="keynum">22.7%</span>` |
 | a figure that moved ("31.5% last year, 46% now") | it counts from the old value to the new one | `<span class="count" data-from="31.5" data-to="46">` |
 | "17 in every 100 people" | 100 small figures, 17 of them light up one by one | `<div class="people" data-n="17">` |
 | "the fair comparison is this one" | a switch starts on the misleading view and moves to the fair one by itself, once | `data-cycle data-once="3"` with `.seg` and `.panels` |
@@ -145,6 +146,7 @@ Delays: put `style="--d:.6s"` on the element. Everything plays when the slide be
 | Markup | What |
 |---|---|
 | `<span class="count" data-to="98.5" data-dec="1" data-pre="£" data-suf="%" data-sep>` | counts up from 0 over 1.8s, ease-out (quartic); starts after the parent's `--d`. `data-from="48"` starts from an earlier value instead of 0 |
+| `<span class="keynum">…</span>` around a number (or on the `.count` itself) | **key number:** the one figure to read. It shows in the accent colour; once the numbers have landed it grows 12%, flashes amber (`--key-flash`) and settles back, so the eye lands on it last. `style="--kd:1.6s"` waits longer, for a second key number after the first. One or two per slide; leave the rest of the figures in the plain text colour |
 | `<path class="draw" style="--d:1s">` (also `line`, `polyline`) | line draws itself over 1.8s |
 | `<path class="draw" data-dot>` / `data-dot="var(--accent-2)"` | + a glowing dot loops along it forever (2.2s), appearing 1s after the line starts |
 | `data-stagger="1.6,0.15"` on a parent | sets `--d` on each child: 1.6s, 1.75s, 1.9s… |
@@ -229,7 +231,7 @@ stays in its start state until `k.entrance()`. Style the layer under `.scene-on`
 ## Choreography — the rhythm that makes it feel produced
 
 1. **One order per slide:** eyebrow (0–.2s) → headline `.kt` (.15–.35s) → supporting line `up` (.5–1.2s) → main
-   visual (.6–1.6s) → details staggered .08–.2s apart → ambient loops last (dots, pulses).
+   visual (.6–1.6s) → details staggered .08–.2s apart → the key number pulses once the counts land → ambient loops last (dots, pulses).
 2. **Every slide finishes its entrance by ~3s.** Past that, the audience is waiting. A scene is the one exception, which is
    why a deck gets two or three.
 3. **Two easings only:** `--ease` (.16,1,.3,1 — fast out, long settle) for movement, `--ease2` (.7,0,.2,1 —

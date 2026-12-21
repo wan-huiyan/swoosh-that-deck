@@ -1,6 +1,6 @@
 /* swoosh-that-deck · motion.js
    Stage scaling, slide transitions, one-gesture-one-slide navigation, and the JS-driven motions:
-   kinetic type split, count-ups, self-drawing SVG lines, travelling dots, staggers, auto-cycling sets.
+   kinetic type split, count-ups, key-number highlights, self-drawing SVG lines, travelling dots, staggers, auto-cycling sets.
    Also the pixel mascot drawings and, for themes with modes (cream), the light / dark switch on T.
    Scenes (a few seconds that act out a slide's finding, then settle into the slide): .opener, .crowd,
    .split[data-full], .lanes, [data-stage], or your own with __deck.scene.
@@ -81,7 +81,7 @@ document.querySelectorAll('.kt').forEach(el => {
       n.replaceWith(frag);
     } else if (n.nodeType === 1 && n.tagName !== 'BR') {
       // highlight boxes, counters, picture pills and .nosplit move as one piece
-      if (n.matches('.hl,.hlbox,.nosplit,.count,.pp')) {
+      if (n.matches('.hl,.hlbox,.nosplit,.count,.keynum,.pp')) {
         const w = document.createElement('span'); w.className = 'w'; const c = document.createElement('span'); c.className = 'c'; c.style.setProperty('--i', i); i += 4;
         n.replaceWith(w); c.appendChild(n); w.appendChild(c);
       } else walk(n);
@@ -108,6 +108,22 @@ function runCounters(s, late){
     const tick = t => { if (el._run !== run) return; if (!t0) t0 = t; const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(from + (to - from) * (1 - Math.pow(1 - k, 4)));
       if (k < 1 && s.classList.contains('in')) requestAnimationFrame(tick); else el.textContent = fmt(to); };
     el._t = setTimeout(() => requestAnimationFrame(tick), delay + 200);
+  });
+}
+
+/* ---------- key number: <span class="keynum">22.7%</span>, the one figure the slide is about ---------- */
+// It already shows in the accent colour. Once the slide's numbers have landed (a .count on or inside it finishes,
+// otherwise 0.9 s after its --d), it grows 12%, flashes --key-flash and settles back: the eye lands on it last.
+// style="--kd:1.6s" waits that much longer, for a second key number after the first. One or two per slide.
+function runKeys(s, late){
+  s.querySelectorAll('.keynum').forEach(el => {
+    if (late !== undefined && !!el.closest('[data-late]') !== late) return;
+    el.getAnimations().forEach(a => a.cancel());
+    if (RM) return; // the accent colour alone marks it
+    const cs = getComputedStyle(el), cnt = el.matches('.count') ? el : el.querySelector('.count');
+    const wait = (parseFloat(cs.getPropertyValue('--d')) || 0) * 1000 + (cnt ? 200 + +(cnt.dataset.dur || 1800) : 900) + 300 + (parseFloat(cs.getPropertyValue('--kd')) || 0) * 1000;
+    el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)', color: cs.getPropertyValue('--key-flash').trim() || '#e8a33d', offset: .4 }, { transform: 'scale(1)' }],
+      { duration: 1600, delay: wait, easing: 'cubic-bezier(.22,.7,.2,1)' });
   });
 }
 
@@ -194,7 +210,7 @@ function playScene(s, sc){
     style: (el, prop, v) => { el.style.setProperty(prop, v); undo.push(() => el.style.removeProperty(prop)); },
     entrance: () => { if (!entered) { entered = true; begin(s, false); } },
     chrome: x => { if (!chrome) return; if (x === 'hide') chrome.style.opacity = 0; else { chrome.style.opacity = ''; chrome.className = x === 'light' ? 'ink' : ''; } },
-    end: () => { if (live !== me) return; me.stop(); if (chrome) chrome.className = isLight(s) ? 'ink' : ''; if (!entered) { entered = true; begin(s, false); } runCounters(s, true); } };
+    end: () => { if (live !== me) return; me.stop(); if (chrome) chrome.className = isLight(s) ? 'ink' : ''; if (!entered) { entered = true; begin(s, false); } runCounters(s, true); runKeys(s, true); } };
   me.end = k.end; live = me; sc.play(k);
 }
 const mkEl = (cls, txt, tag = 'div') => { const e = document.createElement(tag); e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
@@ -300,7 +316,7 @@ document.querySelectorAll('.nudge').forEach(b => b.addEventListener('click', () 
 
 /* ---------- enter / go ---------- */
 let entering = 0;
-const begin = (s, late) => { s.classList.add('in'); runCounters(s, late); runDraw(s); enterFns.forEach(f => f(s)); };
+const begin = (s, late) => { s.classList.add('in'); runCounters(s, late); runDraw(s); runKeys(s, late); enterFns.forEach(f => f(s)); };
 // a scene plays when you arrive forwards or press R, never on the way back and never under reduced motion
 function enter(s, dir){
   live?.stop();
