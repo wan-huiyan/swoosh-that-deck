@@ -67,16 +67,16 @@
   --part-1:#b84f42; --part-1-ink:#fff; --part-2:#d4b59e; --part-2-ink:#14110f; --part-3:#6b5a50; --part-3-ink:#fff; --dot-idle:#8a7f78;
 }
 /* ember: depth from surface steps, not glow; filled highlight uses the darker control colour */
-[data-theme="ember"] .hlbox::before,[data-theme="cream"] .hlbox::before{background:#b84f42}
-[data-theme="ember"] .dot,[data-theme="cream"] .dot{fill:#f2ebe6;filter:none}
-[data-theme="ember"] .hub,[data-theme="cream"] .hub{background:#1e1916;box-shadow:none;border-color:rgba(var(--accent-rgb),.6)}
-[data-theme="ember"] .node,[data-theme="cream"] .node{background:#1e1916;border-color:rgba(242,235,230,.1)}
-[data-theme="ember"] .orb i::after,[data-theme="cream"] .orb i::after{box-shadow:none}
-[data-theme="ember"] .orb b,[data-theme="cream"] .orb b{background:#d96a5b;color:#fff}
-[data-theme="ember"] .tiles i.on,[data-theme="cream"] .tiles i.on{box-shadow:none}
-[data-theme="ember"] .rail i,[data-theme="cream"] .rail i{box-shadow:0 0 0 6px rgba(var(--accent-rgb),.2)}
-[data-theme="ember"] .lift:hover,[data-theme="cream"] .lift:hover{box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
-[data-theme="ember"] .spot path[data-panel].on,[data-theme="cream"] .spot path[data-panel].on{filter:none}
+[data-theme="ember"] .hlbox::before{background:#b84f42} :is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .hlbox::before{background:var(--solid)}
+[data-theme="ember"] .dot,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .dot{fill:var(--on-dark);filter:none}
+[data-theme="ember"] .hub,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .hub{background:var(--card-dark);box-shadow:none;border-color:rgba(var(--accent-rgb),.6)}
+[data-theme="ember"] .node,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .node{background:var(--card-dark);border-color:rgba(255,255,255,.1)}
+[data-theme="ember"] .orb i::after,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .orb i::after{box-shadow:none}
+[data-theme="ember"] .orb b,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .orb b{background:var(--accent);color:var(--accent-ink)}
+[data-theme="ember"] .tiles i.on,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .tiles i.on{box-shadow:none}
+[data-theme="ember"] .rail i,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .rail i{box-shadow:0 0 0 6px rgba(var(--accent-rgb),.2)}
+[data-theme="ember"] .lift:hover,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .lift:hover{box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+[data-theme="ember"] .spot path[data-panel].on,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .spot path[data-panel].on{filter:none}
 
 [data-theme="cream"]{
   /* cream: warm cream light slides, dark brown dark slides, terracotta accent, Cabinet Grotesk titles over
@@ -117,12 +117,116 @@
   }
 }
 /* cream: cards and chips take the surface colour, so they turn dark with the slide */
-[data-theme="cream"] .card,[data-theme="cream"] .chip{background:var(--surface)}
-[data-theme="cream"] .card{border:1px solid var(--line);box-shadow:none}
-[data-theme="cream"] .card .ic{background:var(--solid);color:#fff}
-[data-theme="cream"] .t-white .chip{background:var(--surface-2)}
-[data-theme="cream"] .t-light .seltabs button,[data-theme="cream"] .t-white .seltabs button{color:var(--mute)}
-[data-theme="cream"] .t-light .seltabs button.on,[data-theme="cream"] .t-white .seltabs button.on{color:var(--ink);background:var(--surface)}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .card,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .chip{background:var(--surface)}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .card{border:1px solid var(--line);box-shadow:none}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .card .ic{background:var(--solid);color:#fff}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .t-white .chip{background:var(--surface-2)}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .t-light .seltabs button,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .t-white .seltabs button{color:var(--mute)}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .t-light .seltabs button.on,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .t-white .seltabs button.on{color:var(--ink);background:var(--surface)}
+
+[data-theme="scrapbook"]{
+  /* scrapbook: peach desk, paper cards, handwritten Caveat titles over Atkinson Hyperlegible text, rose + lilac +
+     butter stickers, dot-paper backgrounds, a heart riding the progress bar. Light / dark on T. */
+  --modes:1;
+  --bg-dark:#3b2a38; --bg-dark-2:#46333f; --bg-light:#f4e3da; --bg-white:#fffaf3;
+  --hero-bg:linear-gradient(160deg,#4a3446 0%,#3b2a38 60%,#2f2130 100%);
+  --ink:#3b2a38; --ink-2:#6a5265; --mute:#7d6677; --on-dark:#fff3f6; --on-dark-2:rgba(255,243,246,.78);
+  --accent:#ee8fa6; --accent-rgb:238,143,166; --accent-on-light:#b8476a;
+  --accent-2:#cdb8ee; --accent-2-rgb:205,184,238; --accent-ink:#3b2a38;
+  --card-dark:#4a3446; --line:rgba(59,42,56,.12); --line-strong:rgba(59,42,56,.28);
+  --surface:#fffaf3; --surface-2:#fff3f6; --sunk:#ecd6cb; --solid:#b8476a;
+  --sans:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;
+  --display:"Caveat","Atkinson Hyperlegible",cursive;
+  --display-weight:700; --title-weight:700; --outline-weight:700;
+  --accent-font:var(--display); --accent-style:normal; --accent-weight:700;
+  --mesh-1:#ee8fa6; --mesh-2:#cdb8ee; --mesh-3:#fbe3a0; --mesh-4:#c5e7d4; --mesh-opacity:.28;
+  --pill-1:linear-gradient(180deg,#fff3f6,#f7b9cc); --pill-2:linear-gradient(180deg,#fffbea,#fbe3a0);
+  --pill-3:linear-gradient(180deg,#f5f0ff,#cdb8ee 60%,#a58fd6);
+  --pix-1:#fff3f6; --pix-2:#cdb8ee; --pix-3:#ee8fa6;
+  --secnum-fill:#f7b9cc; --bar:linear-gradient(90deg,#ee8fa6,#f7b9cc);
+  --range:repeating-linear-gradient(135deg,rgba(205,184,238,.7) 0 6px,rgba(205,184,238,.25) 6px 12px);
+  --mascot-page:#fffaf3;
+  --part-1:#ee8fa6; --part-1-ink:#3b2a38; --part-2:#cdb8ee; --part-2-ink:#3b2a38; --part-3:#c5e7d4; --part-3-ink:#3b2a38; --dot-idle:#b9a3b2;
+  --paper-bg:radial-gradient(var(--line-strong) 1.6px,transparent 2.2px) 0 0/36px 36px;
+  --tip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3.2 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.6 0 5.9 3.8 4.4 7.3C19.5 16.4 12 21 12 21z' fill='%23ee8fa6' stroke='%233b2a38' stroke-width='1.6'/%3E%3C/svg%3E"); --floaters:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cg fill='none' stroke='%23f7b9cc' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M90 120c-8-10-24-6-24 6 0 12 24 26 24 26s24-14 24-26c0-12-16-16-24-6z' fill='%23f7b9cc55'/%3E%3Cpath d='M430 80l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' stroke='%23fbe3a0' fill='%23fbe3a055'/%3E%3Cpath d='M300 330l4 9 9 4-9 4-4 9-4-9-9-4 9-4z' stroke='%23cdb8ee'/%3E%3Cpath d='M500 420c-6-8-18-5-18 5 0 9 18 20 18 20s18-11 18-20c0-10-12-13-18-5z' stroke='%23cdb8ee' fill='%23cdb8ee44'/%3E%3Ccircle cx='160' cy='470' r='6' stroke='%23c5e7d4'/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-mode="dark"] [data-theme="scrapbook"]{
+  --bg-light:#2f2130; --bg-white:#362838; --ink:#fff3f6; --ink-2:#e6d3dd; --mute:#c4adbb;
+  --line:rgba(255,243,246,.12); --line-strong:rgba(255,243,246,.26); --accent-on-light:#f4a9bd;
+  --surface:#3d2d3f; --surface-2:#433245; --sunk:#271b28;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-mode="light"]) [data-theme="scrapbook"]{
+  --bg-light:#2f2130; --bg-white:#362838; --ink:#fff3f6; --ink-2:#e6d3dd; --mute:#c4adbb;
+  --line:rgba(255,243,246,.12); --line-strong:rgba(255,243,246,.26); --accent-on-light:#f4a9bd;
+  --surface:#3d2d3f; --surface-2:#433245; --sunk:#271b28; } }
+/* scrapbook: a strip of washi tape across the top of every light card */
+[data-theme="scrapbook"] .t-light .card,[data-theme="scrapbook"] .t-white .card{background:linear-gradient(rgba(205,184,238,.75),rgba(205,184,238,.75)) 50% 0/110px 18px no-repeat,var(--surface)}
+[data-theme="scrapbook"] h1,[data-theme="scrapbook"] h2,[data-theme="scrapbook"] .kt{letter-spacing:0}
+
+[data-theme="quest"]{
+  /* quest: night-sky pixel adventure. Deep indigo slides, Nunito titles, Silkscreen pixel labels, gold + pink,
+     twinkling star backgrounds, a pixel star riding the progress bar. Light / dark on T. */
+  --modes:1;
+  --bg-dark:#1a1931; --bg-dark-2:#24234a; --bg-light:#f5f0fb; --bg-white:#fffaf3;
+  --hero-bg:linear-gradient(180deg,#1a1931 0%,#2b2a55 70%,#3a3768 100%);
+  --ink:#2a2540; --ink-2:#51486a; --mute:#6f6688; --on-dark:#f6f0ff; --on-dark-2:rgba(246,240,255,.78);
+  --accent:#ffd36e; --accent-rgb:255,211,110; --accent-on-light:#b0436d;
+  --accent-2:#f7a9c4; --accent-2-rgb:247,169,196; --accent-ink:#2a2540;
+  --card-dark:#2b2a55; --line:rgba(42,37,64,.12); --line-strong:rgba(42,37,64,.28);
+  --surface:#fffaf3; --surface-2:#ece6ff; --sunk:#e4dcf6; --solid:#b0436d;
+  --sans:"Nunito",ui-sans-serif,system-ui,sans-serif; --display:"Nunito",ui-sans-serif,system-ui,sans-serif;
+  --pixel:"Silkscreen",ui-monospace,monospace;
+  --display-weight:900; --title-weight:900; --outline-weight:900;
+  --accent-font:var(--display); --accent-style:normal; --accent-weight:inherit;
+  --mesh-1:#6a5acd; --mesh-2:#f7a9c4; --mesh-3:#3a3768; --mesh-4:#c3b5f5; --mesh-opacity:.35;
+  --pill-1:linear-gradient(180deg,#f6f0ff,#c3b5f5); --pill-2:linear-gradient(180deg,#fff1c9,#ffd36e);
+  --pill-3:linear-gradient(180deg,#ffd9e6,#f7a9c4 60%,#b0436d);
+  --pix-1:#f6f0ff; --pix-2:#c3b5f5; --pix-3:#ffd36e;
+  --secnum-fill:#ffd36e; --bar:linear-gradient(90deg,#ffd36e,#f7a9c4);
+  --range:repeating-linear-gradient(135deg,rgba(195,181,245,.7) 0 6px,rgba(195,181,245,.25) 6px 12px);
+  --mascot-page:#fffaf3;
+  --part-1:#ffd36e; --part-1-ink:#2a2540; --part-2:#f7a9c4; --part-2-ink:#2a2540; --part-3:#c3b5f5; --part-3-ink:#2a2540; --dot-idle:#8a82a8;
+  --paper-bg:radial-gradient(rgba(255,255,255,.9) 1.4px,transparent 2px) 0 0/130px 130px,radial-gradient(rgba(255,211,110,.75) 1.8px,transparent 2.4px) 60px 40px/210px 210px;
+  --tip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 12 11' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h1v1h-1zM5 0h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1z' fill='%23ffd36e'/%3E%3C/svg%3E"); --floaters:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' shape-rendering='crispEdges'%3E%3Cg fill='%23f6f0ff'%3E%3Cpath d='M100 90h4v4h4v4h-4v4h-4v-4h-4v-4h4z'/%3E%3Cpath d='M420 160h4v4h4v4h-4v4h-4v-4h-4v-4h4z' fill='%23ffd36e'/%3E%3Crect x='250' y='300' width='4' height='4'/%3E%3Crect x='520' y='440' width='4' height='4' fill='%23f7a9c4'/%3E%3Cpath d='M160 450h4v4h4v4h-4v4h-4v-4h-4v-4h4z' fill='%23c3b5f5'/%3E%3Crect x='360' y='60' width='3' height='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-mode="dark"] [data-theme="quest"]{
+  --bg-light:#24234a; --bg-white:#2b2a55; --ink:#f6f0ff; --ink-2:#d4cbec; --mute:#b1a8cf;
+  --line:rgba(246,240,255,.12); --line-strong:rgba(246,240,255,.26); --accent-on-light:#ffd36e;
+  --surface:#2f2c58; --surface-2:#3a3768; --sunk:#1a1931;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-mode="light"]) [data-theme="quest"]{
+  --bg-light:#24234a; --bg-white:#2b2a55; --ink:#f6f0ff; --ink-2:#d4cbec; --mute:#b1a8cf;
+  --line:rgba(246,240,255,.12); --line-strong:rgba(246,240,255,.26); --accent-on-light:#ffd36e;
+  --surface:#2f2c58; --surface-2:#3a3768; --sunk:#1a1931; } }
+[data-theme="quest"] .eyebrow,[data-theme="quest"] #section,[data-theme="quest"] #count{font-family:var(--pixel);font-weight:400}
+[data-theme="quest"] .t-hero h1,[data-theme="quest"] .t-dark h2{text-shadow:0 6px 0 rgba(13,12,30,.55)}
+
+/* ---- soft themes (cream, scrapbook, quest): their own pieces in place of the corporate-deck ones ---- */
+/* small labels: a sentence-case tag with a dot, not spaced capitals behind a rule */
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .eyebrow{text-transform:none;letter-spacing:.01em;font-size:22px;font-weight:700;gap:12px;width:max-content;max-width:100%;
+  padding:8px 22px 8px 16px;border-radius:99px;background:rgba(var(--accent-rgb),.16)}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .eyebrow::before{width:12px;height:12px;border-radius:50%;background:var(--accent);opacity:1}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #section{text-transform:none;letter-spacing:.01em;font-size:18px;opacity:.75}
+/* slide counter: a small pill, like a page number on a sticker */
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #count{opacity:1;padding:6px 18px;border-radius:99px;border:1.5px solid color-mix(in srgb,currentColor 35%,transparent);
+  background:color-mix(in srgb,currentColor 8%,transparent);letter-spacing:.04em;bottom:68px}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .stat .lbl,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .tag,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .live{text-transform:none;letter-spacing:.01em}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .stat .lbl{font-size:22px}
+[data-theme="quest"] .stat .lbl,[data-theme="quest"] .tag,[data-theme="quest"] .live{font-family:var(--pixel);font-weight:400;font-size:18px}
+/* backgrounds: dot paper / star field instead of a blueprint grid */
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .grid-bg::before{background:var(--paper-bg,radial-gradient(var(--line) 1.6px,transparent 2.2px) 0 0/36px 36px);opacity:.9}
+[data-theme="quest"] .grid-bg::before{animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.45}to{opacity:1}}
+/* chapter numbers: solid and soft, not outlined */
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .secnum,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .opener .no,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .ostack span{-webkit-text-stroke:0;color:rgba(255,255,255,.07)}
+[data-theme="scrapbook"] .secnum,[data-theme="scrapbook"] .opener .no{letter-spacing:-.02em}
+/* progress tip: the theme's own sticker (heart, star) riding the bar */
+[data-theme="scrapbook"] #chrome #prog .fill::after,[data-theme="quest"] #chrome #prog .fill::after{background:var(--tip) center/contain no-repeat;border-radius:0;width:30px;height:30px;top:-14px;right:-15px}
+/* floaters drifting behind cover and chapter slides */
+[data-theme="scrapbook"] .t-hero::after,[data-theme="quest"] .t-hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:var(--floaters) 0 0/600px 600px;opacity:.8;animation:floatup 40s linear infinite}
+@keyframes floatup{to{background-position:0 -600px}}
+@media (prefers-reduced-motion:reduce){:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .t-hero::after,[data-theme="quest"] .grid-bg::before{animation:none}}
 
 /* ======================= STAGE + SLIDE TRANSITIONS ======================= */
 *{box-sizing:border-box;margin:0;padding:0}
@@ -512,8 +616,8 @@ svg.mascot{width:1em;height:1em;display:inline-block;overflow:visible}
 /* two versions of a logo: class="for-dark" shows on dark slides, class="for-light" on light ones */
 #wordmark .for-light,#chrome.ink #wordmark .for-dark{display:none} #chrome.ink #wordmark .for-light{display:block}
 /* cream in dark mode: its light slides are dark now, so they take the dark-slide logo */
-:root[data-mode="dark"] [data-theme="cream"] #chrome.ink #wordmark .for-light{display:none} :root[data-mode="dark"] [data-theme="cream"] #chrome.ink #wordmark .for-dark{display:block}
-@media (prefers-color-scheme:dark){:root:not([data-mode="light"]) [data-theme="cream"] #chrome.ink #wordmark .for-light{display:none} :root:not([data-mode="light"]) [data-theme="cream"] #chrome.ink #wordmark .for-dark{display:block}}
+:root[data-mode="dark"] :is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #chrome.ink #wordmark .for-light{display:none} :root[data-mode="dark"] :is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #chrome.ink #wordmark .for-dark{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-mode="light"]) :is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #chrome.ink #wordmark .for-light{display:none} :root:not([data-mode="light"]) :is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #chrome.ink #wordmark .for-dark{display:block}}
 #section{position:absolute;left:140px;top:58px;font-size:16px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
 #count{position:absolute;right:140px;top:58px;font-size:17px;font-weight:600;letter-spacing:.12em;font-variant-numeric:tabular-nums;opacity:.6}
 #prog{position:absolute;left:260px;right:140px;bottom:62px;height:2px}
@@ -521,17 +625,17 @@ svg.mascot{width:1em;height:1em;display:inline-block;overflow:visible}
 #prog .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:currentColor;transition:width .9s var(--ease2);box-shadow:0 0 12px currentColor}
 #prog .fill::after{content:"";position:absolute;right:-8px;top:-7px;width:16px;height:16px;border-radius:50%;background:currentColor;box-shadow:0 0 0 5px rgba(255,255,255,.18),0 0 20px currentColor}
 /* ember + neon chrome: wordmark top-left, section top-right, progress + counter along the bottom */
-[data-theme="ember"] #wordmark,[data-theme="neon"] #wordmark,[data-theme="cream"] #wordmark{left:140px;top:52px;bottom:auto;font-size:28px}
+[data-theme="ember"] #wordmark,[data-theme="neon"] #wordmark,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #wordmark{left:140px;top:52px;bottom:auto;font-size:28px}
 [data-theme="ember"] #wordmark span,[data-theme="neon"] #wordmark span{font-family:var(--accent-font);font-style:italic;font-size:24px;letter-spacing:0;opacity:.7}
-[data-theme="ember"] #section,[data-theme="neon"] #section,[data-theme="cream"] #section{left:auto;right:140px}
-[data-theme="ember"] #count,[data-theme="neon"] #count,[data-theme="cream"] #count{top:auto;bottom:78px}
-[data-theme="ember"] #prog,[data-theme="neon"] #prog,[data-theme="cream"] #prog{left:140px;bottom:58px}
+[data-theme="ember"] #section,[data-theme="neon"] #section,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #section{left:auto;right:140px}
+[data-theme="ember"] #count,[data-theme="neon"] #count,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #count{top:auto;bottom:78px}
+[data-theme="ember"] #prog,[data-theme="neon"] #prog,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #prog{left:140px;bottom:58px}
 /* mono: wordmark bottom-left, so the progress bar starts after it */
 [data-theme="mono"] #prog{left:360px}
-[data-theme="ember"] #prog .fill,[data-theme="cream"] #prog .fill{box-shadow:none}
-[data-theme="cream"] #prog .fill::after{background:var(--accent);box-shadow:none;width:10px;height:10px;top:-4px;right:-5px}
-[data-theme="cream"] #wordmark{display:flex;align-items:center;gap:12px}
-[data-theme="cream"] #wordmark span{margin-left:0}
+[data-theme="ember"] #prog .fill,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #prog .fill{box-shadow:none}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #prog .fill::after{background:var(--accent);box-shadow:none;width:10px;height:10px;top:-4px;right:-5px}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #wordmark{display:flex;align-items:center;gap:12px}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #wordmark span{margin-left:0}
 #wordmark .mascot{width:34px;height:34px;flex:none}
 [data-theme="ember"] #prog .fill::after{background:#ff245b;box-shadow:none;width:10px;height:10px;top:-4px;right:-5px}
 .nav{position:fixed;bottom:18px;right:18px;z-index:60;display:flex;gap:8px;opacity:0;transition:opacity .3s}

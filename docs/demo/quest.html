@@ -1,0 +1,1383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>swoosh-that-deck · motion catalogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Crect width='32' height='32' rx='7' fill='%232b2a55'/%3E%3Cg transform='translate(3 4) scale(2.6)'%3E%3Cpath d='M4 0h1v1h-1zM5 0h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1z' fill='%23ffd36e' stroke='%23ffd36e' stroke-width='.08'/%3E%3Crect x='3.5' y='4' width='.9' height='1.2' fill='%232a2540'/%3E%3Crect x='5.6' y='4' width='.9' height='1.2' fill='%232a2540'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+/* swoosh-that-deck · motion.css
+   Every colour is a role token, so one attribute restyles everything:
+   <body data-theme="ember"> (default: warm charcoal + terracotta), "neon" (navy / green / yellow, glowing)
+   "mono" (black / white / one violet accent, light titles) or "cream" (warm cream + terracotta, friendly display
+   type, a pixel mascot, and a light / dark switch on T). */
+
+/* ======================= THEME TOKENS ======================= */
+:root, [data-theme="mono"]{
+  /* mono: black / white / one violet accent, Helvetica Neue, Light 300 for big titles */
+  --bg-dark:#000; --bg-dark-2:#1E1E1E; --bg-light:#F4F4F4; --bg-white:#fff; --hero-bg:#000;
+  --ink:#1A1A1A; --ink-2:#3a3a3a; --mute:#999; --on-dark:#fff; --on-dark-2:rgba(255,255,255,.72);
+  --accent:#7C5CFF; --accent-rgb:124,92,255; --accent-on-light:#5B3DF0;
+  --accent-2:#B9A8FF; --accent-2-rgb:185,168,255; --accent-ink:#fff;
+  --card-dark:#141414; --line:rgba(26,26,26,.09);
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --display-weight:300; --title-weight:700; --outline-weight:700;
+  --accent-font:var(--sans); --accent-style:normal; --accent-weight:inherit;
+  --mesh-1:#3a3a3a; --mesh-2:#262626; --mesh-3:#4a4a4a; --mesh-4:#1E1E1E; --mesh-opacity:.9;
+  --pill-1:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.12));
+  --pill-2:linear-gradient(180deg,#e6e6e6,#6b6b6b);
+  --pill-3:linear-gradient(180deg,#fff,var(--accent) 65%,#2a1a6e);
+  --pix-1:#fff; --pix-2:#8c8c8c; --pix-3:var(--accent);
+  --secnum-fill:#fff; --bar:linear-gradient(90deg,var(--accent),var(--accent-2));
+  --range:repeating-linear-gradient(135deg,rgba(255,255,255,.45) 0 6px,rgba(255,255,255,.12) 6px 12px);
+  --part-1:#1A1A1A; --part-1-ink:#fff; --part-2:#bdbdbd; --part-2-ink:#1A1A1A; --part-3:#6b6b6b; --part-3-ink:#fff; --dot-idle:#8c8c8c;
+  --ease:cubic-bezier(.16,1,.3,1); --ease2:cubic-bezier(.7,0,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+[data-theme="neon"]{
+  /* neon: navy / green / yellow, Inter Tight heavy + Instrument Serif italic accents, glows */
+  --bg-dark:#060A14; --bg-dark-2:#0B1428; --bg-light:#FBF9E0; --bg-white:#fff;
+  --hero-bg:radial-gradient(ellipse 90% 80% at 75% 20%,#13235a 0%,#0a1330 45%,#050912 100%);
+  --ink:#0A0F1C; --ink-2:#2E3446; --mute:#7d8193; --on-dark:#EEF1F6; --on-dark-2:rgba(255,255,255,.78);
+  --accent:#1FD17A; --accent-rgb:31,209,122; --accent-on-light:#0E9F5E;
+  --accent-2:#FFD23F; --accent-2-rgb:255,210,63; --accent-ink:#04170D;
+  --card-dark:#0F1729; --line:rgba(10,15,28,.09);
+  --sans:"Inter Tight",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --display-weight:800; --title-weight:700; --outline-weight:900;
+  --accent-font:"Instrument Serif",Georgia,serif; --accent-style:italic; --accent-weight:400;
+  --mesh-1:#1FD17A; --mesh-2:#FFD23F; --mesh-3:#2F5BEA; --mesh-4:#0FA968; --mesh-opacity:.42;
+  --pill-1:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.15));
+  --pill-2:linear-gradient(180deg,#FFF1B8,var(--accent-2));
+  --pill-3:linear-gradient(180deg,#C8F5DC,var(--accent) 60%,#2F5BEA);
+  --pix-1:#f4ecd8; --pix-2:var(--accent-2); --pix-3:var(--accent);
+  --secnum-fill:var(--accent-2); --bar:linear-gradient(90deg,var(--accent),#7CF0B2);
+  --range:repeating-linear-gradient(135deg,rgba(255,210,63,.55) 0 6px,rgba(255,210,63,.18) 6px 12px);
+  --part-1:#1FD17A; --part-1-ink:#04170D; --part-2:#FFD23F; --part-2-ink:#0A0F1C; --part-3:#2F5BEA; --part-3-ink:#fff; --dot-idle:#7d8193;
+}
+
+[data-theme="ember"]{
+  /* ember: warm charcoal stage, terracotta accent, rose only as the progress tip, sand support,
+     Inter Tight titles + Instrument Serif italic accents, opaque cards, no glow */
+  --bg-dark:#14110f; --bg-dark-2:#1e1916; --bg-light:#f2ebe6; --bg-white:#faf6f2; --hero-bg:#14110f;
+  --ink:#14110f; --ink-2:#3d3530; --mute:#8a7f78; --on-dark:#f2ebe6; --on-dark-2:rgba(242,235,230,.58);
+  --accent:#d96a5b; --accent-rgb:217,106,91; --accent-on-light:#b84f42;
+  --accent-2:#d4b59e; --accent-2-rgb:212,181,158; --accent-ink:#fff;
+  --card-dark:#1e1916; --line:rgba(20,17,15,.1);
+  --sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --display-weight:800; --title-weight:700; --outline-weight:800;
+  --accent-font:"Instrument Serif",Georgia,serif; --accent-style:italic; --accent-weight:400;
+  --mesh-1:#5a3a2e; --mesh-2:#3a2a22; --mesh-3:#6b4a3a; --mesh-4:#2a201b; --mesh-opacity:.55;
+  --pill-1:linear-gradient(180deg,rgba(242,235,230,.9),rgba(242,235,230,.1));
+  --pill-2:linear-gradient(180deg,#e8d5c6,#d4b59e);
+  --pill-3:linear-gradient(180deg,#f2c9bf,#d96a5b 60%,#7a3329);
+  --pix-1:#f2ebe6; --pix-2:#d4b59e; --pix-3:#d96a5b;
+  --secnum-fill:#d4b59e; --bar:linear-gradient(90deg,#b84f42,#d96a5b);
+  --range:repeating-linear-gradient(135deg,rgba(212,181,158,.5) 0 6px,rgba(212,181,158,.15) 6px 12px);
+  --part-1:#b84f42; --part-1-ink:#fff; --part-2:#d4b59e; --part-2-ink:#14110f; --part-3:#6b5a50; --part-3-ink:#fff; --dot-idle:#8a7f78;
+}
+/* ember: depth from surface steps, not glow; filled highlight uses the darker control colour */
+[data-theme="ember"] .hlbox::before{background:#b84f42} :is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .hlbox::before{background:var(--solid)}
+[data-theme="ember"] .dot,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .dot{fill:var(--on-dark);filter:none}
+[data-theme="ember"] .hub,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .hub{background:var(--card-dark);box-shadow:none;border-color:rgba(var(--accent-rgb),.6)}
+[data-theme="ember"] .node,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .node{background:var(--card-dark);border-color:rgba(255,255,255,.1)}
+[data-theme="ember"] .orb i::after,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .orb i::after{box-shadow:none}
+[data-theme="ember"] .orb b,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .orb b{background:var(--accent);color:var(--accent-ink)}
+[data-theme="ember"] .tiles i.on,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .tiles i.on{box-shadow:none}
+[data-theme="ember"] .rail i,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .rail i{box-shadow:0 0 0 6px rgba(var(--accent-rgb),.2)}
+[data-theme="ember"] .lift:hover,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .lift:hover{box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+[data-theme="ember"] .spot path[data-panel].on,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .spot path[data-panel].on{filter:none}
+
+[data-theme="cream"]{
+  /* cream: warm cream light slides, dark brown dark slides, terracotta accent, Cabinet Grotesk titles over
+     Satoshi text (deck.py loads both from Fontshare), opaque cards, no glow. --modes:1 turns on the light / dark
+     switch (T or the ◐ button): in dark mode the cream slides turn dark brown; dark slides stay as they are. */
+  --modes:1;
+  --bg-dark:#14110f; --bg-dark-2:#1a1512; --bg-light:#f6efe8; --bg-white:#fffaf5; --hero-bg:#14110f;
+  --ink:#2b201b; --ink-2:#5a4a41; --mute:#6b5a50; --on-dark:#f2ebe6; --on-dark-2:rgba(242,235,230,.74);
+  --accent:#d96a5b; --accent-rgb:217,106,91; --accent-on-light:#b84f42;
+  --accent-2:#d4b59e; --accent-2-rgb:212,181,158; --accent-ink:#fff;
+  --card-dark:#1e1916; --line:rgba(43,32,27,.10); --line-strong:rgba(43,32,27,.26);
+  --surface:#fffaf5; --surface-2:#fbf3ec; --sunk:#efe3d8; --solid:#b84f42;
+  --sans:"Satoshi",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Cabinet Grotesk","Satoshi",ui-sans-serif,system-ui,sans-serif;
+  --display-weight:800; --title-weight:800; --outline-weight:800;
+  --accent-font:var(--display); --accent-style:normal; --accent-weight:inherit;
+  --mesh-1:#6b3a2e; --mesh-2:#2a3a4a; --mesh-3:#7a4a3a; --mesh-4:#2a201b; --mesh-opacity:.6;
+  --pill-1:linear-gradient(180deg,rgba(242,235,230,.9),rgba(242,235,230,.1));
+  --pill-2:linear-gradient(180deg,#e8d5c6,#d4b59e);
+  --pill-3:linear-gradient(180deg,#f2c9bf,#d96a5b 60%,#7a3329);
+  --pix-1:#f2ebe6; --pix-2:#d4b59e; --pix-3:#d96a5b;
+  --secnum-fill:#d4b59e; --bar:linear-gradient(90deg,#b84f42,#d96a5b);
+  --range:repeating-linear-gradient(135deg,rgba(212,181,158,.5) 0 6px,rgba(212,181,158,.15) 6px 12px);
+  --mascot-page:#fffaf5;
+  --part-1:#b84f42; --part-1-ink:#fff; --part-2:#d4b59e; --part-2-ink:#14110f; --part-3:#6b5a50; --part-3-ink:#fff; --dot-idle:#8a7f78;
+}
+/* cream, dark mode: set by T / the ◐ button (data-mode on <html>), otherwise follows the system */
+:root[data-mode="dark"] [data-theme="cream"]{
+  --bg-light:#1e1916; --bg-white:#241e1a; --ink:#f2ebe6; --ink-2:#d3c8bf; --mute:#b3a79f;
+  --line:rgba(242,235,230,.10); --line-strong:rgba(242,235,230,.26); --accent-on-light:#ec8d7e;
+  --surface:#272019; --surface-2:#2c241e; --sunk:#181412;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-mode="light"]) [data-theme="cream"]{
+    --bg-light:#1e1916; --bg-white:#241e1a; --ink:#f2ebe6; --ink-2:#d3c8bf; --mute:#b3a79f;
+    --line:rgba(242,235,230,.10); --line-strong:rgba(242,235,230,.26); --accent-on-light:#ec8d7e;
+    --surface:#272019; --surface-2:#2c241e; --sunk:#181412;
+  }
+}
+/* cream: cards and chips take the surface colour, so they turn dark with the slide */
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .card,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .chip{background:var(--surface)}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .card{border:1px solid var(--line);box-shadow:none}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .card .ic{background:var(--solid);color:#fff}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .t-white .chip{background:var(--surface-2)}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .t-light .seltabs button,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .t-white .seltabs button{color:var(--mute)}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .t-light .seltabs button.on,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .t-white .seltabs button.on{color:var(--ink);background:var(--surface)}
+
+[data-theme="scrapbook"]{
+  /* scrapbook: peach desk, paper cards, handwritten Caveat titles over Atkinson Hyperlegible text, rose + lilac +
+     butter stickers, dot-paper backgrounds, a heart riding the progress bar. Light / dark on T. */
+  --modes:1;
+  --bg-dark:#3b2a38; --bg-dark-2:#46333f; --bg-light:#f4e3da; --bg-white:#fffaf3;
+  --hero-bg:linear-gradient(160deg,#4a3446 0%,#3b2a38 60%,#2f2130 100%);
+  --ink:#3b2a38; --ink-2:#6a5265; --mute:#7d6677; --on-dark:#fff3f6; --on-dark-2:rgba(255,243,246,.78);
+  --accent:#ee8fa6; --accent-rgb:238,143,166; --accent-on-light:#b8476a;
+  --accent-2:#cdb8ee; --accent-2-rgb:205,184,238; --accent-ink:#3b2a38;
+  --card-dark:#4a3446; --line:rgba(59,42,56,.12); --line-strong:rgba(59,42,56,.28);
+  --surface:#fffaf3; --surface-2:#fff3f6; --sunk:#ecd6cb; --solid:#b8476a;
+  --sans:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;
+  --display:"Caveat","Atkinson Hyperlegible",cursive;
+  --display-weight:700; --title-weight:700; --outline-weight:700;
+  --accent-font:var(--display); --accent-style:normal; --accent-weight:700;
+  --mesh-1:#ee8fa6; --mesh-2:#cdb8ee; --mesh-3:#fbe3a0; --mesh-4:#c5e7d4; --mesh-opacity:.28;
+  --pill-1:linear-gradient(180deg,#fff3f6,#f7b9cc); --pill-2:linear-gradient(180deg,#fffbea,#fbe3a0);
+  --pill-3:linear-gradient(180deg,#f5f0ff,#cdb8ee 60%,#a58fd6);
+  --pix-1:#fff3f6; --pix-2:#cdb8ee; --pix-3:#ee8fa6;
+  --secnum-fill:#f7b9cc; --bar:linear-gradient(90deg,#ee8fa6,#f7b9cc);
+  --range:repeating-linear-gradient(135deg,rgba(205,184,238,.7) 0 6px,rgba(205,184,238,.25) 6px 12px);
+  --mascot-page:#fffaf3;
+  --part-1:#ee8fa6; --part-1-ink:#3b2a38; --part-2:#cdb8ee; --part-2-ink:#3b2a38; --part-3:#c5e7d4; --part-3-ink:#3b2a38; --dot-idle:#b9a3b2;
+  --paper-bg:radial-gradient(var(--line-strong) 1.6px,transparent 2.2px) 0 0/36px 36px;
+  --tip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3.2 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.6 0 5.9 3.8 4.4 7.3C19.5 16.4 12 21 12 21z' fill='%23ee8fa6' stroke='%233b2a38' stroke-width='1.6'/%3E%3C/svg%3E"); --floaters:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cg fill='none' stroke='%23f7b9cc' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M90 120c-8-10-24-6-24 6 0 12 24 26 24 26s24-14 24-26c0-12-16-16-24-6z' fill='%23f7b9cc55'/%3E%3Cpath d='M430 80l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' stroke='%23fbe3a0' fill='%23fbe3a055'/%3E%3Cpath d='M300 330l4 9 9 4-9 4-4 9-4-9-9-4 9-4z' stroke='%23cdb8ee'/%3E%3Cpath d='M500 420c-6-8-18-5-18 5 0 9 18 20 18 20s18-11 18-20c0-10-12-13-18-5z' stroke='%23cdb8ee' fill='%23cdb8ee44'/%3E%3Ccircle cx='160' cy='470' r='6' stroke='%23c5e7d4'/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-mode="dark"] [data-theme="scrapbook"]{
+  --bg-light:#2f2130; --bg-white:#362838; --ink:#fff3f6; --ink-2:#e6d3dd; --mute:#c4adbb;
+  --line:rgba(255,243,246,.12); --line-strong:rgba(255,243,246,.26); --accent-on-light:#f4a9bd;
+  --surface:#3d2d3f; --surface-2:#433245; --sunk:#271b28;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-mode="light"]) [data-theme="scrapbook"]{
+  --bg-light:#2f2130; --bg-white:#362838; --ink:#fff3f6; --ink-2:#e6d3dd; --mute:#c4adbb;
+  --line:rgba(255,243,246,.12); --line-strong:rgba(255,243,246,.26); --accent-on-light:#f4a9bd;
+  --surface:#3d2d3f; --surface-2:#433245; --sunk:#271b28; } }
+/* scrapbook: a strip of washi tape across the top of every light card */
+[data-theme="scrapbook"] .t-light .card,[data-theme="scrapbook"] .t-white .card{background:linear-gradient(rgba(205,184,238,.75),rgba(205,184,238,.75)) 50% 0/110px 18px no-repeat,var(--surface)}
+[data-theme="scrapbook"] h1,[data-theme="scrapbook"] h2,[data-theme="scrapbook"] .kt{letter-spacing:0}
+
+[data-theme="quest"]{
+  /* quest: night-sky pixel adventure. Deep indigo slides, Nunito titles, Silkscreen pixel labels, gold + pink,
+     twinkling star backgrounds, a pixel star riding the progress bar. Light / dark on T. */
+  --modes:1;
+  --bg-dark:#1a1931; --bg-dark-2:#24234a; --bg-light:#f5f0fb; --bg-white:#fffaf3;
+  --hero-bg:linear-gradient(180deg,#1a1931 0%,#2b2a55 70%,#3a3768 100%);
+  --ink:#2a2540; --ink-2:#51486a; --mute:#6f6688; --on-dark:#f6f0ff; --on-dark-2:rgba(246,240,255,.78);
+  --accent:#ffd36e; --accent-rgb:255,211,110; --accent-on-light:#b0436d;
+  --accent-2:#f7a9c4; --accent-2-rgb:247,169,196; --accent-ink:#2a2540;
+  --card-dark:#2b2a55; --line:rgba(42,37,64,.12); --line-strong:rgba(42,37,64,.28);
+  --surface:#fffaf3; --surface-2:#ece6ff; --sunk:#e4dcf6; --solid:#b0436d;
+  --sans:"Nunito",ui-sans-serif,system-ui,sans-serif; --display:"Nunito",ui-sans-serif,system-ui,sans-serif;
+  --pixel:"Silkscreen",ui-monospace,monospace;
+  --display-weight:900; --title-weight:900; --outline-weight:900;
+  --accent-font:var(--display); --accent-style:normal; --accent-weight:inherit;
+  --mesh-1:#6a5acd; --mesh-2:#f7a9c4; --mesh-3:#3a3768; --mesh-4:#c3b5f5; --mesh-opacity:.35;
+  --pill-1:linear-gradient(180deg,#f6f0ff,#c3b5f5); --pill-2:linear-gradient(180deg,#fff1c9,#ffd36e);
+  --pill-3:linear-gradient(180deg,#ffd9e6,#f7a9c4 60%,#b0436d);
+  --pix-1:#f6f0ff; --pix-2:#c3b5f5; --pix-3:#ffd36e;
+  --secnum-fill:#ffd36e; --bar:linear-gradient(90deg,#ffd36e,#f7a9c4);
+  --range:repeating-linear-gradient(135deg,rgba(195,181,245,.7) 0 6px,rgba(195,181,245,.25) 6px 12px);
+  --mascot-page:#fffaf3;
+  --part-1:#ffd36e; --part-1-ink:#2a2540; --part-2:#f7a9c4; --part-2-ink:#2a2540; --part-3:#c3b5f5; --part-3-ink:#2a2540; --dot-idle:#8a82a8;
+  --paper-bg:radial-gradient(rgba(255,255,255,.9) 1.4px,transparent 2px) 0 0/130px 130px,radial-gradient(rgba(255,211,110,.75) 1.8px,transparent 2.4px) 60px 40px/210px 210px;
+  --tip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 12 11' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h1v1h-1zM5 0h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1z' fill='%23ffd36e'/%3E%3C/svg%3E"); --floaters:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' shape-rendering='crispEdges'%3E%3Cg fill='%23f6f0ff'%3E%3Cpath d='M100 90h4v4h4v4h-4v4h-4v-4h-4v-4h4z'/%3E%3Cpath d='M420 160h4v4h4v4h-4v4h-4v-4h-4v-4h4z' fill='%23ffd36e'/%3E%3Crect x='250' y='300' width='4' height='4'/%3E%3Crect x='520' y='440' width='4' height='4' fill='%23f7a9c4'/%3E%3Cpath d='M160 450h4v4h4v4h-4v4h-4v-4h-4v-4h4z' fill='%23c3b5f5'/%3E%3Crect x='360' y='60' width='3' height='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-mode="dark"] [data-theme="quest"]{
+  --bg-light:#24234a; --bg-white:#2b2a55; --ink:#f6f0ff; --ink-2:#d4cbec; --mute:#b1a8cf;
+  --line:rgba(246,240,255,.12); --line-strong:rgba(246,240,255,.26); --accent-on-light:#ffd36e;
+  --surface:#2f2c58; --surface-2:#3a3768; --sunk:#1a1931;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-mode="light"]) [data-theme="quest"]{
+  --bg-light:#24234a; --bg-white:#2b2a55; --ink:#f6f0ff; --ink-2:#d4cbec; --mute:#b1a8cf;
+  --line:rgba(246,240,255,.12); --line-strong:rgba(246,240,255,.26); --accent-on-light:#ffd36e;
+  --surface:#2f2c58; --surface-2:#3a3768; --sunk:#1a1931; } }
+[data-theme="quest"] .eyebrow,[data-theme="quest"] #section,[data-theme="quest"] #count{font-family:var(--pixel);font-weight:400}
+[data-theme="quest"] .t-hero h1,[data-theme="quest"] .t-dark h2{text-shadow:0 6px 0 rgba(13,12,30,.55)}
+
+/* ---- soft themes (cream, scrapbook, quest): their own pieces in place of the corporate-deck ones ---- */
+/* small labels: a sentence-case tag with a dot, not spaced capitals behind a rule */
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .eyebrow{text-transform:none;letter-spacing:.01em;font-size:22px;font-weight:700;gap:12px;width:max-content;max-width:100%;
+  padding:8px 22px 8px 16px;border-radius:99px;background:rgba(var(--accent-rgb),.16)}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .eyebrow::before{width:12px;height:12px;border-radius:50%;background:var(--accent);opacity:1}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #section{text-transform:none;letter-spacing:.01em;font-size:18px;opacity:.75}
+/* slide counter: a small pill, like a page number on a sticker */
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #count{opacity:1;padding:6px 18px;border-radius:99px;border:1.5px solid color-mix(in srgb,currentColor 35%,transparent);
+  background:color-mix(in srgb,currentColor 8%,transparent);letter-spacing:.04em;bottom:68px}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .stat .lbl,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .tag,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .live{text-transform:none;letter-spacing:.01em}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .stat .lbl{font-size:22px}
+[data-theme="quest"] .stat .lbl,[data-theme="quest"] .tag,[data-theme="quest"] .live{font-family:var(--pixel);font-weight:400;font-size:18px}
+/* backgrounds: dot paper / star field instead of a blueprint grid */
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .grid-bg::before{background:var(--paper-bg,radial-gradient(var(--line) 1.6px,transparent 2.2px) 0 0/36px 36px);opacity:.9}
+[data-theme="quest"] .grid-bg::before{animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.45}to{opacity:1}}
+/* chapter numbers: solid and soft, not outlined */
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .secnum,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .opener .no,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .ostack span{-webkit-text-stroke:0;color:rgba(255,255,255,.07)}
+[data-theme="scrapbook"] .secnum,[data-theme="scrapbook"] .opener .no{letter-spacing:-.02em}
+/* progress tip: the theme's own sticker (heart, star) riding the bar */
+[data-theme="scrapbook"] #chrome #prog .fill::after,[data-theme="quest"] #chrome #prog .fill::after{background:var(--tip) center/contain no-repeat;border-radius:0;width:30px;height:30px;top:-14px;right:-15px}
+/* floaters drifting behind cover and chapter slides */
+[data-theme="scrapbook"] .t-hero::after,[data-theme="quest"] .t-hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:var(--floaters) 0 0/600px 600px;opacity:.8;animation:floatup 40s linear infinite}
+@keyframes floatup{to{background-position:0 -600px}}
+@media (prefers-reduced-motion:reduce){:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) .t-hero::after,[data-theme="quest"] .grid-bg::before{animation:none}}
+
+/* ======================= STAGE + SLIDE TRANSITIONS ======================= */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#050505;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;width:1920px;height:1080px;flex:none;overflow:hidden;background:var(--bg-dark)}
+.slide{position:absolute;inset:0;overflow:hidden;visibility:hidden;padding:120px 140px 130px}
+.slide.active{visibility:visible;z-index:3}
+.slide.leaving{visibility:visible;z-index:2}
+/* forward: new slide rises in from the bottom edge; back: drops in from the top; data-wipe: iris opens from centre */
+.slide.active.fwd{animation:inFwd 1s var(--ease2) both}
+.slide.active.back{animation:inBack 1s var(--ease2) both}
+.slide.active.wipe{animation:inWipe 1.2s var(--ease2) both}
+/* the old slide sinks back: shifts 9%, shrinks to .94, dims to 55% */
+.slide.leaving.fwd{animation:outFwd 1s var(--ease2) both}
+.slide.leaving.back{animation:outBack 1s var(--ease2) both}
+@keyframes inFwd{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes inBack{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes inWipe{from{clip-path:circle(0% at 50% 55%)}to{clip-path:circle(75% at 50% 50%)}}
+@keyframes outFwd{to{transform:translateY(-9%) scale(.94);filter:brightness(.55)}}
+@keyframes outBack{to{transform:translateY(9%) scale(.94);filter:brightness(.55)}}
+
+/* slide backgrounds */
+.t-dark{background:var(--bg-dark);color:var(--on-dark)}
+.t-dark2{background:var(--bg-dark-2);color:var(--on-dark)}
+.t-hero{background:var(--hero-bg);color:#fff}
+.t-light{background:var(--bg-light);color:var(--ink)}
+.t-white{background:var(--bg-white);color:var(--ink)}
+.dk{color:var(--on-dark)} /* any dark slide: t-dark, t-dark2, t-hero */
+.t-dark,.t-dark2,.t-hero{--line:rgba(255,255,255,.08)}
+
+/* blueprint grid, faded at the edges */
+.grid-bg::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:96px 96px;background-position:-1px -1px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 75% at 50% 45%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 80% 75% at 50% 45%,#000 40%,transparent 100%)}
+
+/* drifting blurred colour blobs + film grain (hero, chapter and closing slides) */
+.mesh{position:absolute;inset:-20%;z-index:0;filter:blur(90px);pointer-events:none;opacity:var(--mesh-opacity)}
+.mesh i{position:absolute;border-radius:50%;animation:float 18s ease-in-out infinite alternate}
+.mesh i:nth-child(1){width:55%;height:60%;left:5%;top:10%;background:var(--mesh-1)}
+.mesh i:nth-child(2){width:50%;height:55%;right:0;top:0;background:var(--mesh-2);animation-delay:-6s;animation-duration:22s}
+.mesh i:nth-child(3){width:45%;height:50%;left:30%;bottom:0;background:var(--mesh-3);animation-delay:-11s;animation-duration:26s}
+.mesh i:nth-child(4){width:30%;height:35%;right:10%;bottom:10%;background:var(--mesh-4);animation-delay:-3s}
+@keyframes float{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8%,-6%) scale(1.15)}100%{transform:translate(-6%,8%) scale(.9)}}
+.grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.18;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.9'/></svg>")}
+.z{position:relative;z-index:2}
+
+/* ======================= ENTRANCE PRIMITIVES (play when the slide gets .in) ======================= */
+/* <div class="a" data-a="up" style="--d:.4s">  --d = delay. Opacity .9s, movement 1.2s, both var(--ease). */
+.a{opacity:0;transition:opacity .9s var(--ease) var(--d,0s),transform 1.2s var(--ease) var(--d,0s),clip-path 1.2s var(--ease2) var(--d,0s),filter 1s var(--ease) var(--d,0s)}
+.a[data-a=up]{transform:translateY(70px)}
+.a[data-a=down]{transform:translateY(-60px)}
+.a[data-a=left]{transform:translateX(-90px)}
+.a[data-a=right]{transform:translateX(90px)}
+.a[data-a=scale]{transform:scale(.82)}
+.a[data-a=pop]{transform:scale(.4);transition-timing-function:var(--spring)}
+.a[data-a=mask]{opacity:1;clip-path:inset(0 100% 0 0)}
+.a[data-a=maskup]{opacity:1;clip-path:inset(100% 0 0 0)}
+.a[data-a=blur]{filter:blur(24px);transform:scale(1.08)}
+.a[data-a=fade]{}
+.in .a{opacity:1;transform:none;filter:none}
+.in .a[data-a=mask],.in .a[data-a=maskup]{clip-path:inset(0 0 0 0)}
+
+/* kinetic type: .kt splits into letters (22ms apart), .kt.words into words (70ms apart); each rises from a mask with a 6deg tilt */
+.kt .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .02em .12em;margin:-.04em -.02em -.12em}
+.kt .c{display:inline-block;transform:translateY(115%) rotate(6deg);transition:transform 1.1s var(--ease) calc(var(--d,0s) + var(--i)*var(--st,22ms))}
+.in .kt .c{transform:none}
+.kt.words .c{--st:70ms}
+
+/* highlighter: .hl = marker stroke sweeps under the words; .hlbox = solid block wipes in behind the words */
+.hl{background:linear-gradient(rgba(var(--accent-rgb),.45),rgba(var(--accent-rgb),.45)) no-repeat 0 92%/0% .42em;transition:background-size 1.1s var(--ease2) var(--d,.8s);padding:0 .08em}
+.in .hl{background-size:100% .42em}
+.hlbox{position:relative;display:inline-block;color:var(--accent-ink);padding:0 .14em;z-index:0}
+.hlbox::before{content:"";position:absolute;inset:.08em 0 0;background:var(--accent);z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease2) var(--d,.6s)}
+.in .hlbox::before{transform:scaleX(1)}
+/* mono rule: the accent is never a fill → the box becomes accent-coloured words with a sweeping underline */
+[data-theme="mono"] .hlbox{color:var(--accent)}
+[data-theme="mono"] .t-light .hlbox,[data-theme="mono"] .t-white .hlbox{color:var(--accent-on-light)}
+[data-theme="mono"] .hlbox::before{inset:auto 0 -.02em;height:.07em}
+
+/* svg lines that draw themselves: <path class="draw" style="--d:.6s"> (motion.js runs it) */
+.draw{fill:none}
+
+/* ======================= TYPE ======================= */
+em,.acc-font{font-family:var(--accent-font);font-style:var(--accent-style);font-weight:var(--accent-weight);letter-spacing:-.01em;color:var(--accent)}
+.t-light em,.t-white em{color:var(--accent-on-light)}
+.eyebrow{font-size:20px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;display:flex;align-items:center;gap:18px}
+.eyebrow::before{content:"";width:46px;height:2px;background:currentColor;opacity:.7}
+.eyebrow.acc{color:var(--accent)} .t-light .eyebrow.acc,.t-white .eyebrow.acc{color:var(--accent-on-light)}
+h1,h2,h3{font-weight:var(--title-weight);letter-spacing:-.035em;line-height:.95}
+h1,h2,h3,.h-mega,.h-xl,.h-l,.h-m,.h-s,.kt,.stat .n,.secnum,.ostack span{font-family:var(--display,var(--sans))}
+.h-mega{font-size:240px;font-weight:var(--display-weight);letter-spacing:-.055em;line-height:.84}
+.h-xl{font-size:150px;font-weight:var(--display-weight);letter-spacing:-.05em;line-height:.9}
+.h-l{font-size:104px;font-weight:var(--display-weight);letter-spacing:-.045em;line-height:.95}
+.h-m{font-size:76px;letter-spacing:-.04em;line-height:1}
+.h-s{font-size:52px;letter-spacing:-.03em;line-height:1.05}
+.lead{font-size:32px;line-height:1.35;font-weight:400;color:var(--ink-2);letter-spacing:-.01em}
+.body{font-size:24px;line-height:1.45;color:var(--ink-2)}
+.small{font-size:19px;line-height:1.45;color:var(--mute)}
+.t-dark .lead,.t-dark2 .lead,.t-hero .lead,.t-dark .body,.t-dark2 .body,.t-hero .body{color:var(--on-dark-2)}
+b,strong{font-weight:700}
+
+/* ======================= COMPONENTS ======================= */
+.row{display:flex;gap:32px}.col{display:flex;flex-direction:column}.grow{flex:1}
+.tag{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border-radius:99px;font-size:17px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid currentColor}
+.card{background:#fff;border-radius:28px;padding:40px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 30px 60px -30px rgba(0,0,0,.18);position:relative;overflow:hidden}
+.t-dark .card,.t-dark2 .card,.t-hero .card{background:var(--card-dark);box-shadow:none;border:1px solid rgba(255,255,255,.08)}
+.card h3{font-size:40px;letter-spacing:-.03em;line-height:1;margin-bottom:14px;font-weight:600}
+.card .ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:var(--ink);color:#fff;margin-bottom:28px;font-weight:700;font-size:24px}
+.t-dark .card .ic,.t-dark2 .card .ic{background:var(--accent);color:var(--accent-ink)}
+/* lift on hover */
+.lift{transition:translate .45s var(--ease),box-shadow .45s var(--ease)}
+/* a lift card that also has an entrance keeps the entrance transitions; the hover uses the separate translate
+   property so the two never replace each other */
+.a.lift{transition:opacity .9s var(--ease) var(--d,0s),transform 1.2s var(--ease) var(--d,0s),translate .45s var(--ease),box-shadow .45s var(--ease)}
+.lift:hover{translate:0 -8px;box-shadow:0 30px 60px -28px rgba(var(--accent-rgb),.55)}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:20px 34px;border-radius:99px;background:#fff;font-size:28px;font-weight:600;white-space:nowrap;color:var(--ink);box-shadow:0 8px 20px -14px rgba(0,0,0,.4)}
+.t-white .chip{background:var(--bg-light)}
+.chip.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:none}
+
+/* big numbers row (with .count inside for the count-up) */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid currentColor;margin-top:70px}
+.nums .stat{padding:44px 40px 0 0;border-right:1px solid var(--line);margin-right:40px}
+.nums .stat:last-child{border-right:0}
+.stat .lbl{font-size:18px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-bottom:26px}
+.stat .n{font-size:140px;font-weight:var(--title-weight);letter-spacing:-.06em;line-height:.9;font-variant-numeric:tabular-nums}
+.stat .u{font-size:28px;font-weight:500;margin-top:14px;color:var(--ink-2)}
+.dk .stat .u,.t-dark .stat .u{color:var(--on-dark-2)}
+
+/* pulsing "live" dot */
+.live{display:inline-flex;align-items:center;gap:12px;font-size:15px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.5)}100%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}}
+
+/* gradient pills that breathe up and down (cover / chapter decoration) */
+.pills{position:absolute;display:flex;align-items:center;gap:34px;z-index:2}
+.pills span{display:block;width:150px;height:var(--h);min-height:150px;border-radius:999px;background:var(--pill-1);animation:pill 5.5s var(--ease2) infinite}
+.pills span:nth-child(1){--h:300px;animation-delay:-.2s}
+.pills span:nth-child(2){--h:150px;animation-delay:-1.1s;background:var(--pill-2)}
+.pills span:nth-child(3){--h:470px;animation-delay:-2s;background:var(--pill-3)}
+.pills span:nth-child(4){--h:340px;animation-delay:-2.9s}
+@keyframes pill{0%,100%{transform:translateY(0);height:var(--h)}25%{transform:translateY(-50px);height:calc(var(--h)*1.18)}50%{transform:translateY(34px);height:calc(var(--h)*.72)}75%{transform:translateY(-16px);height:calc(var(--h)*1.05)}}
+
+/* pixel squares that spring in one by one (chapter dividers) */
+.pix{position:absolute;display:grid}
+.pix i{display:block;background:var(--pix-1);transform:scale(0);transition:transform .7s var(--spring) var(--d,0s)}
+.in .pix i{transform:scale(1)}
+.pix i.o{background:var(--pix-2)} .pix i.p{background:var(--pix-3)} .pix i.e{background:transparent}
+
+/* huge outlined chapter number that fills from the bottom */
+.secnum{font-size:520px;font-weight:var(--outline-weight);letter-spacing:-.07em;line-height:.8;position:absolute;right:120px;bottom:120px;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.35)}
+.secnum .fill{position:absolute;inset:0;color:var(--secnum-fill);-webkit-text-stroke:0;clip-path:inset(100% 0 0 0);transition:clip-path 1.6s var(--ease2) .5s}
+.in .secnum .fill{clip-path:inset(0 0 0 0)}
+
+/* progress rail: bar grows left→right while a glowing dot rides its tip */
+.rail{position:relative;height:3px;background:var(--line);border-radius:3px}
+.rail b{position:absolute;inset:0;background:var(--bar);transform:scaleX(0);transform-origin:left;transition:transform 2.2s var(--ease2) var(--d,.4s);border-radius:3px}
+.in .rail b{transform:scaleX(1)}
+.rail i{position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.25),0 0 24px var(--accent);transition:left 2.2s var(--ease2) var(--d,.4s);opacity:0}
+.in .rail i{left:100%;opacity:1}
+.step-n{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:22px;background:var(--ink);color:#fff;position:relative;z-index:2;margin-bottom:30px}
+.dk .step-n{background:#fff;color:var(--ink)}
+
+/* vertical timeline: line draws down, each node flashes as it lights, last node keeps glowing */
+.tl{list-style:none;position:relative;display:flex;flex-direction:column;gap:22px;padding-left:4px}
+.tl::before{content:"";position:absolute;left:13px;top:12px;bottom:12px;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent-2));transform:scaleY(0);transform-origin:top;transition:transform var(--tl-dur,2.8s) linear var(--tl-d,1.05s)}
+.in .tl::before{transform:scaleY(1)}
+.tl li{position:relative;display:flex;align-items:center;gap:20px;opacity:0;transform:translateX(-30px);transition:opacity .7s var(--ease) var(--d),transform .9s var(--ease) var(--d)}
+.in .tl li{opacity:1;transform:none}
+.tl li i{flex:none;position:relative;z-index:1;width:20px;height:20px;border-radius:50%;background:var(--bg-dark);border:3px solid var(--accent);transform:scale(0);transition:transform .5s var(--spring) var(--d)}
+.in .tl li i{transform:scale(1);animation:tllit 1.1s ease-out var(--d) 1 both}
+.in .tl li:last-child i{animation:tllit 1.1s ease-out var(--d) 1 both,tlglow 2s ease-in-out calc(var(--d) + 1.1s) infinite}
+@keyframes tllit{0%{background:var(--accent);box-shadow:0 0 0 0 rgba(var(--accent-rgb),.7),0 0 24px var(--accent)}60%{background:var(--accent);box-shadow:0 0 0 18px rgba(var(--accent-rgb),0),0 0 24px var(--accent)}100%{background:var(--bg-dark);box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+@keyframes tlglow{0%,100%{background:var(--accent);box-shadow:0 0 10px var(--accent)}50%{background:var(--accent);box-shadow:0 0 0 8px rgba(var(--accent-rgb),.15),0 0 26px var(--accent)}}
+.tl li b{display:inline-block;width:34px;font-size:22px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;transform:translateY(14px);opacity:0;transition:transform .6s var(--ease) calc(var(--d) + .1s),opacity .4s calc(var(--d) + .1s)}
+.in .tl li b{transform:none;opacity:1}
+.tl li span{font-size:22px;line-height:1.35}
+
+/* horizontal bar chart: bar grows, then a hatched range extends it, then the value fades in; hover glows */
+.bars .row-b{display:grid;grid-template-columns:330px 1fr;align-items:center;height:62px}
+.bars .lb{font-size:20px;font-weight:600;padding-right:20px;transition:color .2s}
+.bars .tr{position:relative;height:100%;border-left:1px solid rgba(255,255,255,.15)}
+.bars .bx{position:absolute;left:0;top:16px;height:30px;border-radius:8px;background:var(--bar);transform-origin:left;transform:scaleX(0);transition:transform 1.1s var(--ease) var(--d),filter .2s}
+.bars .rg{position:absolute;top:16px;height:30px;border-radius:8px;background:var(--range);transform-origin:left;transform:scaleX(0);transition:transform 1.1s var(--ease) calc(var(--d) + .3s)}
+.in .bars .bx,.in .bars .rg{transform:none}
+.bars .v{position:absolute;top:18px;font-size:17px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .5s calc(var(--d) + .8s)}
+.in .bars .v{opacity:1}
+.bars .row-b:hover .lb{color:var(--accent)}
+.bars .row-b:hover .bx{filter:brightness(1.2) drop-shadow(0 0 12px rgba(var(--accent-rgb),.7))}
+
+/* the row under the mouse lights up: its first cell turns accent, the row gets a soft tint, and anything in it marked .lit (a bar,
+   a key cell) glows. Put data-rowlight on the element that holds the rows: a <tbody>, a grid table, a list. A header row with
+   class hd stays still. Only for a mouse: nothing happens on touch, so never hide information behind it */
+@media (hover:hover){
+[data-rowlight]>:not(.hd):hover{background-color:var(--row-tint,rgba(var(--accent-rgb),.12))}
+[data-rowlight]>:not(.hd)>:first-child:not(.a){transition:color .2s}
+[data-rowlight]>:not(.hd):hover>:first-child{color:var(--accent);color:color-mix(in srgb,var(--accent) 80%,currentColor)}
+[data-rowlight]>:not(.hd):hover .lit{filter:drop-shadow(0 0 10px rgba(var(--accent-rgb),.7))}
+}
+[data-theme="mono"]{--row-tint:rgba(127,127,127,.16)} /* the accent is never a fill in this theme */
+
+/* grid of tiles that spring in with a stagger (team squares, calendar days, matrix ticks) */
+.tiles{display:grid;gap:8px}
+.tiles i{aspect-ratio:1;border-radius:9px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700;color:rgba(255,255,255,.5);transform:scale(0);transition:transform .45s var(--spring) var(--d)}
+.in .tiles i{transform:none}
+.tiles i.on{background:var(--accent);color:var(--accent-ink);box-shadow:0 0 20px rgba(var(--accent-rgb),.6)}
+.tiles i.mid{background:rgba(var(--accent-rgb),.22);color:#fff}
+.tiles i.hot{background:var(--accent-2);color:var(--ink)}
+
+/* orbit hub: two counter-rotating rings with glowing satellites + breathing core */
+.orb{position:relative;width:120px;height:120px;margin:0 auto;display:grid;place-items:center}
+.orb i{position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(255,255,255,.35);animation:spin 16s linear infinite}
+.orb i::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;box-shadow:0 0 16px #fff,0 0 30px var(--accent)}
+.orb i+i{inset:16px;border-style:solid;border-color:rgba(255,255,255,.12);animation-duration:10s;animation-direction:reverse}
+.orb i+i::after{background:var(--accent-2);box-shadow:0 0 16px var(--accent-2)}
+.orb b{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;color:var(--accent-ink);background:radial-gradient(circle at 35% 30%,#fff,var(--accent) 60%);animation:core 3s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes core{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.hub{position:absolute;z-index:2;border-radius:28px;padding:26px;text-align:center;border:1.5px solid rgba(var(--accent-rgb),.55);
+  background:radial-gradient(ellipse at 50% 30%,rgba(var(--accent-rgb),.22),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:0 0 80px -20px rgba(var(--accent-rgb),.5)}
+.node{position:absolute;z-index:2;padding:18px 22px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.13)}
+.dot{fill:#fff;filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 22px var(--accent))}
+
+/* endless marquee of chips; .rev runs the other way */
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee .track{display:flex;gap:28px;width:max-content;animation:mq 32s linear infinite}
+.marquee.rev .track{animation-direction:reverse}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* scrolling stack of outlined words, every 4th filled (closing slide); .tilt = the rotated, waving variant */
+.ostack{position:absolute;left:50%;top:0;transform:translateX(-58%);display:flex;flex-direction:column;animation:ostack 14s linear infinite}
+.ostack span{font-size:260px;font-weight:var(--outline-weight);letter-spacing:-.06em;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55)}
+.ostack:not(.tilt) span:nth-child(4n+1){color:#fff;-webkit-text-stroke:0}
+@keyframes ostack{to{transform:translateX(-58%) translateY(-50%)}}
+.ostack.tilt{left:auto;right:-230px;top:-140px;bottom:-140px;width:1060px;overflow:hidden;transform:rotate(-7deg);animation:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+.ostack.tilt .colw{display:flex;flex-direction:column;animation:ostackup 22s linear infinite}
+.ostack.tilt span{display:block;font-size:210px;line-height:.86;white-space:nowrap;color:var(--bg-dark);-webkit-text-stroke:4px rgba(255,255,255,.42);paint-order:stroke fill;animation:wave 6s ease-in-out infinite alternate}
+.ostack.tilt span:nth-child(5n+2){color:var(--accent);-webkit-text-stroke:0}
+.ostack.tilt span:nth-child(even){animation-delay:-3s}
+@keyframes ostackup{to{transform:translateY(-50%)}}
+@keyframes wave{from{transform:translateX(0) skewX(-4deg)}to{transform:translateX(-90px) skewX(4deg)}}
+
+/* pixel mascot: <svg class="mascot"><use href="#m-happy"/></svg> (moods: m-happy, m-hmm, m-wow; motion.js adds
+   the drawings). Outline: the text colour (or --mascot-ink); face: --mascot-face; page: --mascot-page; top: --mascot-top, else the accent. */
+svg.mascot{width:1em;height:1em;display:inline-block;overflow:visible}
+/* mascot says the slide's point: it springs up, then the speech bubble rises in .35s later */
+.says{display:flex;align-items:flex-end;gap:22px}
+.says .mascot{width:180px;height:180px;flex:none;transform:scale(0) rotate(-10deg);transform-origin:50% 100%;transition:transform .7s var(--spring) var(--d,.4s)}
+.in .says .mascot{transform:none}
+.bubble{background:var(--surface-2,var(--bg-white));color:var(--ink);border:1.5px solid var(--line-strong,rgba(0,0,0,.2));border-radius:34px 34px 34px 8px;padding:26px 36px;
+  font-family:var(--display,var(--sans));font-weight:var(--title-weight);font-size:42px;letter-spacing:-.015em;line-height:1.15;
+  opacity:0;transform:translateY(24px) scale(.96);transform-origin:0 100%;transition:opacity .6s var(--ease) calc(var(--d,.4s) + .35s),transform .8s var(--spring) calc(var(--d,.4s) + .35s)}
+.in .bubble{opacity:1;transform:none}
+.dk .bubble{background:var(--card-dark);color:var(--on-dark);border-color:rgba(255,255,255,.2)}
+/* picture pill: a tiny drawing inside a headline, e.g. <span class="pp"><svg>…</svg></span> (moves as one word in .kt) */
+.pp{display:inline-flex;align-items:center;justify-content:center;vertical-align:.04em;height:.82em;width:1.55em;border-radius:99px;background:rgba(var(--accent-rgb),.22);margin:0 .06em}
+.pp svg{height:.62em;width:.62em;overflow:visible}
+/* mono: the accent is never a fill, so the pill and the mascot's top go neutral */
+[data-theme="mono"] .pp{background:rgba(128,128,128,.16)}
+[data-theme="mono"]{--mascot-top:#8c8c8c}
+
+/* marching dashes along a path: <path class="flowdash"> */
+.flowdash{fill:none;stroke-dasharray:6 10;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-32}}
+
+/* gentle float for screenshots / frames */
+.drift{animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-18px)}}
+
+/* ======================= SCENES + WHAT THEY SETTLE INTO ======================= */
+/* A scene plays before or inside a slide for a few seconds and then leaves the finished slide (motion.js, "scenes").
+   .scene-on is on the slide while one plays. The finished look below never depends on it. */
+[data-theme="mono"] .dk{--part-1:#fff;--part-1-ink:#1A1A1A} /* mono: the accent is never a fill, so parts are black, white and grey */
+.opener,.full,.crowd-cv,.crowd-key,.lanes .clk{display:none}
+@media screen{.scene-on>.opener,.scene-on>.full,.scene-on>.crowd-cv,.scene-on>.crowd-key,.scene-on .lanes .clk{display:block}}
+/* [data-late]: waits for the scene to end, then enters as usual with its own --d */
+.slide.scene-on .a[data-late]{opacity:0;transition:none}
+.slide.scene-on .a[data-late][data-a=up]{transform:translateY(70px)} .slide.scene-on .a[data-late][data-a=left]{transform:translateX(-90px)} .slide.scene-on .a[data-late][data-a=right]{transform:translateX(90px)}
+
+/* chapter opening: <div class="opener"><div class="no">2</div><p class="eyebrow">…</p><h2 class="h-xl">…</h2></div>, first inside the slide */
+.opener{position:absolute;inset:0;z-index:30;background:var(--bg-dark);color:var(--on-dark);padding:390px 140px 0}
+.opener .no{position:absolute;right:190px;bottom:120px;font-family:var(--display,var(--sans));font-size:880px;line-height:.74;font-weight:var(--outline-weight);letter-spacing:-.07em;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.3);font-variant-numeric:lining-nums}
+.opener .no .fill{position:absolute;inset:-40px -60px -40px 0;padding:40px 60px 40px 0;color:var(--secnum-fill);-webkit-text-stroke:0}
+.opener>:not(.no){position:relative;z-index:1}
+.opener .eyebrow{margin-bottom:34px} .opener .eyebrow.acc,.t-light .opener .eyebrow.acc,.t-white .opener .eyebrow.acc{color:var(--accent)} .t-light .opener em,.t-white .opener em{color:var(--accent)}
+
+/* one whole, split into its parts: <div class="split"><span style="--w:64%"><b>Regulars 64%</b></span><span style="--w:36%">…</span></div> */
+.split{position:relative;display:flex;height:72px;border-radius:12px;overflow:hidden;font-size:24px;background:rgba(128,128,128,.14)}
+.split>span b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.split>span{container-type:inline-size} @container (max-width:90px){.split>span>b{display:none}} /* no room for words: none, rather than half a letter */
+.split>span{flex:0 0 var(--w);min-width:0;display:flex;align-items:center;padding:0 24px;white-space:nowrap;background:var(--pc);color:var(--pi);clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--ease2) calc(var(--d,.6s) + var(--k,0)*.6s)}
+.in .split>span{clip-path:inset(0 0 0 0)}
+.split>:nth-child(1),.full .p1{--pc:var(--part-1);--pi:var(--part-1-ink);--k:0} .split>:nth-child(2),.full .p2{--pc:var(--part-2);--pi:var(--part-2-ink);--k:1} .split>:nth-child(3),.full .p3{--pc:var(--part-3);--pi:var(--part-3-ink);--k:2}
+/* the second part is hatched, so the parts differ by more than colour */
+.split>:nth-child(2){background:repeating-linear-gradient(135deg,var(--pc) 0 10px,color-mix(in srgb,var(--pc) 62%,#fff) 10px 20px)}
+.split>:nth-child(2) b{background:#fff;border-radius:99px;padding:3px 16px}
+/* …filling the screen first */
+.full{position:absolute;inset:0;z-index:30;overflow:hidden}
+.full .pt{position:absolute;left:0;top:0;bottom:0;background:var(--pc);color:var(--pi)}
+.full .p2.pt{background:repeating-linear-gradient(135deg,var(--pc) 0 26px,color-mix(in srgb,var(--pc) 62%,#fff) 26px 52px)}
+.full .fig{position:absolute;top:320px;left:140px;color:var(--pi)}
+.full .fig b{display:inline-block;font-family:var(--display,var(--sans));font-size:380px;line-height:.9;letter-spacing:-.06em;font-weight:var(--display-weight);white-space:nowrap}
+.full .fig span{display:block;width:fit-content;margin-top:26px;font-size:42px;line-height:1.15;font-weight:700;letter-spacing:-.02em} .full .p2.pt .fig span{background:#fff;color:#14110f;border-radius:99px;padding:10px 32px}
+.scene-on .split[data-full]{opacity:1;transform:none;transition:none} .scene-on .split[data-full]>span{clip-path:none;transition:none}
+
+/* crowd: rows of a name, a .split with data-n, and a figure */
+.crow{display:grid;grid-template-columns:240px 1fr 260px;align-items:center;gap:30px;padding:16px 0} .crow>b{font-size:30px}
+.crowd .split{height:74px;font-size:22px}
+.crowd-cv{position:absolute;inset:0;z-index:8;pointer-events:none}
+.crowd-key{position:absolute;z-index:9;right:140px;top:930px;font-size:24px;font-weight:600;color:var(--mute)}
+.scene-on .crowd .split>span{clip-path:none;opacity:0;transition:none} .scene-on.scene-set .crowd .split>span{opacity:1;transition:opacity .5s}
+
+/* lanes: a name, a time line per lane, a dashed cut-off date across all of them */
+.lanes{position:relative;padding:74px 0 26px;--lw:260px}
+.lane{display:grid;grid-template-columns:var(--lw) 1fr;align-items:center;height:170px} .lane .nm{font-size:30px;font-weight:700}
+.lane .trk{position:relative;height:170px}
+.lane .trk>*{position:absolute}
+.lane .bf{left:0;width:var(--at);top:82px;height:6px;background:repeating-linear-gradient(90deg,var(--mute) 0 14px,transparent 14px 22px)}
+.lane .af{left:var(--at);right:0;top:82px;height:6px;border-radius:3px;background:var(--pl,var(--accent))} .t-light .lane .af,.t-white .lane .af{background:var(--accent-on-light)}
+.lane .dm{left:calc(var(--at) - 11px);top:74px;width:22px;height:22px;background:currentColor;transform:rotate(45deg)}
+.lane .was{left:0;top:30px;font-size:22px;color:var(--mute);font-weight:600}
+.lane .now{left:calc(var(--at) + 4px);top:22px;font-size:22px;font-weight:700;white-space:nowrap;padding:6px 18px;border-radius:99px;border:2px solid var(--accent)} .t-light .lane .now,.t-white .lane .now{border-color:var(--accent-on-light)}
+.lane .nt{left:calc(var(--cut) + 16px);top:106px;font-size:24px;font-weight:700;white-space:nowrap;transform-origin:0 0} .lane .nt.l{left:auto;right:calc(100% - var(--cut) + 16px);transform-origin:100% 0}
+.dk .lane .was{color:var(--on-dark-2)}
+/* a change close to either end: no room for the "before" label, or the "after" label sits left of the diamond */
+.lane.near-start .was{display:none} .lane.near-end .now{left:auto;right:calc(100% - var(--at) + 18px)}
+.lanes .ax{position:absolute;left:var(--lw);right:0;top:60px;bottom:10px;pointer-events:none}
+.lanes .cut{position:absolute;top:0;bottom:0;margin-left:-1px;border-left:3px dashed var(--accent)} .t-light .lanes .cut,.t-white .lanes .cut{border-color:var(--accent-on-light)}
+.lanes .cut span{position:absolute;bottom:100%;left:0;transform:translateX(-50%);white-space:nowrap;font-size:22px;font-weight:700;padding-bottom:8px;color:var(--accent)} .t-light .lanes .cut span,.t-white .lanes .cut span{color:var(--accent-on-light)}
+.lanes .clk{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;border-radius:3px;background:currentColor}
+
+/* people: 100 small figures, data-n of them lit one by one. Inside [data-stage] they light up while their card is in the middle */
+.people svg{display:block;width:100%;height:auto} .people g{fill:color-mix(in srgb,currentColor 18%,transparent)}
+.in .people .on{fill:var(--accent);transition:fill .2s calc(var(--pd,var(--d,.8s)) + var(--i)*.014s)} .t-light.in .people .on,.t-white.in .people .on{fill:var(--accent-on-light)} .people .part{fill-opacity:.5}
+
+/* two-way switch (with data-cycle data-once="3": it shows its second option by itself, once) and the ring that says "press me" */
+.seg{display:inline-flex;gap:6px;padding:6px;border-radius:99px;background:color-mix(in srgb,currentColor 9%,transparent)}
+.seg button{all:unset;box-sizing:border-box;position:relative;cursor:pointer;font:600 24px var(--sans);padding:14px 30px;border-radius:99px;color:inherit;opacity:.7;transition:background .35s,color .35s,opacity .35s}
+.seg button.on{opacity:1;background:var(--ink);color:var(--bg-white)} .dk .seg button.on{background:var(--on-dark);color:var(--bg-dark)}
+.seg button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.in .nudge{animation:nudge 1.5s var(--d,2.4s) 3 both} @keyframes nudge{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.55)}80%,100%{box-shadow:0 0 0 18px rgba(var(--accent-rgb),0)}}
+
+/* ======================= AUTO-CYCLING SETS (data-cycle, run by motion.js) ======================= */
+/* progress underline on the active tab, timed by --dur */
+[data-cycle] [data-tab].on::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--accent);transform-origin:left;animation:tabprog var(--dur,5s) linear forwards}
+[data-cycle].paused [data-tab].on::after,[data-cycle].nobar [data-tab]::after{animation:none;transform:scaleX(0)}
+@keyframes tabprog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* panels cross-fade and rise 14px */
+.panels{position:relative}
+.panels [data-panel]{position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .6s var(--ease);pointer-events:none}
+.panels [data-panel].on{opacity:1;transform:none;pointer-events:auto;transition-delay:.15s}
+
+/* tab list (vertical selector) */
+.seltabs{display:flex;flex-direction:column;gap:6px}
+.seltabs button{all:unset;position:relative;overflow:hidden;cursor:pointer;font:600 30px var(--sans);letter-spacing:-.02em;padding:16px 22px;border-radius:16px;color:rgba(255,255,255,.4);border:1px solid transparent;transition:all .35s var(--ease)}
+.t-light .seltabs button,.t-white .seltabs button{color:rgba(0,0,0,.38)}
+.seltabs button:hover{color:inherit}
+.seltabs button.on{color:inherit;background:rgba(var(--accent-rgb),.1);border-color:rgba(var(--accent-rgb),.45);transform:translateX(8px)}
+.t-light .seltabs button.on,.t-white .seltabs button.on{color:var(--ink);background:#fff;border-color:transparent;box-shadow:0 12px 26px -16px rgba(0,0,0,.35)}
+
+/* accordion: the active column widens (flex 1 → 3.2), its body rises in after .35s, a bar fills along the bottom */
+.accord{display:flex;gap:22px;height:640px}
+.accord [data-tab]{position:relative;overflow:hidden;flex:1;border-radius:28px;padding:30px;background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);cursor:pointer;
+  transition:flex 1s var(--ease),background .5s,border-color .5s;display:flex;flex-direction:column;min-width:0}
+.accord [data-tab].on{flex:3.2;background:linear-gradient(170deg,rgba(var(--accent-rgb),.14),rgba(var(--accent-rgb),.03));border-color:rgba(var(--accent-rgb),.55)}
+.accord h3{font-size:36px;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+.accord .bd{margin-top:26px;opacity:0;transform:translateY(20px);transition:opacity .4s,transform .6s var(--ease);min-width:760px}
+.accord [data-tab].on .bd{opacity:1;transform:none;transition-delay:.35s}
+
+/* highlight-one-of-many (agenda): the others dim, the active line glows */
+.spot [data-tab]{transition:opacity .3s,transform .4s var(--ease),color .3s}
+.spot.has-on [data-tab]:not(.on){opacity:.42}
+.spot [data-tab].on{transform:translateX(12px)}
+.spot path[data-panel]{stroke:rgba(255,255,255,.22);stroke-width:1.6;transition:stroke .3s}
+.spot path[data-panel].on{stroke:var(--accent);stroke-width:2.4;filter:drop-shadow(0 0 6px rgba(var(--accent-rgb),.8))}
+
+/* ======================= CHROME (logo, section, counter, progress) ======================= */
+#chrome{position:absolute;inset:0;pointer-events:none;z-index:50;color:#fff;transition:color .6s}
+#chrome.ink{color:var(--ink)}
+/* wordmark: your name or logo (an <img> inside works too); mono puts it bottom-left */
+#wordmark{position:absolute;left:60px;bottom:48px;font-weight:700;font-size:26px;letter-spacing:-.03em;white-space:nowrap}
+#wordmark span{font-weight:400;opacity:.6;margin-left:12px}
+#wordmark img{height:28px;display:block}
+/* two versions of a logo: class="for-dark" shows on dark slides, class="for-light" on light ones */
+#wordmark .for-light,#chrome.ink #wordmark .for-dark{display:none} #chrome.ink #wordmark .for-light{display:block}
+/* cream in dark mode: its light slides are dark now, so they take the dark-slide logo */
+:root[data-mode="dark"] :is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #chrome.ink #wordmark .for-light{display:none} :root[data-mode="dark"] :is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #chrome.ink #wordmark .for-dark{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-mode="light"]) :is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #chrome.ink #wordmark .for-light{display:none} :root:not([data-mode="light"]) :is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #chrome.ink #wordmark .for-dark{display:block}}
+#section{position:absolute;left:140px;top:58px;font-size:16px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
+#count{position:absolute;right:140px;top:58px;font-size:17px;font-weight:600;letter-spacing:.12em;font-variant-numeric:tabular-nums;opacity:.6}
+#prog{position:absolute;left:260px;right:140px;bottom:62px;height:2px}
+#prog .trk{position:absolute;inset:0;background:currentColor;opacity:.18}
+#prog .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:currentColor;transition:width .9s var(--ease2);box-shadow:0 0 12px currentColor}
+#prog .fill::after{content:"";position:absolute;right:-8px;top:-7px;width:16px;height:16px;border-radius:50%;background:currentColor;box-shadow:0 0 0 5px rgba(255,255,255,.18),0 0 20px currentColor}
+/* ember + neon chrome: wordmark top-left, section top-right, progress + counter along the bottom */
+[data-theme="ember"] #wordmark,[data-theme="neon"] #wordmark,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #wordmark{left:140px;top:52px;bottom:auto;font-size:28px}
+[data-theme="ember"] #wordmark span,[data-theme="neon"] #wordmark span{font-family:var(--accent-font);font-style:italic;font-size:24px;letter-spacing:0;opacity:.7}
+[data-theme="ember"] #section,[data-theme="neon"] #section,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #section{left:auto;right:140px}
+[data-theme="ember"] #count,[data-theme="neon"] #count,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #count{top:auto;bottom:78px}
+[data-theme="ember"] #prog,[data-theme="neon"] #prog,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #prog{left:140px;bottom:58px}
+/* mono: wordmark bottom-left, so the progress bar starts after it */
+[data-theme="mono"] #prog{left:360px}
+[data-theme="ember"] #prog .fill,:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #prog .fill{box-shadow:none}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #prog .fill::after{background:var(--accent);box-shadow:none;width:10px;height:10px;top:-4px;right:-5px}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #wordmark{display:flex;align-items:center;gap:12px}
+:is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #wordmark span{margin-left:0}
+#wordmark .mascot{width:34px;height:34px;flex:none}
+[data-theme="ember"] #prog .fill::after{background:#ff245b;box-shadow:none;width:10px;height:10px;top:-4px;right:-5px}
+.nav{position:fixed;bottom:18px;right:18px;z-index:60;display:flex;gap:8px;opacity:0;transition:opacity .3s}
+body:hover .nav{opacity:.85}
+.nav button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(8px)}
+.nav #bmode{font-size:17px}
+
+/* replay (R): contents jump back to their start state without transitioning */
+.slide.noanim *{transition:none!important}
+
+/* print: PDF viewers drop the hatching and box in the shadows, so paper gets flat colour */
+@media print{.split>:nth-child(2){background:var(--pc)} .card,.chip{box-shadow:none!important}}
+
+/* ======================= REDUCED MOTION ======================= */
+/* CSS side; motion.js also skips counters, line drawing, travelling dots and auto-cycling */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}}
+
+</style>
+<style>
+/* The motion catalogue: every motion in the kit working on a made-up deck, each slide's label (top right) names
+   the motions on it. Watch it and copy markup from it; don't use it as a template for a real deck. */
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:absolute;left:140px;right:140px;bottom:150px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+.ph{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font-size:46px;font-weight:700;color:#fff;background:linear-gradient(135deg,#2b2b2b,#555);box-shadow:0 0 0 3px rgba(255,255,255,.1)}
+[data-theme="neon"] .ph{background:linear-gradient(135deg,#1FD17A,#2F5BEA);color:#04170D}
+.ppl{display:flex;gap:60px;position:absolute;left:140px;bottom:150px;z-index:3}
+.ppl div{text-align:center;width:180px}.ppl b{display:block;font-size:22px;margin-top:16px}.ppl span{font-size:17px;opacity:.6}
+.ag{position:absolute;left:640px;display:flex;align-items:center;gap:30px;cursor:pointer;height:68px}
+.ag .n{font-size:22px;font-weight:700;color:var(--accent);width:40px}
+.ag .t{font-size:52px;font-weight:600;letter-spacing:-.035em;white-space:nowrap}
+.ag-rail{position:absolute;left:140px;top:262px;width:104px;height:600px;border-radius:52px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transform:scaleY(0);transform-origin:top;transition:transform 1s var(--ease2) .2s}
+.in .ag-rail{transform:none}
+.ag-ic{position:absolute;left:164px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--card-dark);border:1.5px solid rgba(255,255,255,.18);font-weight:700;transform:scale(0);transition:transform .5s var(--spring) var(--d)}
+.in .ag-ic{transform:scale(1)}
+.modehint{display:none} [data-theme="cream"] .modehint{display:block}
+</style>
+</head>
+<body data-theme="quest">
+<div id="viewport"><div id="stage">
+
+<!-- 01 · COVER — mesh + grain + breathing pills; letters rise; subtitle up; people pop in with a spring -->
+<section class="slide t-hero" data-section="Letters rise · springs">
+  <div class="mesh"><i></i><i></i><i></i><i></i></div><div class="grain"></div>
+  <div class="pills a" data-a="up" style="--d:.8s;right:150px;top:150px;scale:.62;transform-origin:top right"><span></span><span></span><span></span><span></span></div>
+  <div class="z" style="padding-top:80px">
+    <div class="h-m kt" style="--d:.2s;font-weight:var(--display-weight);opacity:.85">A year at</div>
+    <h1 class="h-mega kt" style="--d:.7s;margin-top:20px">Fernhouse</h1>
+    <p class="lead a" data-a="up" style="--d:1.2s;margin-top:34px;font-size:44px">a tiny <em>plant</em> shop</p>
+  </div>
+  <div class="ppl" data-stagger="1.5,0.2">
+    <div class="a" data-a="pop"><div class="ph">AR</div><b>Ana Ruiz</b><span>Founder</span></div>
+    <div class="a" data-a="pop"><div class="ph">SO</div><b>Sam Okoro</b><span>Grower</span></div>
+    <div class="a" data-a="pop"><div class="ph">LP</div><b>Lee Park</b><span>Deliveries</span></div>
+  </div>
+</section>
+
+<!-- 02 · AGENDA — rail grows down, icons pop, lines draw to each item, titles wipe in; then one item at a time lights up -->
+<section class="slide t-dark grid-bg" data-section="Lines draw · walking highlight">
+  <p class="eyebrow acc a" data-a="up" style="position:absolute;left:140px;top:150px">Agenda</p>
+  <div class="ag-rail"></div>
+  <div class="spot nobar" data-cycle data-every="1800" data-wait="2600" data-hover>
+    <svg width="1920" height="1080" style="position:absolute;inset:0" fill="none">
+      <path class="draw" data-panel style="--d:1s"    d="M220 330 C 420 330, 440 290, 620 290"/>
+      <path class="draw" data-panel style="--d:1.15s" d="M220 446 C 420 446, 440 440, 620 440"/>
+      <path class="draw" data-panel style="--d:1.3s"  d="M220 562 C 420 562, 440 590, 620 590"/>
+      <path class="draw" data-panel style="--d:1.45s" d="M220 678 C 420 678, 440 740, 620 740"/>
+    </svg>
+    <div class="ag-ic" style="top:302px;--d:.6s">1</div><div class="ag-ic" style="top:418px;--d:.72s">2</div>
+    <div class="ag-ic" style="top:534px;--d:.84s">3</div><div class="ag-ic" style="top:650px;--d:.96s">4</div>
+    <div class="ag" data-tab style="top:256px"><span class="n">01</span><span class="t a" data-a="mask" style="--d:1.3s">What we <em>grew</em></span></div>
+    <div class="ag" data-tab style="top:406px"><span class="n">02</span><span class="t a" data-a="mask" style="--d:1.45s">How we <em>work</em></span></div>
+    <div class="ag" data-tab style="top:556px"><span class="n">03</span><span class="t a" data-a="mask" style="--d:1.6s">What <em>sold</em></span></div>
+    <div class="ag" data-tab style="top:706px"><span class="n">04</span><span class="t a" data-a="mask" style="--d:1.75s">Next year</span></div>
+  </div>
+</section>
+
+<!-- 03 · CHAPTER — iris wipe in (data-wipe); pixel squares spring in; outlined number fills from the bottom -->
+<section class="slide t-dark" data-section="Iris wipe · number fills" data-wipe>
+  <div class="pix" style="left:140px;top:200px;grid-template-columns:repeat(4,70px);grid-auto-rows:70px">
+    <i style="--d:.2s"></i><i class="e"></i><i class="o" style="--d:.45s"></i><i class="e"></i>
+    <i class="e"></i><i style="--d:.35s"></i><i style="--d:.5s"></i><i class="e"></i>
+    <i class="p" style="--d:.6s"></i><i class="e"></i><i class="e"></i><i style="--d:.28s"></i>
+  </div>
+  <div class="secnum a" data-a="up" style="--d:.1s">01<span class="fill">01</span></div>
+  <div style="position:absolute;left:140px;bottom:170px;z-index:3">
+    <p class="eyebrow a" data-a="up" style="--d:.2s;margin-bottom:34px">Chapter one</p>
+    <h2 class="h-xl kt" style="--d:.35s">What we<br><em>grew</em></h2>
+  </div>
+</section>
+
+<!-- 04 · STATEMENT — words rise one by one; highlight wipes in; four cards slide up in sequence -->
+<section class="slide t-white" data-section="Words rise · highlight · stagger">
+  <p class="eyebrow acc a" data-a="up">Why people come back</p>
+  <h2 class="h-l kt words" style="--d:.15s;max-width:1640px;margin-top:30px;font-size:74px;line-height:1.02">We grow, pot and deliver houseplants, so a small flat becomes <span class="hlbox" style="--d:1.4s">somewhere you want to be.</span></h2>
+  <div class="cards4" data-stagger="1.6,0.15">
+    <div class="card lift a" data-a="up"><div class="ic">1</div><h3>Grow</h3><p class="body">Every plant starts as a cutting on our own shelves.</p></div>
+    <div class="card lift a" data-a="up"><div class="ic">2</div><h3>Pot</h3><p class="body">Matched to a pot and soil that suit your window.</p></div>
+    <div class="card lift a" data-a="up"><div class="ic">3</div><h3>Deliver</h3><p class="body">By bike, within a few streets, the same week.</p></div>
+    <div class="card lift a" data-a="up"><div class="ic">4</div><h3>Rescue</h3><p class="body">Bring back a sad plant and we nurse it for free.</p></div>
+  </div>
+</section>
+
+<!-- 05 · NUMBERS — headline letters rise; three stats count up with an ease-out -->
+<section class="slide t-light" data-section="Count-up">
+  <p class="eyebrow acc a" data-a="up">In numbers</p>
+  <h2 class="h-l kt" style="--d:.15s;margin-top:30px">Year one in <em>numbers</em></h2>
+  <div class="nums">
+    <div class="stat a" data-a="up" style="--d:.6s"><div class="lbl">Plants sold</div><div class="n"><span class="count" data-to="1240" data-sep>0</span></div><div class="u">made-up demo figure</div></div>
+    <div class="stat a" data-a="up" style="--d:.75s"><div class="lbl">Streets we cycle to</div><div class="n"><span class="count" data-to="14">0</span></div><div class="u">made-up demo figure</div></div>
+    <div class="stat a" data-a="up" style="--d:.9s"><div class="lbl">Still alive a year later</div><div class="n"><span class="count" data-to="98.5" data-dec="1" data-suf="%">0</span></div><div class="u">made-up demo figure</div></div>
+  </div>
+</section>
+
+<!-- 06 · SYSTEM — sources fade in, wires draw, dots travel the wires forever; hub orbits; outputs slide in -->
+<section class="slide t-dark grid-bg" data-section="Lines draw · travelling dots">
+  <h2 class="h-m kt" style="--d:.1s">How a plant reaches <em>you</em></h2>
+  <p class="body a" data-a="up" style="--d:.5s;margin-top:20px;max-width:1100px">Cuttings and local growers feed one potting bench, and every plant leaves by one of three routes.</p>
+  <svg width="1920" height="1080" style="position:absolute;inset:0;z-index:1" fill="none">
+    <path class="draw" data-dot style="--d:.9s" stroke="rgba(255,255,255,.3)" stroke-width="2" d="M580 470 C 650 470, 650 600, 760 612"/>
+    <path class="draw" data-dot style="--d:1s"  stroke="rgba(255,255,255,.3)" stroke-width="2" d="M580 760 C 650 760, 650 640, 760 628"/>
+    <path class="draw" data-dot="var(--accent-2)" style="--d:1.9s;stroke:rgba(var(--accent-2-rgb),.6)" stroke-width="2" d="M1100 620 C 1180 620, 1180 470, 1300 470"/>
+    <path class="draw" data-dot="var(--accent-2)" style="--d:2s;stroke:rgba(var(--accent-2-rgb),.6)" stroke-width="2" d="M1100 620 L1300 620"/>
+    <path class="draw" data-dot="var(--accent-2)" style="--d:2.1s;stroke:rgba(var(--accent-2-rgb),.6)" stroke-width="2" d="M1100 620 C 1180 620, 1180 770, 1300 770"/>
+  </svg>
+  <div class="node a" data-a="left" style="--d:.5s;left:140px;top:410px;width:440px"><b style="font-size:22px">Our own cuttings</b><p class="small">Pothos, monstera, string of hearts</p></div>
+  <div class="node a" data-a="left" style="--d:.65s;left:140px;top:700px;width:440px"><b style="font-size:22px">Local growers</b><p class="small">Ferns and palms from two nurseries</p></div>
+  <div class="hub a" data-a="scale" style="--d:1.4s;left:760px;top:490px;width:340px"><div class="orb"><i></i><i></i><b>POT</b></div><h5 style="font-size:28px;margin-top:16px">The potting bench</h5></div>
+  <div data-stagger="2.6,0.12">
+    <div class="node a" data-a="right" style="left:1300px;top:430px;width:400px"><b style="font-size:21px">Shop window</b></div>
+    <div class="node a" data-a="right" style="left:1300px;top:580px;width:400px"><b style="font-size:21px">Bike delivery</b></div>
+    <div class="node a" data-a="right" style="left:1300px;top:730px;width:400px"><b style="font-size:21px">Plant-sitting</b></div>
+  </div>
+  <div class="live a" data-a="up" style="--d:3s;position:absolute;left:760px;top:900px"><i></i>Open today</div>
+</section>
+
+<!-- 07 · PROCESS — rail draws left→right with a glowing dot riding its tip; steps rise; timeline nodes light one by one -->
+<section class="slide t-dark" data-section="Rail · timeline lights">
+  <h2 class="h-m kt" style="--d:.1s">From cutting to <em>windowsill</em></h2>
+  <div class="rail" style="margin-top:110px;--d:.5s"><b></b><i></i></div>
+  <div class="steps" style="margin-top:-28px" data-stagger=".6,0.35">
+    <div class="a" data-a="up"><div class="step-n">1</div><h3 style="font-size:34px">Cut</h3><p class="body">A healthy stem goes in water.</p></div>
+    <div class="a" data-a="up"><div class="step-n">2</div><h3 style="font-size:34px">Root</h3><p class="body">We wait for white roots.</p></div>
+    <div class="a" data-a="up"><div class="step-n">3</div><h3 style="font-size:34px">Pot</h3><p class="body">Into soil and a pot that fits.</p></div>
+    <div class="a" data-a="up"><div class="step-n">4</div><h3 style="font-size:34px">Deliver</h3><p class="body">Off on the bike, care card attached.</p></div>
+  </div>
+  <ul class="tl" style="margin-top:70px;width:900px" data-stagger="1.2,0.7">
+    <li><i></i><b>W1</b><span>Cutting taken</span></li>
+    <li><i></i><b>W3</b><span>First roots show</span></li>
+    <li><i></i><b>W6</b><span>Potted up</span></li>
+    <li><i></i><b>W8</b><span>On someone’s windowsill</span></li>
+  </ul>
+</section>
+
+<!-- 08 · DEADLINES — bars grow, hatched range extends, values fade in; day tiles spring in -->
+<section class="slide t-dark" data-section="Bars grow · tiles spring">
+  <h2 class="h-m kt" style="--d:.1s">How long things <em>take</em></h2>
+  <p class="small a" data-a="up" style="--d:.4s;margin-top:14px">In days · hover a bar or a table row</p>
+  <div class="row" style="margin-top:40px;gap:80px">
+    <div class="bars grow" data-stagger=".5,0.08">
+      <div class="row-b"><span class="lb">Reply to a message</span><div class="tr"><span class="bx" style="width:4%"></span><span class="v" style="left:5%">1 d</span></div></div>
+      <div class="row-b"><span class="lb">Plant emergency</span><div class="tr"><span class="bx" style="width:4%"></span><span class="rg" style="left:4%;width:4%"></span><span class="v" style="left:9%">1–2 d</span></div></div>
+      <div class="row-b"><span class="lb">Local delivery</span><div class="tr"><span class="bx" style="width:8%"></span><span class="v" style="left:9%">2 d</span></div></div>
+      <div class="row-b"><span class="lb">Repot request</span><div class="tr"><span class="bx" style="width:12%"></span><span class="rg" style="left:12%;width:8%"></span><span class="v" style="left:21%">3–5 d</span></div></div>
+      <div class="row-b"><span class="lb">Custom terrarium</span><div class="tr"><span class="bx" style="width:20%"></span><span class="rg" style="left:20%;width:8%"></span><span class="v" style="left:29%">5–7 d</span></div></div>
+      <div class="row-b"><span class="lb">Office plant order</span><div class="tr"><span class="bx" style="width:40%"></span><span class="v" style="left:41%">10 d</span></div></div>
+      <div class="row-b"><span class="lb">Wedding greenery</span><div class="tr"><span class="bx" style="width:60%"></span><span class="v" style="left:61%">15 d</span></div></div>
+    </div>
+    <div style="width:520px">
+      <p class="eyebrow acc a" data-a="up" style="--d:.8s;font-size:15px;margin-bottom:18px">The month</p>
+      <div class="tiles" style="grid-template-columns:repeat(7,1fr)" data-stagger="1,0.04">
+        <i class="hot">1</i><i class="mid">2</i><i class="mid">3</i><i class="mid">4</i><i class="on">5</i><i>6</i><i>7</i>
+        <i class="mid">8</i><i class="mid">9</i><i class="on">10</i><i>11</i><i>12</i><i>13</i><i>14</i>
+        <i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i>
+      </div>
+      <table class="a" data-a="up" style="--d:1.9s;width:100%;margin-top:34px;border-collapse:collapse;font-size:20px"><tbody data-rowlight>
+        <tr><td style="padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.12);font-weight:600">Busiest day</td><td style="padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.12);text-align:right">Monday</td></tr>
+        <tr><td style="padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.12);font-weight:600">Longest wait</td><td style="padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.12);text-align:right">Wedding greenery</td></tr>
+        <tr><td style="padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.12);font-weight:600">Quickest reply</td><td style="padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.12);text-align:right">40 minutes</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · ACCORDION — active column widens, its body rises in, a timer bar fills; advances every 7 s, click to pause -->
+<section class="slide t-dark" data-section="Accordion cycle">
+  <h2 class="h-m kt" style="--d:.1s">Care <em>plans</em></h2>
+  <p class="small a" data-a="up" style="--d:.4s;margin-top:14px">Click a column to pause</p>
+  <div class="accord a" data-a="up" style="--d:.5s;margin-top:34px" data-cycle data-every="7000">
+    <div data-tab><h3>Weekly</h3><div class="bd"><p class="body">We pop round, water, turn each pot a quarter and pick off dead leaves.</p></div></div>
+    <div data-tab><h3>Monthly</h3><div class="bd"><p class="body">A feed in the growing months, a pest check, and a note if something needs more light.</p></div></div>
+    <div data-tab><h3>Seasonal</h3><div class="bd"><p class="body">Repotting what has outgrown its pot, and swapping plants that hate the winter window.</p></div></div>
+  </div>
+</section>
+
+<!-- 10 · TABS — selector with a progress underline; panels cross-fade; advances every 5 s -->
+<section class="slide t-light" data-section="Tabs with a timer">
+  <h2 class="h-m kt" style="--d:.1s">Plants by <em>light</em></h2>
+  <div class="row a" data-a="up" style="--d:.5s;margin-top:50px;gap:60px" data-cycle data-every="5000">
+    <div class="seltabs" style="width:420px"><button data-tab>Bright window</button><button data-tab>Half shade</button><button data-tab>Dark corner</button></div>
+    <div class="panels grow" style="height:560px">
+      <div class="card" data-panel style="position:absolute"><h3>Bright window</h3><p class="body">Cacti, string of pearls, bird of paradise. Drop a photo or a screenshot in a <code>.card</code> here.</p></div>
+      <div class="card" data-panel style="position:absolute"><h3>Half shade</h3><p class="body">Monstera, pothos, calathea.</p></div>
+      <div class="card" data-panel style="position:absolute"><h3>Dark corner</h3><p class="body">ZZ plant, snake plant, cast-iron plant.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · TOOLS — two marquees run opposite ways -->
+<section class="slide t-white" data-section="Marquee">
+  <h2 class="h-m kt" style="--d:.1s">Best <em>sellers</em></h2>
+  <div class="marquee a" data-a="fade" style="--d:.4s;margin-top:120px"><div class="track">
+    <span class="chip">Monstera</span><span class="chip">Pothos</span><span class="chip">Calathea</span><span class="chip">Boston fern</span><span class="chip">Snake plant</span><span class="chip">ZZ plant</span>
+    <span class="chip">Monstera</span><span class="chip">Pothos</span><span class="chip">Calathea</span><span class="chip">Boston fern</span><span class="chip">Snake plant</span><span class="chip">ZZ plant</span>
+  </div></div>
+  <div class="marquee rev a" data-a="fade" style="--d:.6s;margin-top:28px"><div class="track">
+    <span class="chip">Terracotta</span><span class="chip">Glazed ceramic</span><span class="chip">Hanging</span><span class="chip">Self-watering</span><span class="chip">Kokedama</span>
+    <span class="chip">Terracotta</span><span class="chip">Glazed ceramic</span><span class="chip">Hanging</span><span class="chip">Self-watering</span><span class="chip">Kokedama</span>
+  </div></div>
+</section>
+
+<!-- 12 · STATEMENT + STACK — blurred glow sharpens; eyebrow drops in; marker sweeps under words; frame wipes up;
+     tilted column of outlined words scrolls and waves on the right; dashed line marches -->
+<section class="slide t-dark" data-section="Blur in · marker sweep · word stack">
+  <div class="a" data-a="blur" style="--d:.1s;position:absolute;left:-200px;top:300px;width:900px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(var(--accent-rgb),.35),transparent 65%)"></div>
+  <div class="ostack tilt a" data-a="fade" style="--d:.2s"><div class="colw">
+    <span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span>
+    <span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span><span>grow</span>
+  </div></div>
+  <div class="z" style="position:absolute;left:140px;top:50%;transform:translateY(-50%);max-width:900px">
+    <p class="eyebrow acc a" data-a="down" style="--d:.2s;margin-bottom:34px">Customer stories</p>
+    <h2 class="h-xl kt" style="--d:.3s;font-size:140px">Ferns that <span class="hl" style="--d:1.3s">survived</span> a student flat</h2>
+    <div class="card a" data-a="maskup" style="--d:1.1s;margin-top:50px;width:620px;height:150px;display:flex;align-items:center;gap:24px">
+      <svg width="260" height="40" fill="none"><path class="flowdash" d="M0 20 H260" style="stroke:var(--accent);stroke-width:3"/></svg>
+      <span class="body">A nine-year-old fern, rescued and repotted</span>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · THE POINT, SAID — a picture pill rides in the headline; a figure with a minus sign counts up; the pixel mascot
+     springs up and its speech bubble rises after. In cream, T (or the ◐ button) switches light and dark. -->
+<section class="slide t-light" data-section="Mascot says it · picture pill">
+  <p class="eyebrow acc a" data-a="down" style="--d:.1s">The slow month</p>
+  <h2 class="h-l kt" style="--d:.25s;margin-top:34px;max-width:1600px">August was <span class="pp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" style="stroke:var(--accent-on-light)"><circle cx="12" cy="12" r="4.6" style="fill:var(--accent);stroke:none"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></span> sunny, and <em>quiet</em></h2>
+  <div class="row" style="margin-top:120px;align-items:flex-end;gap:150px">
+    <div class="stat a" data-a="up" style="--d:.9s">
+      <div class="lbl">Plants sold, against July</div>
+      <div class="n"><span class="count" data-to="18" data-pre="−" data-suf="%">−18%</span></div>
+      <div class="u">the one month that dipped</div>
+    </div>
+    <div class="says" style="--d:1.2s;margin-bottom:20px">
+      <svg class="mascot" aria-hidden="true"><use href="#m-hmm"/></svg>
+      <div class="bubble">Everyone was on holiday.<br>So were the ferns.</div>
+    </div>
+  </div>
+  <p class="small modehint a" data-a="fade" style="--d:2s;position:absolute;left:140px;bottom:150px">Press T, or ◐ at the bottom right, to switch light and dark.</p>
+</section>
+
+<!-- 14 · CHAPTER OPENING — a full-screen number and title close into this slide's eyebrow; a figure moves from last year's value -->
+<section class="slide t-light" data-section="Opener · count from last year">
+  <div class="opener"><div class="no">2</div><p class="eyebrow acc">Chapter two</p><h2 class="h-xl">Who came<br><em>back</em></h2></div>
+  <p class="eyebrow acc a" data-a="up" style="--d:.05s">2 · Who came back</p>
+  <h2 class="h-l kt" style="--d:.15s;margin-top:30px">More people came <em>back</em></h2>
+  <div class="nums" style="grid-template-columns:repeat(2,1fr)">
+    <div class="stat a" data-a="up" style="--d:.6s"><div class="lbl">Bought again</div><div class="n"><span class="count" data-from="31.5" data-to="46.0" data-dec="1" data-suf="%">46.0%</span></div><div class="u">was 31.5% in year one</div></div>
+    <div class="stat a" data-a="up" style="--d:.75s"><div class="lbl">Days between visits</div><div class="n"><span class="count" data-from="64" data-to="38">38</span></div><div class="u">was 64 in year one</div></div>
+  </div>
+</section>
+
+<!-- 15 · CROWD — grey dots gather into two bars, then sort themselves into the parts; the last line waits for the scene (data-late) -->
+<section class="slide t-light" data-section="Crowd sorts itself">
+  <p class="eyebrow acc a" data-a="up">Who buys</p>
+  <h2 class="h-m kt" style="--d:.15s;margin-top:26px">Regulars went from a few to <em>most</em></h2>
+  <div class="crowd" data-per="10" data-key="One dot is 10 plants" style="margin-top:56px">
+    <div class="crow"><b>Year one</b><div class="split" data-n="1240" role="img" aria-label="Year one, 1,240 plants: 25% to regulars, 75% to first-time buyers"><span style="--w:25%"><b>Regulars</b></span><span style="--w:75%"><b>First-time buyers</b></span></div><div class="stat a" data-a="fade" data-late style="--d:.1s"><div class="n" style="font-size:64px"><span class="count" data-to="25" data-suf="%">25%</span></div></div></div>
+    <div class="crow"><b>Year two</b><div class="split" data-n="1860" role="img" aria-label="Year two, 1,860 plants: 60% to regulars, 40% to first-time buyers"><span style="--w:60%"><b>Regulars</b></span><span style="--w:40%"><b>First-time buyers</b></span></div><div class="stat a" data-a="fade" data-late style="--d:.1s"><div class="n" style="font-size:64px"><span class="count" data-to="60" data-suf="%">60%</span></div></div></div>
+  </div>
+  <p class="lead a" data-a="up" data-late style="--d:.3s;margin-top:60px">1,240 plants in year one and 1,860 in year two. Made-up demo figures.</p>
+</section>
+
+<!-- 16 · FULL-SCREEN SPLIT — the whole screen is the dip; its parts take their share, then it shrinks into the bar -->
+<section class="slide t-white" data-section="Full-screen split">
+  <p class="eyebrow acc a" data-a="up">The slow month, again</p>
+  <h2 class="h-m kt" style="--d:.15s;margin-top:26px">Two-thirds of the dip was <em>holidays</em></h2>
+  <p class="lead a" data-a="up" style="--d:.5s;margin-top:34px;max-width:1300px">We shut for ten days. On the days we were open, August sold almost what July did.</p>
+  <div class="split" data-full data-whole="18%" data-whole-label="fewer plants in August" style="--d:.8s;margin-top:90px;height:110px;font-size:30px" role="img" aria-label="Of the 18-point dip, 12 points were the days we were shut and 6 points everything else">
+    <span style="--w:66.67%" data-big="12" data-label="points: the days we were shut"><b>Shut: 12 points</b></span><span style="--w:33.33%" data-big="6" data-label="everything else"><b>Everything else: 6</b></span>
+  </div>
+  <p class="small a" data-a="fade" style="--d:1.6s;margin-top:40px">Made-up demo figures.</p>
+</section>
+
+<!-- 17 · LANES — one clock runs along both years and pauses on the cut-off date, so you see who has changed by then -->
+<section class="slide t-dark" data-section="Clock pauses on a date">
+  <h2 class="h-m kt" style="--d:.1s">Nothing went <em>missing</em> at the stocktake</h2>
+  <p class="body a" data-a="up" style="--d:.5s;margin-top:20px;max-width:1300px">The nursery looked emptier this year because plants moved to the shop earlier, before we counted.</p>
+  <div class="lanes a" data-a="fade" style="--d:.3s;margin-top:70px" data-cut="55" data-cut-label="Stocktake day">
+    <div class="lane" data-at="76" data-before="In the nursery" data-after="In the shop" data-note="still in the nursery">Last year</div>
+    <div class="lane" data-at="30" data-before="In the nursery" data-after="In the shop" data-note="already in the shop">This year</div>
+  </div>
+</section>
+
+<!-- 18 · STAGE — each card takes the middle in turn while its people light up, then goes to its place -->
+<section class="slide t-light" data-section="Each takes the stage · people">
+  <h2 class="h-m kt" style="--d:.1s">The closer they get, the more come <em>back</em></h2>
+  <p class="body a" data-a="up" style="--d:.4s;margin-top:20px">Of every 100 people, how many bought again within a month</p>
+  <div data-stage style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:50px">
+    <div class="card a" data-a="up" style="--d:.5s;padding:30px"><h3 style="font-size:32px">Came to a workshop</h3><div class="people" data-n="46"></div><p class="lead" style="margin-top:20px"><b>46</b> in 100</p></div>
+    <div class="card a" data-a="up" style="--d:.65s;padding:30px"><h3 style="font-size:32px">Visited the shop</h3><div class="people" data-n="28"></div><p class="lead" style="margin-top:20px"><b>28</b> in 100</p></div>
+    <div class="card a" data-a="up" style="--d:.8s;padding:30px"><h3 style="font-size:32px">Read the newsletter</h3><div class="people" data-n="11"></div><p class="lead" style="margin-top:20px"><b>11</b> in 100</p></div>
+    <div class="card a" data-a="up" style="--d:.95s;padding:30px"><h3 style="font-size:32px">Walked past</h3><div class="people" data-n="4"></div><p class="lead" style="margin-top:20px"><b>4</b> in 100</p></div>
+  </div>
+  <p class="small a" data-a="fade" data-late style="--d:.2s;margin-top:34px">Made-up demo figures.</p>
+</section>
+
+<!-- 19 · SWITCH — starts on the misleading comparison, moves to the fair one by itself, once; a ring says it can be pressed -->
+<section class="slide t-white" data-section="Switch shows itself · ring">
+  <p class="eyebrow acc a" data-a="up">A fair comparison</p>
+  <h2 class="h-m kt" style="--d:.15s;margin-top:26px">Compare a Tuesday with a <em>Tuesday</em></h2>
+  <div class="a" data-a="up" style="--d:.5s;margin-top:60px" data-cycle data-once="3.2">
+    <div class="seg"><button data-tab>Same date</button><button data-tab class="nudge" style="--d:1.2s">Same weekday</button></div>
+    <div class="panels" style="height:330px;margin-top:50px">
+      <div data-panel class="stat"><div class="n">−22%</div><div class="u">8 December was a Monday last year, and we had a sale on</div></div>
+      <div data-panel class="stat"><div class="n">+4%</div><div class="u">Against last year’s Tuesday, 9 December: two ordinary days</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 · THANKS — iris wipe; endless column of outlined words scrolls up; sign-off letters rise -->
+<section class="slide t-hero" data-section="Iris wipe · word stack" data-wipe>
+  <div class="mesh"><i></i><i></i><i></i><i></i></div><div class="grain"></div>
+  <div class="ostack z"><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span></div>
+  <div class="z" style="position:absolute;right:160px;bottom:170px;text-align:right">
+    <div class="kt" style="--d:.4s;font-size:140px;line-height:.9;font-weight:var(--display-weight)">Come say hi</div>
+    <p class="a" data-a="up" style="--d:1.2s;font-size:24px;letter-spacing:.24em;text-transform:uppercase;margin-top:20px;color:rgba(255,255,255,.85)">Fernhouse plant shop</p>
+  </div>
+</section>
+
+<!-- chrome: wordmark (your name, or an <img> of your logo), section label, slide counter, progress bar -->
+<div id="chrome">
+  <div id="wordmark"><svg class="mascot" aria-hidden="true"><use href="#m-happy"/></svg>Fernhouse<span>year one</span></div>
+  <div id="section"></div>
+  <div id="count"></div>
+  <div id="prog"><div class="trk"></div><div class="fill"></div></div>
+</div>
+</div></div>
+<div class="nav"><button id="bmode" aria-label="Switch light or dark">◐</button><button id="bprev" aria-label="Previous">←</button><button id="bnext" aria-label="Next">→</button></div>
+<script>
+/* swoosh-that-deck · motion.js
+   Stage scaling, slide transitions, one-gesture-one-slide navigation, and the JS-driven motions:
+   kinetic type split, count-ups, self-drawing SVG lines, travelling dots, staggers, auto-cycling sets.
+   Also the pixel mascot drawings and, for themes with modes (cream), the light / dark switch on T.
+   Scenes (a few seconds that act out a slide's finding, then settle into the slide): .opener, .crowd,
+   .split[data-full], .lanes, [data-stage], or your own with __deck.scene.
+   API: window.__deck = { go(i), cur(), next(), prev(), replay(), onEnter(slideEl, fn), onLeave(slideEl, fn),
+   scene(slideEl, play, { cover }) } */
+(() => {
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const stage = document.getElementById('stage');
+const slides = [...document.querySelectorAll('.slide')];
+const chrome = document.getElementById('chrome');
+const $ = id => document.getElementById(id);
+const secEl = $('section'), cntEl = $('count'), fill = document.querySelector('#prog .fill');
+const enterFns = [], leaveFns = [];
+let cur = -1;
+
+const isLight = s => s.classList.contains('t-light') || s.classList.contains('t-white');
+slides.forEach(s => { if (!isLight(s)) s.classList.add('dk'); });
+
+/* ---------- pixel mascot: <svg class="mascot"><use href="#m-happy"/></svg>; moods m-happy, m-hmm, m-wow ---------- */
+// a little pixel calendar: its outline follows the text colour (so it shows on dark and light slides), the face stays dark
+// on its light page; the drawings are added once, only when the deck uses them
+if (document.querySelector('use[href^="#m-"]') && !document.getElementById('m-happy')) {
+  const px = (r, f) => r.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"${f ? ` style="fill:${f}"` : ''}/>`).join('');
+  const body = px([[1, 2, 14, 13]], 'var(--mascot-ink,currentColor)') + px([[2, 3, 12, 11]], 'var(--mascot-page,#fffaf5)') +
+    px([[2, 3, 12, 3]], 'var(--mascot-top,var(--accent))') + px([[3, 4, 2, 1]], 'rgba(255,255,255,.45)') +
+    px([[4, 1, 1, 3], [11, 1, 1, 3]], 'var(--mascot-ink,currentColor)') + px([[4, 10, 1, 1], [11, 10, 1, 1]], '#f0a090');
+  const face = { happy: [[5, 7, 1, 2], [10, 7, 1, 2], [6, 11, 1, 1], [9, 11, 1, 1], [7, 12, 2, 1]],
+                 hmm: [[5, 8, 1, 1], [10, 7, 1, 2], [9, 6, 3, 1], [6, 12, 3, 1], [9, 11, 1, 1]],
+                 wow: [[5, 7, 1, 2], [10, 7, 1, 2], [7, 10, 2, 1], [6, 11, 1, 2], [9, 11, 1, 2], [7, 13, 2, 1]] };
+  const sym = Object.entries(face).map(([k, r]) => `<symbol id="m-${k}" viewBox="0 0 16 16"><g shape-rendering="crispEdges">${body}<g style="fill:var(--mascot-face,#2b201b)">${px(r)}</g></g></symbol>`).join('');
+  const sp = document.createElementNS(NS, 'svg');
+  sp.setAttribute('aria-hidden', 'true'); sp.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+  sp.innerHTML = sym; document.body.prepend(sp);
+}
+
+/* ---------- light / dark: a theme that sets --modes:1 (cream) switches with T or the ◐ button ---------- */
+// follows the system until switched; the choice is kept in this browser when storage allows
+let flipMode = null;
+if (getComputedStyle(document.body).getPropertyValue('--modes').trim() === '1') {
+  const root = document.documentElement, KEY = 'swoosh-that-deck-mode';
+  try { const m = localStorage.getItem(KEY); if (m === 'light' || m === 'dark') root.dataset.mode = m; } catch (e) {}
+  flipMode = () => {
+    const dark = root.dataset.mode ? root.dataset.mode === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.mode = dark ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, root.dataset.mode); } catch (e) {}
+  };
+  $('bmode')?.addEventListener('click', flipMode);
+} else $('bmode')?.remove();
+
+/* ---------- scale the 1920×1080 stage to the window ---------- */
+// scale from the top-left corner, then centre by hand: grid centring breaks once the window is smaller than the stage
+function fit(){ const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`; }
+addEventListener('resize', fit); fit();
+
+/* ---------- staggers: data-stagger="base,step" sets --d on each child ---------- */
+document.querySelectorAll('[data-stagger]').forEach(p => {
+  const [b, st] = p.dataset.stagger.split(',').map(Number);
+  [...p.children].forEach((c, i) => c.style.setProperty('--d', (b + i * st).toFixed(3) + 's'));
+});
+
+/* ---------- kinetic type: split .kt into letters (or words with .kt.words), keeping inline markup ---------- */
+document.querySelectorAll('.kt').forEach(el => {
+  let i = 0; const words = el.classList.contains('words');
+  const mk = (txt) => { const w = document.createElement('span'); w.className = 'w'; const c = document.createElement('span'); c.className = 'c'; c.style.setProperty('--i', i++); c.textContent = txt; w.appendChild(c); return w; };
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(tok => {
+        if (!tok) return;
+        if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(' ')); return; }
+        if (words) frag.appendChild(mk(tok));
+        else { const w = document.createElement('span'); w.className = 'w';
+          [...tok].forEach(ch => { const c = document.createElement('span'); c.className = 'c'; c.style.setProperty('--i', i++); c.textContent = ch; w.appendChild(c); });
+          frag.appendChild(w); }
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1 && n.tagName !== 'BR') {
+      // highlight boxes, counters, picture pills and .nosplit move as one piece
+      if (n.matches('.hl,.hlbox,.nosplit,.count,.pp')) {
+        const w = document.createElement('span'); w.className = 'w'; const c = document.createElement('span'); c.className = 'c'; c.style.setProperty('--i', i); i += 4;
+        n.replaceWith(w); c.appendChild(n); w.appendChild(c);
+      } else walk(n);
+    }
+  });
+  walk(el);
+});
+
+/* ---------- count-up: <span class="count" data-to="1250" data-dec="0" data-pre="£" data-suf="k" data-sep> ---------- */
+// data-from="48.4" starts from an earlier value instead of zero; late = only the counters that waited for a scene
+function runCounters(s, late){
+  s.querySelectorAll('.count').forEach(el => {
+    if (late !== undefined && !!el.closest('[data-late]') !== late) return;
+    const from = parseFloat(el.dataset.from || 0), to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0), pre = el.dataset.pre || '', suf = el.dataset.suf || '', sep = 'sep' in el.dataset;
+    const fmt = v => pre + (sep ? Math.round(v).toLocaleString('en-US') : v.toFixed(dec)) + suf;
+    const run = el._run = {}; // a newer run, or finishing early, stops this one
+    el._done = () => { el._run = null; el.textContent = fmt(to); };
+    clearTimeout(el._t);
+    if (RM) { el.textContent = fmt(to); return; }
+    const host = el.closest('.a,[style*="--d"]');
+    const delay = host ? (parseFloat(getComputedStyle(host).getPropertyValue('--d')) || 0) * 1000 : 0;
+    const dur = +(el.dataset.dur || 1800); let t0 = null;
+    el.textContent = fmt(from);
+    const tick = t => { if (el._run !== run) return; if (!t0) t0 = t; const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(from + (to - from) * (1 - Math.pow(1 - k, 4)));
+      if (k < 1 && s.classList.contains('in')) requestAnimationFrame(tick); else el.textContent = fmt(to); };
+    el._t = setTimeout(() => requestAnimationFrame(tick), delay + 200);
+  });
+}
+
+/* ---------- self-drawing svg lines: path.draw / line.draw, delay from --d ---------- */
+function runDraw(s){
+  s.querySelectorAll('path.draw, line.draw, polyline.draw, circle.draw').forEach(p => {
+    const L = p.getTotalLength ? p.getTotalLength() : 0; if (!L) return;
+    p.getAnimations().forEach(a => a.cancel());
+    if (RM) { p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; return; }
+    const d = parseFloat(getComputedStyle(p).getPropertyValue('--d')) || .2;
+    p.style.strokeDasharray = L;
+    p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: +(p.dataset.dur || 1800), delay: d * 1000, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'both' });
+  });
+}
+
+/* ---------- travelling dots: <path data-dot> gets a glowing dot that loops along it, appearing after the line draws ---------- */
+if (!RM) document.querySelectorAll('path[data-dot]').forEach((p, i) => {
+  const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'a');
+  g.style.setProperty('--d', ((parseFloat(p.style.getPropertyValue('--d')) || .2) + 1) + 's');
+  const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', p.dataset.r || 4.5); c.setAttribute('class', 'dot');
+  if (p.dataset.dot) c.style.fill = p.dataset.dot;
+  const m = document.createElementNS(NS, 'animateMotion');
+  m.setAttribute('dur', p.dataset.dotDur || '2.2s'); m.setAttribute('repeatCount', 'indefinite');
+  m.setAttribute('path', p.getAttribute('d')); m.setAttribute('begin', (-(i * .41)).toFixed(2) + 's');
+  c.appendChild(m); g.appendChild(c); p.after(g);
+});
+
+/* ---------- auto-cycling sets: [data-cycle data-every=ms] with [data-tab] items and optional [data-panel]s ---------- */
+document.querySelectorAll('[data-cycle]').forEach(root => {
+  const tabs = [...root.querySelectorAll('[data-tab]')], panels = [...root.querySelectorAll('[data-panel]')];
+  const every = +(root.dataset.every || 5000), wait = +(root.dataset.wait || 0), once = 'once' in root.dataset ? (parseFloat(root.dataset.once) || 3) * 1000 : 0;
+  if (once) root.classList.add('nobar'); // data-once="3": a switch that moves to its second option by itself, once
+  let idx = -1, iv = null, to = null, hover = false;
+  root.style.setProperty('--dur', every + 'ms');
+  const show = i => { idx = i; root.classList.toggle('has-on', i >= 0);
+    tabs.forEach((t, k) => { t.classList.remove('on'); if (k === i) { void t.offsetWidth; t.classList.add('on'); } });
+    panels.forEach((p, k) => p.classList.toggle('on', k === i)); };
+  const stop = () => { clearInterval(iv); clearTimeout(to); };
+  tabs.forEach((t, k) => {
+    t.addEventListener('click', e => { e.stopPropagation(); root.classList.add('paused'); stop(); show(k); });
+    if ('hover' in root.dataset) { t.addEventListener('mouseenter', () => { hover = true; show(k); }); t.addEventListener('mouseleave', () => { hover = false; }); }
+  });
+  const s = root.closest('.slide');
+  const start = wait > 0 ? -1 : 0;
+  enterFns.push(x => { if (x !== s) return; root.classList.remove('paused'); stop(); show(start);
+    if (RM) { if (once) show(1); else if (start < 0) show(0); root.classList.add('paused'); return; }
+    if (once) { to = setTimeout(() => show(1), once); return; }
+    to = setTimeout(() => { if (start < 0 && !hover) show(0); iv = setInterval(() => { if (!hover) show((idx + 1) % tabs.length); }, every); }, wait); });
+  leaveFns.push(x => { if (x === s) stop(); });
+  show(start);
+});
+
+/* ---------- scenes: a few seconds that act out the finding, then settle into the finished slide ---------- */
+// scene(slide, play, { cover }): play(k) starts everything through k, so leaving the slide stops all of it.
+//   k.at(ms, fn)        a timer                    k.an(el, keyframes, options)   an animation (fill both, --ease)
+//   k.frame(fn(ms))     every frame until fn returns false             k.box(el)  [x, y, w, h] on the 1920×1080 slide
+//   k.entrance()        cover scenes only: play the slide's own entrance, under the scene
+//   k.chrome(x)         'dark' | 'light' (the slide colour under the logo and counter) or 'hide'
+//   k.end()             done: the slide is left exactly as it looks without the scene
+// One scene per slide: with two, neither plays and the slide just shows finished (with a console warning).
+// The slide has .scene-on while it plays. [data-late] elements wait for the end, then enter with their own --d.
+const EASE = 'cubic-bezier(.16,1,.3,1)', EASE2 = 'cubic-bezier(.7,0,.2,1)';
+const scenes = new Map(); let live = null;
+function scene(s, play, { cover = false } = {}){
+  if ('scene' in s.dataset) { scenes.delete(s); s.dataset.scene = 'clash'; console.warn(`swoosh: slide ${slides.indexOf(s) + 1} has more than one scene, so none of them plays. Keep one.`); return; }
+  scenes.set(s, { play, cover }); s.dataset.scene = '';
+}
+// finish whatever is moving on a slide: the scene, entrances, lines and counters all jump to their end
+function settle(s){
+  entering++; s.classList.remove('scene-on');
+  if (live) live.end(); else if (!s.classList.contains('in')) begin(s);
+  s.getAnimations({ subtree: true }).forEach(a => { if (a.effect.getComputedTiming().endTime !== Infinity) a.finish(); });
+  s.querySelectorAll('.count').forEach(el => el._done?.());
+}
+function playScene(s, sc){
+  const T = [], A = [], undo = []; let entered = !sc.cover;
+  const me = { stop(){ T.forEach(clearTimeout); A.forEach(a => a.cancel()); undo.forEach(f => f());
+    s.classList.remove('scene-on', 'scene-set'); if (chrome) chrome.style.opacity = ''; if (live === me) live = null; } };
+  const k = { s,
+    at: (ms, f) => { T.push(setTimeout(f, ms)); },
+    an: (el, frames, o) => { const a = el.animate(frames, { fill: 'both', easing: EASE, ...o }); A.push(a); return a; },
+    frame: f => { const t0 = performance.now(), step = n => { if (live === me && f(Math.max(0, n - t0)) !== false) requestAnimationFrame(step); }; requestAnimationFrame(step); },
+    box: el => { let x = 0, y = 0, e = el; while (e && e !== s) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x, y, el.offsetWidth, el.offsetHeight]; },
+    style: (el, prop, v) => { el.style.setProperty(prop, v); undo.push(() => el.style.removeProperty(prop)); },
+    entrance: () => { if (!entered) { entered = true; begin(s, false); } },
+    chrome: x => { if (!chrome) return; if (x === 'hide') chrome.style.opacity = 0; else { chrome.style.opacity = ''; chrome.className = x === 'light' ? 'ink' : ''; } },
+    end: () => { if (live !== me) return; me.stop(); if (chrome) chrome.className = isLight(s) ? 'ink' : ''; if (!entered) { entered = true; begin(s, false); } runCounters(s, true); } };
+  me.end = k.end; live = me; sc.play(k);
+}
+const mkEl = (cls, txt, tag = 'div') => { const e = document.createElement(tag); e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+
+/* .opener: a full-screen chapter number and title, which close into the slide's small heading (its .eyebrow, or data-into="selector") */
+document.querySelectorAll('.opener').forEach(o => { const s = o.closest('.slide'), no = o.querySelector('.no'); o.setAttribute('aria-hidden', 'true');
+  const fill = no && no.appendChild(mkEl('fill', no.textContent, 'span'));
+  const into = o.dataset.into ? s.querySelector(o.dataset.into) : [...s.querySelectorAll('.eyebrow')].find(e => !o.contains(e));
+  scene(s, k => { k.chrome('dark');
+    if (no) { k.an(no, [{ transform: 'translateY(160px)' }, { transform: 'none' }], { duration: 1500, delay: 100 });
+      k.an(fill, [{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1200, delay: 350, easing: EASE2 }); }
+    [...o.children].filter(e => e !== no).forEach((e, i) => k.an(e, [{ opacity: 0, transform: 'translateX(-60px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 450 + i * 150 }));
+    const [x, y, , h] = into ? k.box(into) : [140, 120, 0, 24], at = `${x + 30}px ${y + h / 2}px`;
+    k.at(2300, () => { k.entrance(); k.an(o, [{ clipPath: `circle(2200px at ${at})` }, { clipPath: `circle(0px at ${at})` }], { duration: 900, easing: EASE2 }); });
+    k.at(2850, () => k.chrome(isLight(s) ? 'light' : 'dark')); k.at(3250, k.end); }, { cover: true }); });
+
+/* .split[data-full]: the bar fills the whole screen, its parts take their share, then it shrinks into its place */
+document.querySelectorAll('.split[data-full]').forEach(bar => { const s = bar.closest('.slide'), parts = [...bar.children], n = parts.length;
+  const full = s.appendChild(mkEl('full')); full.setAttribute('aria-hidden', 'true');
+  const big = (v, l) => { const d = mkEl('fig'); d.append(mkEl('', v || '', 'b'), mkEl('', l || '', 'span')); return d; };
+  const whole = full.appendChild(big(bar.dataset.whole, bar.dataset.wholeLabel));
+  // panels from the last part (it is the background) to the first; each is as wide as everything up to its own end
+  const panels = parts.map((p, i) => { const e = mkEl('pt p' + (i + 1)); e.appendChild(big(p.dataset.big, p.dataset.label)); full.prepend(e); return e; });
+  full.insertBefore(whole, panels[n - 1].nextSibling); // on the last part, under the ones that wipe over it
+  scene(s, k => { k.chrome('hide');
+    const W = bar.offsetWidth, ends = parts.map(p => (p.offsetLeft + p.offsetWidth) / W), starts = parts.map(p => p.offsetLeft / W); ends[n - 1] = 1;
+    const fit = (d, avail) => { const b = d.firstChild; d.style.display = avail < 150 ? 'none' : ''; b.style.fontSize = ''; const f = parseFloat(getComputedStyle(b).fontSize), w = b.offsetWidth; if (w > avail) b.style.fontSize = Math.max(60, f * avail / w) + 'px'; };
+    whole.className = 'fig p' + n; fit(whole, 1640);
+    panels.forEach((p, i) => { const f = p.firstChild, l = starts[i] * 1920 + (i ? 60 : 140), a = (ends[i] * 1920 - l) - 50; p.style.width = ends[i] * 1920 + 'px'; f.style.left = l + 'px'; f.style.width = a + 'px'; fit(f, a); });
+    k.an(whole, [{ opacity: 0, transform: 'translateY(120px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 350 });
+    panels.forEach((p, i) => { if (i === n - 1) return k.an(p.firstChild, [{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 1600 + (n - 1) * 800 });
+      k.an(p, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: `inset(0 0 0 ${starts[i] * 1920}px)` }], { duration: 1100, delay: 1600 + i * 800, easing: EASE2 }); });
+    k.an(whole, [{ visibility: 'visible' }, { visibility: 'hidden' }], { duration: 1, delay: 1600 + (n - 1) * 800 + 250 });
+    const t = 3100 + (n - 1) * 800;
+    k.at(t, () => { k.entrance(); const [x, y, w, h] = k.box(bar), o = { duration: 950, easing: EASE2 };
+      k.an(full, [{ clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: `inset(${y}px ${1920 - x - w}px ${1080 - y - h}px ${x}px round 12px)` }], o);
+      panels.forEach((p, i) => { if (i < n - 1) { k.an(p, [{ width: ends[i] * 1920 + 'px', clipPath: `inset(0 0 0 ${starts[i] * 1920}px)` }, { width: x + w * ends[i] + 'px', clipPath: `inset(0 0 0 ${x + w * starts[i]}px)` }], o); }
+        k.an(p.firstChild, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); }); });
+    k.at(t + 750, () => k.chrome(isLight(s) ? 'light' : 'dark'));
+    k.at(t + 1000, () => k.an(full, [{ opacity: 1 }, { opacity: 0 }], { duration: 250 })); k.at(t + 1300, k.end); }, { cover: true }); });
+
+/* .crowd: dots (one per data-per things) gather into the .split bars inside it, then sort themselves into the parts */
+document.querySelectorAll('.crowd').forEach(cr => { const s = cr.closest('.slide'), per = +(cr.dataset.per || 1), bars = [...cr.querySelectorAll('.split[data-n]')];
+  const cv = s.appendChild(mkEl('crowd-cv', undefined, 'canvas')), key = s.appendChild(mkEl('crowd-key', cr.dataset.key || '', 'p')); cv.width = 1920; cv.height = 1080;
+  cv.setAttribute('aria-hidden', 'true'); key.setAttribute('aria-hidden', 'true');
+  scene(s, k => { const g = cv.getContext('2d'), dots = []; let seed = 7;
+    const R = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const rgb = c => { g.fillStyle = c; const h = g.fillStyle; return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); };
+    const tok = (el, name) => getComputedStyle(el).getPropertyValue(name).trim(), GREY = rgb(tok(cr, '--dot-idle'));
+    const [cx, cy, cw, ch] = k.box(cr), free = cy + ch + 30 < 800 ? [cy + ch + 30, 920] : [cy, cy + ch]; // the crowd waits in the room below the bars
+    bars.forEach(bar => { const [x, y, w, h] = k.box(bar), n = Math.round(+bar.dataset.n / per), rows = 5, cols = Math.ceil(n / rows), r = Math.max(2, Math.min(h / rows, w / cols) * .38);
+      const cuts = [...bar.children].map(p => [(p.offsetLeft + p.offsetWidth) / w * n, rgb(tok(p, '--pc'))]), mix = [...Array(n).keys()].sort(() => R() - .5);
+      const slot = i => [x + (Math.floor(i / rows) + .5) * w / cols, y + (i % rows + .5) * h / rows];
+      for (let i = 0; i < n; i++) dots.push({ a: [cx + 8 + R() * (cw - 16), free[0] + R() * (free[1] - free[0])], b: slot(mix[i]), c: slot(i), to: (cuts.find(c => i < c[0] - .01) || cuts[cuts.length - 1])[1], d: R() * 450, r }); });
+    const ez = t => t <= 0 ? 0 : t >= 1 ? 1 : t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    // grey until sorted: a colour only means something once each dot is in its group
+    k.frame(t => { g.clearRect(0, 0, 1920, 1080);
+      for (const p of dots) { const u = ez((t - 1100 - p.d) / 900), v = ez((t - 2500 - p.d * .6) / 800), dr = (1 - u) * 14;
+        const x = p.a[0] + (p.b[0] - p.a[0]) * u + (p.c[0] - p.b[0]) * v + Math.sin(t / 700 + p.d) * dr, y = p.a[1] + (p.b[1] - p.a[1]) * u + (p.c[1] - p.b[1]) * v + Math.cos(t / 800 + p.d) * dr;
+        g.globalAlpha = Math.min(1, Math.max(0, (t - 250 - p.d) / 350)) * (t > 3900 ? Math.max(0, 1 - (t - 3900) / 450) : 1);
+        g.fillStyle = `rgb(${GREY.map((c, i) => Math.round(c + (p.to[i] - c) * v))})`; g.beginPath(); g.arc(x, y, p.r + (1 - u) * 2.5, 0, 7); g.fill(); }
+      return t < 4400; });
+    k.an(key, [{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .9 }, { opacity: 0 }], { duration: 3900, delay: 300, easing: 'linear' });
+    k.at(3850, () => s.classList.add('scene-set')); k.at(4450, k.end); }); });
+
+/* .lanes: one clock runs along every lane and pauses on the cut-off date, so the room sees who has changed by then.
+   <div class="lanes" data-cut="55" data-cut-label="Stocktake"><div class="lane" data-at="78" data-before="Nursery" data-after="On the shelf" data-note="not yet">Last year</div>…
+   data-at and data-cut are % of the time axis; motion.js builds the drawing */
+document.querySelectorAll('.lanes').forEach(L => { const s = L.closest('.slide'), cut = +L.dataset.cut, lanes = [...L.querySelectorAll('.lane')];
+  lanes.forEach(l => { const at = +l.dataset.at, name = mkEl('nm'), tk = mkEl('trk'); name.append(...l.childNodes); l.classList.toggle('near-start', at < 14); l.classList.toggle('near-end', at > 84); l.append(name, tk); l.style.setProperty('--at', at + '%');
+    tk.append(mkEl('bf'), mkEl('af'), mkEl('dm'), mkEl('was', l.dataset.before), mkEl('now', l.dataset.after));
+    const nt = tk.appendChild(mkEl('nt' + (at > cut ? ' l' : ''), l.dataset.note)); nt.style.setProperty('--cut', cut + '%'); });
+  const ax = L.appendChild(mkEl('ax')), cl = ax.appendChild(mkEl('cut')), clk = ax.appendChild(mkEl('clk')); cl.style.left = cut + '%'; cl.append(mkEl('', L.dataset.cutLabel, 'span')); clk.setAttribute('aria-hidden', 'true');
+  scene(s, k => { const ST = 900, RUN = 3000, HOLD = 1300, time = x => ST + x / 100 * RUN + (x > cut ? HOLD : 0), total = time(100);
+    // keyframes that follow the clock from lane position a to b, holding still while the clock pauses
+    const run = (el, f, a, b) => { const K = [[0, a], [time(a), a]]; if (a < cut && b > cut) K.push([time(cut), cut], [time(cut) + HOLD, cut]); K.push([time(b), b], [total, b]);
+      k.an(el, K.map(([t, x]) => ({ ...f(x), offset: Math.min(1, t / total) })), { duration: total, easing: 'linear' }); };
+    run(clk, x => ({ left: x + '%' }), 0, 100); k.an(clk, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: total });
+    k.an(cl, [{ clipPath: 'inset(0 -400px 100% -400px)' }, { clipPath: 'inset(-80px -400px 0 -400px)' }], { duration: 450, delay: time(cut) - 400 });
+    lanes.forEach(l => { const q = c => l.querySelector('.' + c), at = +l.dataset.at, t = time(at);
+      run(q('bf'), x => ({ clipPath: `inset(-20px ${at ? 100 - x / at * 100 : 0}% -20px 0)` }), 0, at); run(q('af'), x => ({ clipPath: `inset(-20px ${at < 100 ? 100 - (x - at) / (100 - at) * 100 : 0}% -20px 0)` }), at, 100);
+      k.an(q('dm'), [{ transform: 'rotate(45deg) scale(0)' }, { transform: 'rotate(45deg) scale(1.7)' }, { transform: 'rotate(45deg) scale(1)' }], { duration: 500, delay: t - 100 });
+      k.an(q('now'), [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 450, delay: t });
+      k.an(q('nt'), [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.25)', offset: .3 }, { opacity: 1, transform: 'scale(1.25)', offset: .8 }, { opacity: 1, transform: 'none' }], { duration: HOLD, delay: time(cut) + 50 }); });
+    k.at(total + 400, k.end); }); });
+
+/* [data-stage] on a row: each child takes the middle of the slide in turn, then goes to its place. Last child first
+   (the story builds to the first); data-stage="forward" starts from the first */
+document.querySelectorAll('[data-stage]').forEach(row => scene(row.closest('.slide'), k => { const c = [...row.children], order = row.dataset.stage === 'forward' ? c : [...c].reverse(), STEP = 1200;
+  order.forEach((e, o) => { const [x, y, w, h] = k.box(e), t = 900 + o * STEP, top = k.box(row)[1], sc = Math.min(1.38, (960 - top) / h, 1640 / w), dx = 960 - x - w / 2, dy = top + h * sc / 2 - y - h / 2, mid = `translate(${dx}px,${dy}px) scale(${sc})`;
+    k.style(e, '--pd', (t + 250) / 1000 + 's'); k.style(e, 'z-index', 10 + o);
+    k.an(e, [{ opacity: 0, transform: `translate(${dx}px,${dy + 260}px) scale(${sc * .87})`, easing: EASE }, { opacity: 1, transform: mid, offset: .32, easing: 'linear' }, { opacity: 1, transform: mid, offset: .68, easing: EASE2 }, { opacity: 1, transform: 'none' }], { duration: 1350, delay: t, easing: 'linear' }); });
+  k.at(900 + (c.length - 1) * STEP + 1400, k.end); }));
+
+/* .people: <div class="people" data-n="17" data-of="100"></div> draws the crowd; data-n of them light up one by one, from the bottom row */
+document.querySelectorAll('.people').forEach(p => { const of = +(p.dataset.of || 100), n = +p.dataset.n, rows = Math.ceil(of / 10); let o = '';
+  for (let i = 0; i < of; i++) { const x = i % 10 * 30 + 14, y = (rows - 1 - Math.floor(i / 10)) * 24 + 7, c = i + 1 <= n ? 'on' : i < n ? 'on part' : '';
+    o += `<g class="${c}" style="--i:${i}"><circle cx="${x}" cy="${y}" r="4.6"/><path d="M${x - 6.4} ${y + 14}v-3.6a6.4 5.6 0 0 1 12.8 0v3.6z"/></g>`; }
+  p.innerHTML = `<svg viewBox="0 0 298 ${rows * 24}" role="img" aria-label="${n} in ${of}">${o}</svg>`; });
+
+/* .nudge: a soft ring on a control nobody has pressed yet; the first click ends it */
+document.querySelectorAll('.nudge').forEach(b => b.addEventListener('click', () => b.classList.remove('nudge')));
+
+/* ---------- enter / go ---------- */
+let entering = 0;
+const begin = (s, late) => { s.classList.add('in'); runCounters(s, late); runDraw(s); enterFns.forEach(f => f(s)); };
+// a scene plays when you arrive forwards or press R, never on the way back and never under reduced motion
+function enter(s, dir){
+  live?.stop();
+  const my = ++entering, sc = !RM && dir !== 'back' && scenes.get(s);
+  slides.forEach(x => x.classList.remove('scene-on'));
+  s.classList.remove('in'); s.classList.toggle('scene-on', !!sc); void s.offsetWidth;
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (my !== entering) return; // already moved on
+    if (!sc) return begin(s);
+    if (!sc.cover) begin(s, false);
+    playScene(s, sc); }));
+}
+// replay: snap the slide's contents back to their start state with transitions off (otherwise they would
+// transition back out and in again within two frames, and barely move), then play the entrance again
+function replay(s){
+  s.classList.add('noanim'); s.classList.remove('in'); void s.offsetWidth; s.classList.remove('noanim'); enter(s);
+}
+function go(n, dir){
+  if (n < 0 || n >= slides.length || n === cur) return;
+  const prev = slides[cur], next = slides[n];
+  if (live) settle(prev); // leaving mid-scene: the finished slide is what sinks away, not an empty one
+  dir = dir || (n > cur ? 'fwd' : 'back');
+  if (prev) { prev.classList.remove('active', 'fwd', 'back', 'wipe'); prev.classList.add('leaving', dir); leaveFns.forEach(f => f(prev));
+    setTimeout(() => { if (!prev.classList.contains('active')) prev.classList.remove('leaving', 'fwd', 'back', 'in'); }, 1000); }
+  next.classList.remove('leaving', 'fwd', 'back', 'wipe');
+  next.classList.add('active', (dir === 'fwd' && next.hasAttribute('data-wipe')) ? 'wipe' : dir);
+  cur = n;
+  if (chrome) chrome.className = isLight(next) ? 'ink' : '';
+  if (secEl) secEl.textContent = next.dataset.section || '';
+  if (cntEl) cntEl.textContent = String(n + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+  if (fill) fill.style.width = (slides.length > 1 ? n / (slides.length - 1) * 100 : 100) + '%';
+  try { history.replaceState(null, '', '#' + (n + 1)); } catch (e) {}
+  enter(next, dir);
+}
+const next = () => go(cur + 1, 'fwd'), prev = () => go(cur - 1, 'back');
+
+/* ---------- input: one gesture = one slide ---------- */
+addEventListener('keydown', e => {
+  if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  // Space and Enter on a button or link you've tabbed to press it and don't also move the deck (a mouse click gives
+  // the focus back to the deck, below, so a presenter who clicked a button can still press Space to go on)
+  if ((e.key === ' ' || e.key === 'Enter') && e.target?.closest?.('button,a[href],[role="button"]')) return;
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
+  else if (e.key.toLowerCase() === 'f') { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  else if (e.key.toLowerCase() === 'r') replay(slides[cur]); // replay this slide's entrance
+  else if (e.key.toLowerCase() === 't' && flipMode && !e.metaKey && !e.ctrlKey) flipMode(); // light / dark
+});
+// wheel / trackpad: events less than 300 ms apart are one gesture (momentum included) and move at most one slide
+let lastWheel = 0, used = false;
+addEventListener('wheel', e => {
+  e.preventDefault();
+  const now = performance.now(); if (now - lastWheel > 300) used = false; lastWheel = now;
+  if (used) return;
+  const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+  const d = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * unit;
+  if (Math.abs(d) < 4) return;
+  used = true; d > 0 ? next() : prev();
+}, { passive: false });
+// touch: a 50 px swipe, either axis, moves one slide
+let t0 = null;
+addEventListener('touchstart', e => { t0 = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+addEventListener('touchmove', e => { e.preventDefault(); }, { passive: false });
+addEventListener('touchend', e => { if (!t0) return; const t = e.changedTouches[0], dx = t.clientX - t0[0], dy = t.clientY - t0[1]; t0 = null;
+  const d = Math.abs(dx) > Math.abs(dy) ? dx : dy; if (Math.abs(d) > 50) (d < 0 ? next : prev)(); });
+// a mouse click on any button leaves no focus behind (detail > 0 means a real click, not Enter or Space)
+addEventListener('click', e => { if (e.detail > 0) e.target.closest?.('button,[role="button"]')?.blur(); }, true);
+document.getElementById('bnext')?.addEventListener('click', next);
+document.getElementById('bprev')?.addEventListener('click', prev);
+addEventListener('hashchange', () => { const n = (parseInt(location.hash.slice(1)) || 1) - 1; if (n !== cur) go(Math.max(0, Math.min(slides.length - 1, n))); });
+
+// printing catches the slide finished, whatever was still moving
+addEventListener('beforeprint', () => { if (slides[cur]) settle(slides[cur]); });
+
+window.__deck = { go: i => go(i), cur: () => cur, next, prev, scene, replay: () => replay(slides[cur]),
+  onEnter: (s, f) => enterFns.push(x => { if (x === s) f(s); }), onLeave: (s, f) => leaveFns.push(x => { if (x === s) f(s); }) };
+const start = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+let started = false; const boot = () => { if (!started) { started = true; go(start, 'fwd'); } };
+// wait for the whole page, so scripts after this one can register their scenes before the first slide plays
+const dom = document.readyState === 'loading' ? new Promise(r => addEventListener('DOMContentLoaded', r)) : Promise.resolve();
+Promise.all([dom, document.fonts?.ready]).then(boot); dom.then(() => setTimeout(boot, 1500));
+})();
+
+</script>
+</body>
+</html>

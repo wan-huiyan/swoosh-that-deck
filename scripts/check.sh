@@ -42,7 +42,7 @@ new_and_bundle() { local th rc=0
   [ "$(grep -c '<section class="slide' "$TMP/blank/deck.html")" = 2 ] || { echo "blank deck should have 2 slides"; return 1; }
   out=$("$PY" $S/tools/deck.py bundle "$TMP/blank/deck.html") || return 1
   case $out in *"unresolved local refs: none"*) ;; *) echo "$out"; rc=1;; esac
-  for th in ember neon mono cream; do
+  for th in ember neon mono cream scrapbook quest; do
     "$PY" $S/tools/deck.py catalogue "$TMP/$th" --theme $th >/dev/null || return 1
     grep -q "data-theme=\"$th\"" "$TMP/$th/deck.html" || { echo "$th: theme not set"; return 1; }
     out=$("$PY" $S/tools/deck.py bundle "$TMP/$th/deck.html") || return 1
@@ -54,18 +54,26 @@ new_and_bundle() { local th rc=0
   grep -q 'f\[\]=cabinet-grotesk@' "$TMP/cream/deck.html" && grep -q 'f\[\]=satoshi@' "$TMP/cream/deck.html" && ! grep -q 'f\[\]=.*f\[\]=' "$TMP/cream/deck.html" || { echo "cream: each font needs its own link"; return 1; }
   grep -q '<div id="wordmark"><svg class="mascot"' "$TMP/cream/deck.html" || { echo "cream: no mascot in the wordmark"; return 1; }
   grep -q 'fonts.googleapis.com' "$TMP/ember/deck.html" && ! grep -q '<div id="wordmark"><svg' "$TMP/ember/deck.html" || { echo "ember: cream setup leaked into another theme"; return 1; }
+  # scrapbook and quest: their own Google fonts, the mascot, and every soft theme gets its own tab icon
+  for th in scrapbook quest; do
+    grep -q '<div id="wordmark"><svg class="mascot"' "$TMP/$th/deck.html" || { echo "$th: no mascot in the wordmark"; return 1; }
+    ! grep -q 'Inter+Tight' "$TMP/$th/deck.html" || { echo "$th: still loads the default fonts"; return 1; }
+  done
+  grep -q 'family=Caveat' "$TMP/scrapbook/deck.html" && grep -q 'family=Silkscreen' "$TMP/quest/deck.html" || { echo "scrapbook/quest: theme fonts missing"; return 1; }
+  for th in cream scrapbook quest; do grep -q 'rel="icon"' "$TMP/$th/deck.html" || { echo "$th: no tab icon"; return 1; }; done
+  [ "$(for th in cream scrapbook quest; do grep -o 'rel="icon" href="[^"]*"' "$TMP/$th/deck.html"; done | sort -u | wc -l | tr -d ' ')" = 3 ] || { echo "soft themes must each have a different tab icon"; return 1; }
   return $rc; }
-check "deck.py new (blank) and catalogue in all 4 themes bundle with nothing unresolved" new_and_bundle
+check "deck.py new (blank) and catalogue in all 6 themes bundle with nothing unresolved" new_and_bundle
 
-demos_fresh() { local th; for th in ember neon mono cream; do cmp -s "$TMP/$th/deck.single.html" docs/demo/$th.html || { echo "docs/demo/$th.html is stale: rebuild it with deck.py catalogue + bundle"; return 1; }; done; }
+demos_fresh() { local th; for th in ember neon mono cream scrapbook quest; do cmp -s "$TMP/$th/deck.single.html" docs/demo/$th.html || { echo "docs/demo/$th.html is stale: rebuild it with deck.py catalogue + bundle"; return 1; }; done; }
 check "published catalogues match a fresh build byte for byte" demos_fresh
 
-every_theme_defined() { local th; for th in ember neon mono cream; do grep -q "\[data-theme=\"$th\"\]{" $S/kit/motion.css || { echo "no token block for $th"; return 1; }; done; }
+every_theme_defined() { local th; for th in ember neon mono cream scrapbook quest; do grep -q "\[data-theme=\"$th\"\]{" $S/kit/motion.css || { echo "no token block for $th"; return 1; }; done; }
 check "motion.css defines a token block for every theme" every_theme_defined
 
 if [ "${BROWSER:-0}" = 1 ]; then
   check "deck checks in Chromium: blank deck" "$PY" $S/tools/check_deck.py "$TMP/blank/deck.single.html"
-  for th in ember neon mono cream; do
+  for th in ember neon mono cream scrapbook quest; do
     check "deck checks in Chromium: $th (one gesture = one slide, reduced motion)" "$PY" $S/tools/check_deck.py "$TMP/$th/deck.single.html"
   done
 fi
