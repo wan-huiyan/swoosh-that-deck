@@ -535,6 +535,7 @@ svg.mascot{width:1em;height:1em;display:inline-block;overflow:visible}
 /* A scene plays before or inside a slide for a few seconds and then leaves the finished slide (motion.js, "scenes").
    .scene-on is on the slide while one plays. The finished look below never depends on it. */
 [data-theme="mono"] .dk{--part-1:#fff;--part-1-ink:#1A1A1A} /* mono: the accent is never a fill, so parts are black, white and grey */
+[data-theme="mono"] .slide{--lit:var(--part-1)} /* and so are the bars and dots in charts.css */
 .opener,.full,.crowd-cv,.crowd-key,.lanes .clk{display:none}
 @media screen{.scene-on>.opener,.scene-on>.full,.scene-on>.crowd-cv,.scene-on>.crowd-key,.scene-on .lanes .clk{display:block}}
 /* [data-late]: waits for the scene to end, then enters as usual with its own --d */

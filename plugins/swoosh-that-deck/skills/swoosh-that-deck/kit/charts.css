@@ -1,0 +1,22 @@
+/* charts.css: the look of charts.js. --hue is the slide's own accent; a brand whose accent is never a fill sets --lit. */
+.slide{--hue:var(--lit,var(--accent))}
+.slide.t-light,.slide.t-white{--hue:var(--lit,var(--accent-on-light))}
+.hue{fill:var(--hue);background:var(--hue)}
+.dim{fill:color-mix(in srgb,currentColor 34%,transparent);background:color-mix(in srgb,currentColor 34%,transparent)}
+.plot{display:block;overflow:visible}
+.plot text{fill:currentColor;font-weight:600;font-variant-numeric:tabular-nums}
+.plot path.draw{fill:none;stroke-width:6;stroke-linecap:round}
+.s-hue{stroke:var(--hue)}
+.s-dim{stroke:color-mix(in srgb,currentColor 42%,transparent)}
+/* ride, in HTML: the bar, then its number */
+div[data-ride=right]{display:flex;align-items:center;gap:18px;font-variant-numeric:tabular-nums}
+div[data-ride=right]>:first-child{flex:none;height:46px;border-radius:0 8px 8px 0}
+.tip-dot{pointer-events:none}
+/* hundred */
+.hundred{font-variant-numeric:tabular-nums}
+.hundred svg{display:block;width:100%;height:auto}
+.hundred circle{fill:color-mix(in srgb,currentColor 18%,transparent)}
+.hundred .on{fill:var(--hue)}
+/* build: chips that add up */
+[data-build]{display:flex;align-items:center;gap:18px;font-variant-numeric:tabular-nums}
+@media print{.tip-dot{display:none}}
