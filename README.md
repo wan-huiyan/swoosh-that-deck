@@ -15,7 +15,23 @@
 <td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#19"><img src="docs/readme/switch.gif" width="100%" alt="On a paper-white slide, a switch moves by itself from Same date to Same weekday, and minus 22% becomes plus 4%."/></a><br/><sub><b>A switch shows itself once</b>: the misleading view, then the fair one</sub></td>
 </tr>
 </table>
-<p align="center"><b>▶ Play the live demo:</b> <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#14">scrapbook</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#14">quest</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#14">cream</a><br/><sub>Starts at the scenes. Press → for the next slide, R to replay, Home for the first of all 20.</sub></p>
+<p align="center"><b>🪄 New in 1.7.0</b></p>
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#21"><img src="docs/readme/sort.gif" width="100%" alt="Thirty plant names in one mixed crowd fly into four labelled groups."/></a><br/><sub><b>These are really four groups</b>: real names in one crowd, then each flies to its own</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#22"><img src="docs/readme/race.gif" width="100%" alt="On a night-blue slide two bars start together; the label printer finishes eight times sooner, a gold 8x appears large and shrinks into the slide."/></a><br/><sub><b>8x faster</b>: two bars race at the real ratio, then the number lands</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#23"><img src="docs/readme/journey.gif" width="100%" alt="A terracotta dot moves along a line to the next stop; on the next slide it carries on from there."/></a><br/><sub><b>One dot, slide to slide</b>: the same journey carries on across slides</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#25"><img src="docs/readme/pick.gif" width="100%" alt="A dot is dragged along a scale from One visit to All year; the nearest card lights up and the others dim."/></a><br/><sub><b>A dot you can drag</b>: the matching card lights up and stays lit</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#8"><img src="docs/readme/scrub.gif" width="100%" alt="The star on the progress bar is dragged and a small picture of each slide shows above it."/></a><br/><sub><b>A progress bar you can drag</b>: it names each slide, and shows its picture once you've run <code>thumbs.py</code></sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#26"><img src="docs/readme/films.gif" width="100%" alt="Five moving backgrounds in turn: a flock, a current, orbits, contour lines and a tower lighting up."/></a><br/><sub><b>Fifteen moving backgrounds</b>: drawn in code, so there is no video file to carry</sub></td>
+</tr>
+</table>
+<p align="center"><b>▶ Play the live demo:</b> <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#14">scrapbook</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#14">quest</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#14">cream</a><br/><b>🪄 Just the new ones:</b> <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#21">scrapbook</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#21">quest</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#21">cream</a><br/><sub>The first row starts at the scenes, the second at slide 21. Press → for the next slide, R to replay, Home for the first of all 27.</sub></p>
 <p align="center"><sub>Each clip is the kit running on a made-up deck, in its three demo themes. Click one to open that slide live and press R to replay it.</sub></p>
 
 <p align="center">
@@ -48,6 +64,12 @@ slide's point. Claude reads what each slide is saying and picks from this table:
 | one plain-spoken line ("so were the ferns") | a pixel mascot springs up and says it in a speech bubble |
 | a figure that moved | it counts from last year's value to this year's |
 | "17 in every 100 people" | a hundred small figures, and 17 light up one by one |
+| many things that fall into a few groups | the names arrive as one mixed crowd, then each flies to its group |
+| "8x faster" | two bars race at the real ratio, and the number lands in its place |
+| "24% more" | a bar for before, then exactly 24% more grows on its end |
+| one journey across several slides | a dot carries on along the same line from slide to slide |
+| a choice along a scale | a dot you drag; the matching card lights up and stays lit |
+| a mood: a cover, a chapter, one big line | a moving background drawn in code |
 
 Each of these is a class or an attribute on plain HTML (`class="count" data-to="1240"`, `<path class="draw" data-dot>`),
 so the slides stay yours: your layout, your words, your pictures.
@@ -80,11 +102,12 @@ so the slides stay yours: your layout, your words, your pictures.
 New in 1.3.0. A scene acts the point out for a few seconds, then leaves the finished slide. Pressing next skips it, going
 back doesn't replay it, and anyone with reduced motion gets the finished slide straight away.
 
-The six clips at the top of this page are scenes.
+The first six clips at the top of this page are scenes, and so are the crowd of names, the race and the travelling dot below them
+(new in 1.7.0).
 
 ## ✨ More effects, moving
 
-Eighteen more, on top of the sixteen above. Click one to open a slide that uses it, live.
+Eighteen more, on top of the twenty-two above. Click one to open a slide that uses it, live.
 
 ### Hover and click
 
@@ -126,7 +149,7 @@ Eighteen more, on top of the sixteen above. Click one to open a slide that uses 
 </tr>
 <tr>
 <td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#11"><img src="docs/readme/marquee.gif" width="100%" alt="Two rows of rounded labels scroll past each other in opposite directions."/></a><br/><sub><b>Ribbons scroll</b>: in opposite directions</sub></td>
-<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#21"><img src="docs/readme/stack.gif" width="100%" alt="The word thanks repeats in a tall scrolling column in handwritten type, with hearts floating up behind it."/></a><br/><sub><b>A word column scrolls</b>: for the last slide</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#27"><img src="docs/readme/stack.gif" width="100%" alt="The word thanks repeats in a tall scrolling column in handwritten type, with hearts floating up behind it."/></a><br/><sub><b>A word column scrolls</b>: for the last slide</sub></td>
 <td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#13"><img src="docs/readme/moods.gif" width="100%" alt="Three pixel calendars with faces spring up: happy, hmm and wow."/></a><br/><sub><b>A mascot with moods</b>: happy, hmm and wow</sub></td>
 </tr>
 </table>
@@ -192,6 +215,7 @@ slide. It plays every scene, skips it, replays it, and fails if one doesn't end 
 reduced motion on and fails if any element is hidden or any number short of its final value.
 `film.py` saves a strip of frames per slide, because a passing check doesn't prove a slide looks right, and `compare.py`
 names every slide that differs from your last good build, because editing one slide can quietly break another.
+`motion_diff.py` names every slide that moves less than it used to, so a redesign can't quietly lose an animation.
 
 ## ⚠️ Limitations
 
@@ -212,8 +236,8 @@ names every slide that differs from your last good build, because editing one sl
 | | Needed for | Without it |
 |---|---|---|
 | Python 3 | `deck.py new`, `catalogue`, `bundle` | Copy `kit/` and `shell.html` by hand |
-| [Playwright](https://playwright.dev/python/) + Chromium | `check_deck.py`, `film.py`, `compare.py` | The deck works; you just can't run the checks |
-| Pillow | `film.py` frame strips, `compare.py` | Watch the deck yourself instead |
+| [Playwright](https://playwright.dev/python/) + Chromium | `check_deck.py`, `film.py`, `compare.py`, `motion_diff.py`, `thumbs.py` | The deck works; you just can't run the checks |
+| Pillow | `film.py` frame strips, `compare.py`, `thumbs.py` | Watch the deck yourself instead |
 
 ## 🔗 Related
 
@@ -227,6 +251,9 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 ## 📜 Version history
 
+- **1.7.0** (Dec 2026): three more scenes (a crowd of real names that sorts itself, a race, one dot that travels from slide to slide), a dot
+  you can drag along a scale, a "24% more" bar, a progress bar you can drag with a picture of each slide, and fifteen moving backgrounds
+  drawn in code. New tools: `motion_diff.py` (did a redesign lose any motion?) and `thumbs.py`. Decks already built don't change.
 - **1.6.0** (Dec 2026): two new themes, `scrapbook` (now the default) and `quest`, with their own fonts, tab icons, and a heart
   or star riding the progress bar. The soft themes (`scrapbook`, `quest`, `cream`) swap the corporate-deck pieces for their
   own: rounded tags instead of spaced capitals, dot paper or stars instead of a grid, solid instead of outlined numbers.

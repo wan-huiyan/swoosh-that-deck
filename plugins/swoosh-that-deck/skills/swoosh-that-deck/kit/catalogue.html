@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/motion.css">
+<link rel="stylesheet" href="kit/tricks.css">
 <style>
 /* The motion catalogue: every motion in the kit working on a made-up deck, each slide's label (top right) names
    the motions on it. Watch it and copy markup from it; don't use it as a template for a real deck. */
@@ -331,7 +332,63 @@
   <p class="ask a" data-a="up" style="--d:1.4s;margin-top:22px;max-width:1300px"><b>Ask:</b> could Saturday deliveries move to the morning run?</p>
 </section>
 
-<!-- 21 · THANKS — iris wipe; endless column of outlined words scrolls up; sign-off letters rise -->
+<!-- 21 · SORT — every plant arrives in one mixed crowd, then flies to its own group (tricks.js) -->
+<section class="slide t-light" data-section="Mixed crowd sorts itself">
+  <p class="eyebrow acc a" data-a="up">Everything we sell</p>
+  <h2 class="h-m kt" style="--d:.15s;margin-top:26px">Thirty plants, four kinds of <em>care</em></h2>
+  <div data-sort style="margin-top:70px;min-height:480px">
+    <div><b data-label class="a" data-a="mask" style="--d:.4s">Water weekly</b><div class="sort-items" data-stagger=".6,0.04"><span class="a" data-a="pop">Monstera</span><span class="a" data-a="pop">Pothos</span><span class="a" data-a="pop">Peace lily</span><span class="a" data-a="pop">Philodendron</span><span class="a" data-a="pop">Begonia</span><span class="a" data-a="pop">Pilea</span><span class="a" data-a="pop">Ivy</span><span class="a" data-a="pop">Dracaena</span></div></div>
+    <div><b data-label class="a" data-a="mask" style="--d:.5s">Mist daily</b><div class="sort-items" data-stagger=".8,0.04"><span class="a" data-a="pop">Boston fern</span><span class="a" data-a="pop">Maidenhair</span><span class="a" data-a="pop">Calathea</span><span class="a" data-a="pop">Orchid</span><span class="a" data-a="pop">Air plant</span><span class="a" data-a="pop">Fittonia</span><span class="a" data-a="pop">Moss</span></div></div>
+    <div><b data-label class="a" data-a="mask" style="--d:.6s">Once a month</b><div class="sort-items" data-stagger="1,0.04"><span class="a" data-a="pop">Cactus</span><span class="a" data-a="pop">Aloe</span><span class="a" data-a="pop">Jade</span><span class="a" data-a="pop">Echeveria</span><span class="a" data-a="pop">Snake plant</span><span class="a" data-a="pop">Haworthia</span><span class="a" data-a="pop">Agave</span><span class="a" data-a="pop">ZZ plant</span></div></div>
+    <div><b data-label class="a" data-a="mask" style="--d:.7s">Outdoors only</b><div class="sort-items" data-stagger="1.2,0.04"><span class="a" data-a="pop">Lavender</span><span class="a" data-a="pop">Rosemary</span><span class="a" data-a="pop">Olive tree</span><span class="a" data-a="pop">Fig</span><span class="a" data-a="pop">Hydrangea</span><span class="a" data-a="pop">Thyme</span><span class="a" data-a="pop">Jasmine</span></div></div>
+  </div>
+</section>
+
+<!-- 22 · RACE — both start together; one is done eight times sooner, then the number lands in the slide (tricks.js) -->
+<section class="slide t-dark" data-section="A race">
+  <div class="race" data-times="8" data-pre="Up to" data-post="faster than writing them by hand" data-fast="Label printer" data-slow="By hand"></div>
+  <p class="eyebrow acc a" data-a="up">Saturday mornings</p>
+  <h2 class="h-m kt" style="--d:.15s;margin-top:26px">The label printer bought us an <em>hour</em></h2>
+  <div class="stat a" data-a="up" style="--d:.6s;margin-top:110px"><div class="lbl">Up to</div><div class="n"><span class="count" data-to="8" data-suf="x">8x</span></div><div class="u">faster than writing them by hand. Made-up demo figure.</div></div>
+</section>
+
+<!-- 23 · JOURNEY 1 of 2 — the dot arrives from the stop before; on the next slide it carries on from here (tricks.js) -->
+<section class="slide t-light" data-section="One dot, slide to slide">
+  <svg class="journey" viewBox="0 0 1920 1080" data-stops="12 34 58 80" data-at="2"><path d="M0 830 C 320 826, 620 800, 920 700 S 1500 470, 1920 430"/></svg>
+  <h2 class="h-l kt words" style="--d:.1s;max-width:1300px">What makes someone <em>stop</em> at the window?</h2>
+  <div class="a" data-a="up" data-late style="--d:.05s;position:absolute;left:660px;top:830px"><p class="lead"><b>They look</b><br>Window displays, by week</p></div>
+</section>
+
+<!-- 24 · JOURNEY 2 of 2 — same path, next stop -->
+<section class="slide t-light" data-section="One dot, slide to slide">
+  <svg class="journey" viewBox="0 0 1920 1080" data-stops="12 34 58 80" data-at="3"><path d="M0 830 C 320 826, 620 800, 920 700 S 1500 470, 1920 430"/></svg>
+  <h2 class="h-l kt words" style="--d:.1s;max-width:1300px">And what makes them come <em>in?</em></h2>
+  <div class="a" data-a="up" data-late style="--d:.05s;position:absolute;left:1120px;top:710px"><p class="lead"><b>They walk in</b><br>Door counter, by hour</p></div>
+</section>
+
+<!-- 25 · PICK — drag the dot along the scale and the matching card lights up and stays lit (tricks.js) -->
+<section class="slide t-white" data-section="A dot you can drag">
+  <p class="eyebrow acc a" data-a="up">Ways to buy</p>
+  <h2 class="h-m kt" style="--d:.15s;margin-top:26px">How long do you want us <em>around</em>?</h2>
+  <div class="pick" data-from="One visit" data-to="All year" style="margin-top:110px"><div class="pick-row" data-stagger=".5,0.12">
+    <div class="card a" data-a="up"><h3>One plant</h3><p class="body" style="margin-top:14px">Choose it, take it home.</p></div>
+    <div class="card a" data-a="up"><h3>Starter box</h3><p class="body" style="margin-top:14px">Three plants and a call after two weeks.</p></div>
+    <div class="card a" data-a="up"><h3>Season pass</h3><p class="body" style="margin-top:14px">A new plant every month until autumn.</p></div>
+    <div class="card a" data-a="up"><h3>Plant care</h3><p class="body" style="margin-top:14px">We come round and look after them.</p></div>
+  </div></div>
+</section>
+
+<!-- 26 · FILM + PLUS — a moving background drawn in code (films.js); a bar for before, then exactly 24% more -->
+<section class="slide t-dark" data-section="Film drawn in code · plus bar">
+  <canvas data-film="streams" style="opacity:.45" aria-hidden="true"></canvas>
+  <div class="z">
+    <p class="eyebrow acc a" data-a="up">After the workshops</p>
+    <h2 class="h-m kt" style="--d:.15s;margin-top:26px">Baskets got <em>bigger</em></h2>
+    <div class="stat a" data-a="up" style="--d:.6s;margin-top:120px;width:760px"><div class="n"><span class="count" data-to="24" data-pre="+" data-suf="%">+24%</span></div><i class="plus" style="--by:24;--d:.6s;margin:26px 0"></i><div class="u">average basket, spring against winter. Made-up demo figure.</div></div>
+  </div>
+</section>
+
+<!-- 27 · THANKS — iris wipe; endless column of outlined words scrolls up; sign-off letters rise -->
 <section class="slide t-hero" data-section="Iris wipe · word stack" data-wipe>
   <div class="mesh"><i></i><i></i><i></i><i></i></div><div class="grain"></div>
   <div class="ostack z"><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span></div>
@@ -351,5 +408,7 @@
 </div></div>
 <div class="nav"><button id="bmode" aria-label="Switch light or dark">◐</button><button id="bprev" aria-label="Previous">←</button><button id="bnext" aria-label="Next">→</button></div>
 <script src="kit/motion.js"></script>
+<script src="kit/tricks.js"></script>
+<script src="kit/films.js"></script>
 </body>
 </html>

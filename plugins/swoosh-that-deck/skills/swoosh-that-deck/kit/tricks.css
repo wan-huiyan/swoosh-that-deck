@@ -1,0 +1,60 @@
+/* tricks.css: the look of tricks.js and films.js. Colours come from the slide (currentColor) and the theme's --accent. */
+/* a film behind the slide: <canvas data-film="flow"></canvas> first in the section; put the content in a .z */
+canvas[data-film]{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* sort */
+[data-sort]{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:48px}
+[data-sort]>*{border-top:1.5px solid color-mix(in srgb,currentColor 45%,transparent);padding-top:18px;min-width:0}
+[data-sort] [data-label]{display:block;font-size:26px;font-weight:600;margin:0 0 24px}
+.sort-items{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.sort-items>span{font-size:22px;line-height:1.2;padding:10px 18px;border-radius:99px;border:1.5px solid color-mix(in srgb,currentColor 35%,transparent);white-space:nowrap}
+/* race */
+.race{position:absolute;inset:0;z-index:20;display:none}
+.r-bg{position:absolute;inset:0}
+.race p{position:absolute;left:140px;margin:0;white-space:nowrap;font-size:44px}
+.race .r-pre{top:150px}.race .r-post{top:560px}
+.race .r-n{top:200px;font-size:330px;line-height:1;letter-spacing:-.05em;font-weight:var(--display-weight,800);color:var(--accent);transform-origin:0 0;font-variant-numeric:tabular-nums}
+.r-lane{position:absolute;left:140px;right:140px;top:690px}.r-lane.r-slow{top:840px}
+.r-lane span{display:block;font-size:30px;margin-bottom:14px}
+.r-lane i{display:block;height:50px;background:color-mix(in srgb,currentColor 13%,transparent)}
+.r-lane b{display:block;height:100%;background:currentColor;transform:scaleX(var(--p,0));transform-origin:0 50%}
+.r-slow b{opacity:.5}
+@media screen{.scene-on>.race{display:block}}
+/* journey */
+.journey{pointer-events:none;position:absolute;inset:0;width:1920px;height:1080px;fill:none;overflow:visible}
+.journey .j-line,.journey .j-on{stroke:currentColor;stroke-width:2.5;stroke-linecap:round}.journey .j-line{opacity:.32}
+.j-past{fill:currentColor;r:7px}.j-next{stroke:currentColor;stroke-width:1.5;opacity:.6;r:6px}
+.j-dot{fill:var(--accent);r:15px}.j-ring{stroke:var(--accent);stroke-width:2;opacity:0;r:16px;transform-box:fill-box;transform-origin:center}
+.arrived .j-ring{animation:jring 1.1s ease-out}@keyframes jring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(5)}}
+/* pick */
+.pick-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:28px}
+.pick .pick-row>*{transition-property:opacity,transform,outline-color;outline:3px solid transparent;outline-offset:-3px}
+.pick .pick-row>.picked{outline-color:var(--accent)}
+.pick.held .pick-row>*{transition:opacity .35s linear,outline-color .25s linear}.pick.held .pick-row>*:not(.picked){opacity:.4}
+.pick-rail{margin-top:54px}.p-ends{display:flex;justify-content:space-between;font-size:24px;margin-bottom:24px}
+.p-line{position:relative;height:2px;background:color-mix(in srgb,currentColor 45%,transparent)}
+.p-node{position:absolute;top:-5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:currentColor;opacity:.45;transition:opacity .25s,scale .25s}.p-node.picked{opacity:1;scale:1.3}
+.p-dot{position:absolute;left:-14px;top:-13px;width:28px;height:28px;border-radius:50%;background:var(--accent);transition:translate .45s var(--ease)}
+.dragging .p-dot{transition:none}
+.p-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--accent);opacity:0}
+.hint .p-dot::after{animation:pickme 1.5s ease-out 3}@keyframes pickme{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(2.4)}}
+.p-grab{position:absolute;left:-30px;right:-30px;top:-34px;height:68px;cursor:grab;touch-action:none;z-index:2}.dragging .p-grab{cursor:grabbing}
+.p-grab:focus-visible,#prog .p-hit:focus-visible{outline:2px solid currentColor;outline-offset:-12px}
+/* plus: 100 parts, then --by more */
+.plus{display:flex;gap:3px;height:22px}
+.plus::before,.plus::after{content:"";transform:scaleX(0);transform-origin:0 50%}
+.plus::before{flex:100 0 0;background:color-mix(in srgb,currentColor 40%,transparent);transition:transform .8s var(--ease) var(--d,.4s)}
+.plus::after{flex:var(--by,10) 0 0;background:currentColor;transition:transform 1.4s cubic-bezier(.165,.84,.44,1) calc(var(--d,.4s) + .7s)}
+.in .plus::before,.in .plus::after{transform:none}
+.slide.noanim .plus::before,.slide.noanim .plus::after{transition:none!important}          /* so R replays it */
+/* the progress bar you can drag; the ← → buttons stand in a column so they never cover its end */
+.nav{flex-direction:column}
+#prog .p-hit{position:absolute;left:-22px;right:-22px;top:-22px;height:46px;pointer-events:auto;cursor:grab;touch-action:none;z-index:3}#prog.drag .p-hit{cursor:grabbing}
+#prog .p-tick{position:absolute;left:0;top:-6px;width:2px;height:14px;margin-left:-1px;background:currentColor;opacity:0;pointer-events:none}#prog.hot:not(.drag) .p-tick{opacity:.9}
+#prog .p-peek{position:absolute;left:0;bottom:36px;width:432px;margin-left:-216px;box-sizing:border-box;background:#141414;color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:0 24px 60px rgba(0,0,0,.5);pointer-events:none;opacity:0;visibility:hidden;translate:0 10px;transition:opacity .18s,translate .24s var(--ease),visibility 0s .18s}
+#prog.hot .p-peek{opacity:1;visibility:visible;translate:0 0;transition:opacity .18s,translate .24s var(--ease)}
+#prog .p-peek>i{display:block;position:relative;width:430px;height:241px;overflow:hidden}
+#prog .p-peek img{position:absolute!important;left:0!important;top:0!important;bottom:auto!important;width:2580px!important;height:auto!important;max-width:none;opacity:1!important}
+#prog .p-peek p{margin:0;padding:11px 16px 13px;display:flex;gap:14px;align-items:baseline;font-size:18px;line-height:1.25}
+#prog .p-peek b{flex:none;font-variant-numeric:tabular-nums}#prog .p-peek span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (prefers-reduced-motion:reduce){.plus::before,.plus::after,.p-dot,.p-node,.pick .pick-row>*,#prog .p-peek{transition:none!important}.hint .p-dot::after,.arrived .j-ring{animation:none}}
+@media print{#prog .p-hit,#prog .p-peek,#prog .p-tick,.p-grab{display:none}.plus::before,.plus::after{transform:none!important;transition:none!important}}
