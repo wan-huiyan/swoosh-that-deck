@@ -17,7 +17,7 @@ fail() { printf 'FAIL  %s\n' "$1"; FAILED=$((FAILED + 1)); [ -n "${2:-}" ] && pr
 check() { local name=$1; shift; local out; out=$("$@" 2>&1); local rc=$?
   if [ $rc -eq 0 ]; then pass "$name"; else fail "$name" "exit $rc: $(printf '%s\n' "$out" | tail -8)"; fi; }
 
-check "node --check kit/motion.js" node --check $S/kit/motion.js
+for f in motion tricks films; do check "node --check kit/$f.js" node --check $S/kit/$f.js; done
 check "every Python tool compiles" "$PY" -c 'import sys; [compile(open(f).read(), f, "exec") for f in sys.argv[1:]]' $S/tools/*.py
 
 versions() { "$PY" - <<'PY'

@@ -704,6 +704,69 @@ body:hover .nav{opacity:.85}
 
 </style>
 <style>
+/* tricks.css: the look of tricks.js and films.js. Colours come from the slide (currentColor) and the theme's --accent. */
+/* a film behind the slide: <canvas data-film="flow"></canvas> first in the section; put the content in a .z */
+canvas[data-film]{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* sort */
+[data-sort]{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:48px}
+[data-sort]>*{border-top:1.5px solid color-mix(in srgb,currentColor 45%,transparent);padding-top:18px;min-width:0}
+[data-sort] [data-label]{display:block;font-size:26px;font-weight:600;margin:0 0 24px}
+.sort-items{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.sort-items>span{font-size:22px;line-height:1.2;padding:10px 18px;border-radius:99px;border:1.5px solid color-mix(in srgb,currentColor 35%,transparent);white-space:nowrap}
+/* race */
+.race{position:absolute;inset:0;z-index:20;display:none}
+.r-bg{position:absolute;inset:0}
+.race p{position:absolute;left:140px;margin:0;white-space:nowrap;font-size:44px}
+.race .r-pre{top:150px}.race .r-post{top:560px}
+.race .r-n{top:200px;font-size:330px;line-height:1;letter-spacing:-.05em;font-weight:var(--display-weight,800);color:var(--accent);transform-origin:0 0;font-variant-numeric:tabular-nums}
+.r-lane{position:absolute;left:140px;right:140px;top:690px}.r-lane.r-slow{top:840px}
+.r-lane span{display:block;font-size:30px;margin-bottom:14px}
+.r-lane i{display:block;height:50px;background:color-mix(in srgb,currentColor 13%,transparent)}
+.r-lane b{display:block;height:100%;background:currentColor;transform:scaleX(var(--p,0));transform-origin:0 50%}
+.r-slow b{opacity:.5}
+@media screen{.scene-on>.race{display:block}}
+/* journey */
+.journey{pointer-events:none;position:absolute;inset:0;width:1920px;height:1080px;fill:none;overflow:visible}
+.journey .j-line,.journey .j-on{stroke:currentColor;stroke-width:2.5;stroke-linecap:round}.journey .j-line{opacity:.32}
+.j-past{fill:currentColor;r:7px}.j-next{stroke:currentColor;stroke-width:1.5;opacity:.6;r:6px}
+.j-dot{fill:var(--accent);r:15px}.j-ring{stroke:var(--accent);stroke-width:2;opacity:0;r:16px;transform-box:fill-box;transform-origin:center}
+.arrived .j-ring{animation:jring 1.1s ease-out}@keyframes jring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(5)}}
+/* pick */
+.pick-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:28px}
+.pick .pick-row>*{transition-property:opacity,transform,outline-color;outline:3px solid transparent;outline-offset:-3px}
+.pick .pick-row>.picked{outline-color:var(--accent)}
+.pick.held .pick-row>*{transition:opacity .35s linear,outline-color .25s linear}.pick.held .pick-row>*:not(.picked){opacity:.4}
+.pick-rail{margin-top:54px}.p-ends{display:flex;justify-content:space-between;font-size:24px;margin-bottom:24px}
+.p-line{position:relative;height:2px;background:color-mix(in srgb,currentColor 45%,transparent)}
+.p-node{position:absolute;top:-5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:currentColor;opacity:.45;transition:opacity .25s,scale .25s}.p-node.picked{opacity:1;scale:1.3}
+.p-dot{position:absolute;left:-14px;top:-13px;width:28px;height:28px;border-radius:50%;background:var(--accent);transition:translate .45s var(--ease)}
+.dragging .p-dot{transition:none}
+.p-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--accent);opacity:0}
+.hint .p-dot::after{animation:pickme 1.5s ease-out 3}@keyframes pickme{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(2.4)}}
+.p-grab{position:absolute;left:-30px;right:-30px;top:-34px;height:68px;cursor:grab;touch-action:none;z-index:2}.dragging .p-grab{cursor:grabbing}
+.p-grab:focus-visible,#prog .p-hit:focus-visible{outline:2px solid currentColor;outline-offset:-12px}
+/* plus: 100 parts, then --by more */
+.plus{display:flex;gap:3px;height:22px}
+.plus::before,.plus::after{content:"";transform:scaleX(0);transform-origin:0 50%}
+.plus::before{flex:100 0 0;background:color-mix(in srgb,currentColor 40%,transparent);transition:transform .8s var(--ease) var(--d,.4s)}
+.plus::after{flex:var(--by,10) 0 0;background:currentColor;transition:transform 1.4s cubic-bezier(.165,.84,.44,1) calc(var(--d,.4s) + .7s)}
+.in .plus::before,.in .plus::after{transform:none}
+.slide.noanim .plus::before,.slide.noanim .plus::after{transition:none!important}          /* so R replays it */
+/* the progress bar you can drag; the ← → buttons stand in a column so they never cover its end */
+.nav{flex-direction:column}
+#prog .p-hit{position:absolute;left:-22px;right:-22px;top:-22px;height:46px;pointer-events:auto;cursor:grab;touch-action:none;z-index:3}#prog.drag .p-hit{cursor:grabbing}
+#prog .p-tick{position:absolute;left:0;top:-6px;width:2px;height:14px;margin-left:-1px;background:currentColor;opacity:0;pointer-events:none}#prog.hot:not(.drag) .p-tick{opacity:.9}
+#prog .p-peek{position:absolute;left:0;bottom:36px;width:432px;margin-left:-216px;box-sizing:border-box;background:#141414;color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:0 24px 60px rgba(0,0,0,.5);pointer-events:none;opacity:0;visibility:hidden;translate:0 10px;transition:opacity .18s,translate .24s var(--ease),visibility 0s .18s}
+#prog.hot .p-peek{opacity:1;visibility:visible;translate:0 0;transition:opacity .18s,translate .24s var(--ease)}
+#prog .p-peek>i{display:block;position:relative;width:430px;height:241px;overflow:hidden}
+#prog .p-peek img{position:absolute!important;left:0!important;top:0!important;bottom:auto!important;width:2580px!important;height:auto!important;max-width:none;opacity:1!important}
+#prog .p-peek p{margin:0;padding:11px 16px 13px;display:flex;gap:14px;align-items:baseline;font-size:18px;line-height:1.25}
+#prog .p-peek b{flex:none;font-variant-numeric:tabular-nums}#prog .p-peek span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (prefers-reduced-motion:reduce){.plus::before,.plus::after,.p-dot,.p-node,.pick .pick-row>*,#prog .p-peek{transition:none!important}.hint .p-dot::after,.arrived .j-ring{animation:none}}
+@media print{#prog .p-hit,#prog .p-peek,#prog .p-tick,.p-grab{display:none}.plus::before,.plus::after{transform:none!important;transition:none!important}}
+
+</style>
+<style>
 /* The motion catalogue: every motion in the kit working on a made-up deck, each slide's label (top right) names
    the motions on it. Watch it and copy markup from it; don't use it as a template for a real deck. */
 .cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:absolute;left:140px;right:140px;bottom:150px}
@@ -1027,7 +1090,63 @@ body:hover .nav{opacity:.85}
   <p class="ask a" data-a="up" style="--d:1.4s;margin-top:22px;max-width:1300px"><b>Ask:</b> could Saturday deliveries move to the morning run?</p>
 </section>
 
-<!-- 21 · THANKS — iris wipe; endless column of outlined words scrolls up; sign-off letters rise -->
+<!-- 21 · SORT — every plant arrives in one mixed crowd, then flies to its own group (tricks.js) -->
+<section class="slide t-light" data-section="Mixed crowd sorts itself">
+  <p class="eyebrow acc a" data-a="up">Everything we sell</p>
+  <h2 class="h-m kt" style="--d:.15s;margin-top:26px">Thirty plants, four kinds of <em>care</em></h2>
+  <div data-sort style="margin-top:70px;min-height:480px">
+    <div><b data-label class="a" data-a="mask" style="--d:.4s">Water weekly</b><div class="sort-items" data-stagger=".6,0.04"><span class="a" data-a="pop">Monstera</span><span class="a" data-a="pop">Pothos</span><span class="a" data-a="pop">Peace lily</span><span class="a" data-a="pop">Philodendron</span><span class="a" data-a="pop">Begonia</span><span class="a" data-a="pop">Pilea</span><span class="a" data-a="pop">Ivy</span><span class="a" data-a="pop">Dracaena</span></div></div>
+    <div><b data-label class="a" data-a="mask" style="--d:.5s">Mist daily</b><div class="sort-items" data-stagger=".8,0.04"><span class="a" data-a="pop">Boston fern</span><span class="a" data-a="pop">Maidenhair</span><span class="a" data-a="pop">Calathea</span><span class="a" data-a="pop">Orchid</span><span class="a" data-a="pop">Air plant</span><span class="a" data-a="pop">Fittonia</span><span class="a" data-a="pop">Moss</span></div></div>
+    <div><b data-label class="a" data-a="mask" style="--d:.6s">Once a month</b><div class="sort-items" data-stagger="1,0.04"><span class="a" data-a="pop">Cactus</span><span class="a" data-a="pop">Aloe</span><span class="a" data-a="pop">Jade</span><span class="a" data-a="pop">Echeveria</span><span class="a" data-a="pop">Snake plant</span><span class="a" data-a="pop">Haworthia</span><span class="a" data-a="pop">Agave</span><span class="a" data-a="pop">ZZ plant</span></div></div>
+    <div><b data-label class="a" data-a="mask" style="--d:.7s">Outdoors only</b><div class="sort-items" data-stagger="1.2,0.04"><span class="a" data-a="pop">Lavender</span><span class="a" data-a="pop">Rosemary</span><span class="a" data-a="pop">Olive tree</span><span class="a" data-a="pop">Fig</span><span class="a" data-a="pop">Hydrangea</span><span class="a" data-a="pop">Thyme</span><span class="a" data-a="pop">Jasmine</span></div></div>
+  </div>
+</section>
+
+<!-- 22 · RACE — both start together; one is done eight times sooner, then the number lands in the slide (tricks.js) -->
+<section class="slide t-dark" data-section="A race">
+  <div class="race" data-times="8" data-pre="Up to" data-post="faster than writing them by hand" data-fast="Label printer" data-slow="By hand"></div>
+  <p class="eyebrow acc a" data-a="up">Saturday mornings</p>
+  <h2 class="h-m kt" style="--d:.15s;margin-top:26px">The label printer bought us an <em>hour</em></h2>
+  <div class="stat a" data-a="up" style="--d:.6s;margin-top:110px"><div class="lbl">Up to</div><div class="n"><span class="count" data-to="8" data-suf="x">8x</span></div><div class="u">faster than writing them by hand. Made-up demo figure.</div></div>
+</section>
+
+<!-- 23 · JOURNEY 1 of 2 — the dot arrives from the stop before; on the next slide it carries on from here (tricks.js) -->
+<section class="slide t-light" data-section="One dot, slide to slide">
+  <svg class="journey" viewBox="0 0 1920 1080" data-stops="12 34 58 80" data-at="2"><path d="M0 830 C 320 826, 620 800, 920 700 S 1500 470, 1920 430"/></svg>
+  <h2 class="h-l kt words" style="--d:.1s;max-width:1300px">What makes someone <em>stop</em> at the window?</h2>
+  <div class="a" data-a="up" data-late style="--d:.05s;position:absolute;left:660px;top:830px"><p class="lead"><b>They look</b><br>Window displays, by week</p></div>
+</section>
+
+<!-- 24 · JOURNEY 2 of 2 — same path, next stop -->
+<section class="slide t-light" data-section="One dot, slide to slide">
+  <svg class="journey" viewBox="0 0 1920 1080" data-stops="12 34 58 80" data-at="3"><path d="M0 830 C 320 826, 620 800, 920 700 S 1500 470, 1920 430"/></svg>
+  <h2 class="h-l kt words" style="--d:.1s;max-width:1300px">And what makes them come <em>in?</em></h2>
+  <div class="a" data-a="up" data-late style="--d:.05s;position:absolute;left:1120px;top:710px"><p class="lead"><b>They walk in</b><br>Door counter, by hour</p></div>
+</section>
+
+<!-- 25 · PICK — drag the dot along the scale and the matching card lights up and stays lit (tricks.js) -->
+<section class="slide t-white" data-section="A dot you can drag">
+  <p class="eyebrow acc a" data-a="up">Ways to buy</p>
+  <h2 class="h-m kt" style="--d:.15s;margin-top:26px">How long do you want us <em>around</em>?</h2>
+  <div class="pick" data-from="One visit" data-to="All year" style="margin-top:110px"><div class="pick-row" data-stagger=".5,0.12">
+    <div class="card a" data-a="up"><h3>One plant</h3><p class="body" style="margin-top:14px">Choose it, take it home.</p></div>
+    <div class="card a" data-a="up"><h3>Starter box</h3><p class="body" style="margin-top:14px">Three plants and a call after two weeks.</p></div>
+    <div class="card a" data-a="up"><h3>Season pass</h3><p class="body" style="margin-top:14px">A new plant every month until autumn.</p></div>
+    <div class="card a" data-a="up"><h3>Plant care</h3><p class="body" style="margin-top:14px">We come round and look after them.</p></div>
+  </div></div>
+</section>
+
+<!-- 26 · FILM + PLUS — a moving background drawn in code (films.js); a bar for before, then exactly 24% more -->
+<section class="slide t-dark" data-section="Film drawn in code · plus bar">
+  <canvas data-film="streams" style="opacity:.45" aria-hidden="true"></canvas>
+  <div class="z">
+    <p class="eyebrow acc a" data-a="up">After the workshops</p>
+    <h2 class="h-m kt" style="--d:.15s;margin-top:26px">Baskets got <em>bigger</em></h2>
+    <div class="stat a" data-a="up" style="--d:.6s;margin-top:120px;width:760px"><div class="n"><span class="count" data-to="24" data-pre="+" data-suf="%">+24%</span></div><i class="plus" style="--by:24;--d:.6s;margin:26px 0"></i><div class="u">average basket, spring against winter. Made-up demo figure.</div></div>
+  </div>
+</section>
+
+<!-- 27 · THANKS — iris wipe; endless column of outlined words scrolls up; sign-off letters rise -->
 <section class="slide t-hero" data-section="Iris wipe · word stack" data-wipe>
   <div class="mesh"><i></i><i></i><i></i><i></i></div><div class="grain"></div>
   <div class="ostack z"><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span></div>
@@ -1448,6 +1567,227 @@ let started = false; const boot = () => { if (!started) { started = true; go(sta
 // wait for the whole page, so scripts after this one can register their scenes before the first slide plays
 const dom = document.readyState === 'loading' ? new Promise(r => addEventListener('DOMContentLoaded', r)) : Promise.resolve();
 Promise.all([dom, document.fonts?.ready]).then(boot); dom.then(() => setTimeout(boot, 1500));
+})();
+
+</script>
+<script>
+/* tricks.js: seven more motions for the kit. Load it after motion.js, with tricks.css. Everything here is plain markup too:
+     [data-sort]    scene: a mixed crowd of real items flies into its groups
+     .race          scene: two bars start together, one finishes N times sooner, and the big number lands in the slide
+     .journey       scene: one dot carries on along the same line from slide to slide
+     .pick          a dot you can drag along a scale; the matching card lights up and stays lit
+     .plus          a bar for "before", then exactly N% more (CSS only)
+     #prog          the progress bar can be dragged, with a picture of each slide (pictures: tools/thumbs.py; off: data-noscrub)
+   Backgrounds that move are in films.js. Scenes play going forwards or on R; back, print and reduced motion show the finished slide. */
+(() => {
+  const D = window.__deck; if (!D || D.tricks) return; D.tricks = true;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, NS = 'http://www.w3.org/2000/svg';
+  const all = (q, e = document) => [...e.querySelectorAll(q)], clamp = x => Math.max(0, Math.min(1, x)), OUT = 'cubic-bezier(.16,1,.3,1)', INOUT = 'cubic-bezier(.7,0,.2,1)';
+  const lost = e => e.pointerType === 'mouse' && !e.buttons;          // the button came up outside the window: stop dragging
+  const inout = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const add = (p, tag, cls, html = '') => { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; e.setAttribute('aria-hidden', 'true'); p.append(e); return e; };
+  const each = (q, fn) => all(q).forEach(e => { try { fn(e); } catch (x) { console.error('tricks.js: ' + q + ' could not be set up', e, x); } });          // one bad slide does not stop the rest
+  const esc = t => { const e = document.createElement('i'); e.textContent = t || ''; return e.innerHTML; };
+
+  /* [data-sort]: each child is a group: one [data-label] and any number of .a items */
+  each('[data-sort]', el => D.scene(el.closest('.slide'), k => {
+    const [X, Y, W, H] = k.box(el), groups = [...el.children], items = []; let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    groups.forEach((g, c) => all('.a:not([data-label])', g).forEach((e, i) => items.push({ e, c, i, r: rnd() })));
+    items.sort((a, b) => a.r - b.r);
+    const n = items.length, cols = Math.max(3, Math.round(Math.sqrt(n * W / H / 2.2))), rows = Math.ceil(n / cols), step = Math.min(16, 800 / n), per = Math.min(180, 900 / groups.length);
+    items.forEach((o, j) => { o.t0 = 250 + j * step; o.go = 1850 + o.c * per + o.i * step; });
+    const T = Math.max(...items.map(o => o.go)) + 1100, at = (x, y, z) => `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${z.toFixed(3)})`;
+    items.forEach((o, j) => {
+      const [x, y, w, h] = k.box(o.e), cw = W / cols, ch = H / rows, z = Math.min(1.25, cw * .92 / w, ch * .86 / h);
+      const dx = X + cw * (j % cols + .5) + (rnd() - .5) * cw * .1 - x - w / 2, dy = Y + ch * (Math.floor(j / cols) + .5) + (rnd() - .5) * ch * .16 - y - h / 2;
+      k.an(o.e, [{ opacity: 0, transform: at(dx, dy + 30, z * .5), offset: 0 }, { opacity: 0, transform: at(dx, dy + 30, z * .5), offset: o.t0 / T, easing: OUT },
+        { opacity: 1, transform: at(dx, dy, z), offset: (o.t0 + 520) / T, easing: 'linear' }, { opacity: 1, transform: at(dx * .985, dy - 5, z), offset: o.go / T, easing: INOUT },
+        { opacity: 1, transform: 'none', offset: (o.go + 1000) / T }, { opacity: 1, transform: 'none', offset: 1 }], { duration: T, easing: 'linear' });
+    });
+    groups.forEach((g, c) => { all('[data-label]', g).forEach(e => k.an(e, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)', transform: 'none' }, { opacity: 1, clipPath: 'inset(0 0 0 0)', transform: 'none' }], { duration: 800, delay: 2100 + c * per }));
+      k.an(g, [{ borderColor: 'transparent' }, {}], { duration: 700, delay: 2100 + c * per }); });
+    k.at(T, k.end);
+  }));
+
+  /* .race: a direct child of the slide. The slide itself must state the number too; the scene lands on it (data-into, or the first .count) */
+  each('.race', el => { const s = el.closest('.slide'), d = el.dataset, times = Math.max(1.05, +d.times || 2), into = (d.into && s.querySelector(d.into)) || s.querySelector('.count'); el.setAttribute('aria-hidden', 'true');
+    if (!into) { console.warn('tricks.js: .race found no number to land on (data-into)'); return; }
+    el.innerHTML = `<div class="r-bg"></div><p class="r-pre">${esc(d.pre)}</p><p class="r-n">${esc((d.times || '2') + (d.suf ?? 'x'))}</p><p class="r-post">${esc(d.post)}</p><div class="r-lane"><span>${esc(d.fast)}</span><i><b></b></i></div><div class="r-lane r-slow"><span>${esc(d.slow)}</span><i><b></b></i></div>`;
+    const [bg, num] = ['.r-bg', '.r-n'].map(q => el.querySelector(q)), [fast, slow] = all('b', el);
+    for (let e = into; e && e !== s; e = e.parentElement) e.removeAttribute('data-late');          // it is on screen when the scene ends: it must not count up again
+    D.scene(s, k => { const T0 = 1200, RUN = +d.ms || 4400, END = T0 + RUN + 500, cs = getComputedStyle(s);
+      bg.style.backgroundColor = /^rgba\(.*, 0\)$/.test(cs.backgroundColor) ? '#000' : cs.backgroundColor; bg.style.backgroundImage = cs.backgroundImage;
+      all('.r-lane', el).forEach((e, i) => k.an(e, [{ opacity: 0, translate: '0 40px' }, { opacity: 1, translate: '0 0' }], { duration: 700, delay: 300 + i * 100 }));
+      k.style(fast, '--p', 0); k.style(slow, '--p', 0);
+      k.frame(ms => { const p = clamp((ms - T0) / RUN); slow.style.setProperty('--p', p); fast.style.setProperty('--p', clamp(p * times)); return p < 1; });
+      all('p', el).forEach((e, i) => k.an(e, [{ opacity: 0, translate: '0 60px' }, { opacity: 1, translate: '0 0' }], { duration: 800, delay: T0 + RUN / times + 60 + i * 90 }));
+      k.at(END, () => { k.entrance(); all('.count', s).forEach(c => (c === into || into.contains(c)) && c._done?.());
+        const a = k.box(num), z = k.box(into), sc = parseFloat(getComputedStyle(into).fontSize) / parseFloat(getComputedStyle(num).fontSize);
+        k.an(num, [{ transform: 'none' }, { transform: `translate(${z[0] - a[0]}px,${z[1] + z[3] / 2 - a[1] - a[3] * sc / 2}px) scale(${sc})` }], { duration: 950, easing: INOUT });
+        all('.r-pre,.r-post,.r-lane', el).forEach(e => k.an(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 350 })); k.an(bg, [{ opacity: 1 }, { opacity: 0 }], { duration: 800, easing: INOUT });
+        for (let e = into; e && e !== s; e = e.parentElement) if (e.classList.contains('a')) k.an(e, [{ opacity: 1, transform: 'none' }, { opacity: 1, transform: 'none' }], { duration: 10 });
+        k.an(into, [{ visibility: 'hidden' }, { visibility: 'hidden' }], { duration: 950, fill: 'forwards' }); });
+      k.at(END + 960, () => { k.an(into, [{ visibility: 'visible' }, { visibility: 'visible' }], { duration: 10 }); k.an(el, [{ opacity: 0 }, { opacity: 0 }], { duration: 10 }); });
+      k.at(END + 2700, k.end); }, { cover: true }); });
+
+  /* .journey: <svg class="journey" data-stops="15 35 55 75" data-at="2"><path d="…"/></svg>, the same path on every slide of the journey.
+     Stops are % of the line's length; the dot arrives from the stop before. On the way back the line draws itself again. */
+  each('svg.journey', svg => { const s = svg.closest('.slide'), p = svg.querySelector('path'), L = p.getTotalLength(), len = (svg.dataset.stops || '').trim().split(/[\s,]+/).map(x => L * x / 100), i = Math.max(1, Math.min(len.length, +svg.dataset.at || 1)) - 1, to = len[i], from = i ? len[i - 1] : 0;
+    if (!svg.dataset.stops) throw new Error('data-stops is missing'); if (+svg.dataset.at > len.length) console.warn('tricks.js: .journey has no stop ' + svg.dataset.at);
+    svg.setAttribute('aria-hidden', 'true'); const mk = (cls, l) => { const c = document.createElementNS(NS, 'circle'), q = p.getPointAtLength(l); c.setAttribute('class', cls); c.setAttribute('cx', q.x); c.setAttribute('cy', q.y); svg.append(c); return c; };
+    p.classList.add('j-line'); const on = p.cloneNode(); on.setAttribute('class', 'j-on'); p.after(on); len.forEach((l, j) => j !== i && mk(j < i ? 'j-past' : 'j-next', l));
+    const ring = mk('j-ring', to), dot = mk('j-dot', to), set = l => { const q = p.getPointAtLength(l); dot.setAttribute('cx', q.x); dot.setAttribute('cy', q.y); on.style.strokeDasharray = `${l} ${L}`; }; set(to);
+    D.scene(s, k => { const T0 = 750, RUN = 1250; set(from); k.an(dot, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 250 });
+      k.frame(ms => { const u = inout(clamp((ms - T0) / RUN)); set(from + (to - from) * u); return u < 1; });
+      k.at(T0 + RUN + 60, () => { set(to); svg.classList.add('arrived'); k.end(); }); });
+    D.onEnter(s, () => { svg.classList.remove('arrived'); set(to); if (RM || s.classList.contains('scene-on')) return; on.animate([{ strokeDasharray: `0 ${L}` }, { strokeDasharray: `${to} ${L}` }], { duration: 1500, delay: 350, easing: INOUT, fill: 'backwards' }); });
+    D.onLeave(s, () => { svg.classList.remove('arrived'); set(to); }); addEventListener('beforeprint', () => set(to)); });          // motion.js has just stopped the scene midway
+
+  /* .pick: <div class="pick" data-from="Short" data-to="Long"><div class="pick-row"> cards </div></div>. Mouse, finger, or Tab then the arrow keys */
+  each('.pick', el => { const s = el.closest('.slide'), row = el.querySelector('.pick-row'), cards = [...row.children], d = el.dataset;
+    const box = add(el, 'div', 'pick-rail a', `<div class="p-ends"><span>${esc(d.from)}</span><span>${esc(d.to)}</span></div><div class="p-line"></div>`), line = box.querySelector('.p-line'); box.dataset.a = 'fade'; box.style.setProperty('--d', '1.1s'); box.removeAttribute('aria-hidden');
+    const nodes = cards.map(() => add(line, 'span', 'p-node')), dot = add(line, 'i', 'p-dot'), grab = add(line, 'div', 'p-grab'); grab.removeAttribute('aria-hidden'); grab.tabIndex = 0;
+    for (const [a, v] of Object.entries({ role: 'slider', 'aria-label': `${d.from || ''} to ${d.to || ''}`, 'aria-valuemin': 1, 'aria-valuemax': cards.length, 'aria-valuenow': 1 })) grab.setAttribute(a, v);
+    const mid = c => { let x = c.offsetWidth / 2; for (let e = c; e && e !== el; e = e.offsetParent) x += e.offsetLeft; for (let e = line; e && e !== el; e = e.offsetParent) x -= e.offsetLeft; return x; };
+    const place = x => { dot.style.translate = `${x}px 0`; }, light = n => { cards.forEach((c, j) => c.classList.toggle('picked', j === n)); nodes.forEach((c, j) => c.classList.toggle('picked', j === n)); };
+    let held = -1, drag = false, hint = 0;
+    const hold = n => { held = n; el.classList.toggle('held', n >= 0); light(n); grab.setAttribute('aria-valuenow', Math.max(1, n + 1)); grab.setAttribute('aria-valuetext', n < 0 ? 'nothing chosen yet' : (cards[n].querySelector('h2,h3,h4,b') || cards[n]).textContent.trim()); };
+    const near = x => cards.reduce((b, c, j) => Math.abs(mid(c) - x) < Math.abs(mid(cards[b]) - x) ? j : b, 0), quiet = () => { clearTimeout(hint); box.classList.remove('hint'); };
+    const move = e => { const r = line.getBoundingClientRect(), x = clamp((e.clientX - r.left) / r.width) * line.offsetWidth; place(x); hold(near(x)); };
+    const drop = () => { if (!drag) return; drag = false; grab.blur(); box.classList.remove('dragging'); void dot.offsetWidth; place(mid(cards[held])); };          // blur: the arrow keys turn pages again
+    grab.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); quiet(); drag = true; box.classList.add('dragging'); try { grab.setPointerCapture(e.pointerId); } catch {} move(e); });
+    grab.addEventListener('pointermove', e => { if (drag) lost(e) ? drop() : move(e); }); addEventListener('blur', drop); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => grab.addEventListener(t, drop));
+    ['touchstart', 'touchmove', 'touchend'].forEach(t => grab.addEventListener(t, e => { e.stopPropagation(); if (e.cancelable) e.preventDefault(); }, { passive: false }));   // a drag here is not a swipe
+    grab.addEventListener('keydown', e => { const n = { ArrowRight: 1, ArrowUp: 1, PageUp: 1, ArrowLeft: -1, ArrowDown: -1, PageDown: -1, Home: -99, End: 99 }[e.key]; if (!n) return; e.preventDefault(); e.stopPropagation(); quiet(); hold(Math.max(0, Math.min(cards.length - 1, n === -99 || (held < 0 && n === 1) ? 0 : held < 0 ? cards.length - 1 : held + n))); place(mid(cards[held])); });
+    const reset = () => { quiet(); drag = false; grab.blur(); box.classList.remove('dragging'); hold(-1); nodes.forEach((e, j) => { e.style.left = `${mid(cards[j])}px`; }); place(0); };
+    D.onEnter(s, () => { reset(); if (!RM) hint = setTimeout(() => box.classList.add('hint'), 2600); }); D.onLeave(s, reset); reset(); });
+
+  /* the progress bar: drag the dot, or rest the mouse on it, to see which slide you would land on */
+  const prog = document.getElementById('prog'), fill = prog?.querySelector('.fill'), slides = all('.slide'), N = slides.length, COLS = 6;
+  if (!fill || N < 2 || 'noscrub' in prog.dataset) return;
+  const tick = add(prog, 'div', 'p-tick'), peek = add(prog, 'div', 'p-peek', '<p><b></b><span></span></p>'), hit = add(prog, 'div', 'p-hit'), sheet = document.getElementById('thumbs'), num = peek.querySelector('b'), name = peek.querySelector('span');
+  if (sheet) { const pic = document.createElement('i'); sheet.hidden = false; pic.append(sheet); peek.prepend(pic); }
+  const names = slides.map(s => { const h = all('h1,h2,.kt', s).find(e => !e.closest('.opener')), c = h && h.cloneNode(true); c?.querySelectorAll('br').forEach(b => b.replaceWith(' ')); c?.querySelectorAll('.count').forEach(e => { const d = e.dataset, v = +d.to; e.textContent = (d.pre || '') + ('sep' in d ? Math.round(v).toLocaleString('en-US') : v.toFixed(+(d.dec || 0))) + (d.suf || ''); }); return (s.dataset.peek || h?.getAttribute('aria-label') || c?.textContent || s.dataset.section || '').replace(/\s+/g, ' ').trim(); });
+  const aria = n => { hit.setAttribute('aria-valuenow', n + 1); hit.setAttribute('aria-valuetext', `Slide ${n + 1}: ${names[n]}`); };
+  hit.removeAttribute('aria-hidden'); hit.tabIndex = 0; for (const [a, v] of Object.entries({ role: 'slider', 'aria-label': 'Go to slide', 'aria-valuemin': 1, 'aria-valuemax': N })) hit.setAttribute(a, v);
+  slides.forEach((s, i) => D.onEnter(s, () => aria(i)));
+  let drag = false, at = -1, id = null; const frac = e => { const r = prog.getBoundingClientRect(); return clamp((e.clientX - r.left) / r.width); };
+  const show = f => { const n = Math.round(f * (N - 1)), w = prog.offsetWidth, x = drag ? f * w : n / (N - 1) * w, L = prog.offsetLeft;
+    if (n !== at) { at = n; if (sheet) sheet.style.transform = `translate(${-(n % COLS) * 430}px,${-Math.floor(n / COLS) * 241.667}px)`; num.textContent = n + 1; name.textContent = names[n]; }
+    tick.style.transform = `translateX(${n / (N - 1) * w}px)`; peek.style.transform = `translateX(${Math.max(240 - L, Math.min(1680 - L, x))}px)`; if (drag) fill.style.width = f * 100 + '%'; prog.classList.add('hot'); };
+  const hide = () => { prog.classList.remove('hot'); at = -1; };
+  const end = go => { if (!drag) return; const n = at; drag = false; hit.blur(); prog.classList.remove('drag'); fill.style.transition = ''; try { hit.releasePointerCapture(id); } catch {} if (go && n >= 0 && n !== D.cur()) D.go(n); else fill.style.width = D.cur() / (N - 1) * 100 + '%'; hide(); };
+  hit.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); drag = true; id = e.pointerId; try { hit.setPointerCapture(id); } catch {} prog.classList.add('drag'); fill.style.transition = 'none'; show(frac(e)); });
+  hit.addEventListener('pointermove', e => { if (drag && e.pointerId === id && lost(e)) end(false); else if (drag ? e.pointerId === id : e.pointerType === 'mouse') show(frac(e)); }); hit.addEventListener('lostpointercapture', () => end(false));
+  hit.addEventListener('pointerup', e => e.pointerId === id && end(true)); hit.addEventListener('pointercancel', () => end(false)); hit.addEventListener('pointerleave', () => drag || hide());
+  addEventListener('blur', () => { end(false); hide(); });
+  addEventListener('keydown', e => { if (!drag) return; e.stopImmediatePropagation(); e.preventDefault(); if (e.key === 'Escape') end(false); }, true);
+  addEventListener('wheel', e => { if (drag) { e.stopImmediatePropagation(); e.preventDefault(); } }, { capture: true, passive: false });
+  ['touchstart', 'touchmove', 'touchend'].forEach(t => hit.addEventListener(t, e => { e.stopPropagation(); if (e.cancelable) e.preventDefault(); }, { passive: false }));
+})();
+
+</script>
+<script>
+/* films.js: fifteen moving backgrounds, drawn live in code, so there is no video file to carry. Load after motion.js (styles: tricks.css).
+     <canvas data-film="flow" aria-hidden="true"></canvas>   first in the slide, content in a .z above it
+   Options: data-x / data-y (0 to 1, where the centre sits), data-r (size, some films), data-t0 (seconds in), data-still (the still frame's second).
+   Quieter: style="opacity:.5". White on dark slides, dark on light ones. Each film runs only while its slide shows; reduced motion and
+   print get one still frame. The randomness is seeded, so a film looks the same every time.
+   Films: strata, topo, synapse, roots, murmur, ripple, crowd, startrails, attractor, flow, cloud, windows, weave, streams, orbits */
+(function(){
+  if(!window.__deck)return;
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,TAU=Math.PI*2,S=Math.sin,C=Math.cos,A=Math.abs;
+  function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function gs(r){return Math.sqrt(-2*Math.log(1-r()))*C(TAU*r())}
+  var PP=new Uint8Array(512);(function(){var p=[],r=rng(11),i,j,t;for(i=0;i<256;i++)p[i]=i;for(i=255;i>0;i--){j=r()*(i+1)|0;t=p[i];p[i]=p[j];p[j]=t}for(i=0;i<512;i++)PP[i]=p[i&255]})();
+  function gd(h,x,y,z){h&=15;var u=h<8?x:y,v=h<4?y:(h===12||h===14?x:z);return((h&1)?-u:u)+((h&2)?-v:v)}
+  function N(x,y,z){var X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z);x-=X;y-=Y;z-=Z;X&=255;Y&=255;Z&=255;var u=x*x*x*(x*(x*6-15)+10),v=y*y*y*(y*(y*6-15)+10),w=z*z*z*(z*(z*6-15)+10),a=PP[X]+Y,aa=PP[a]+Z,ab=PP[a+1]+Z,b=PP[X+1]+Y,ba=PP[b]+Z,bb=PP[b+1]+Z;
+    function l(p,q,k){return p+k*(q-p)}
+    return l(l(l(gd(PP[aa],x,y,z),gd(PP[ba],x-1,y,z),u),l(gd(PP[ab],x,y-1,z),gd(PP[bb],x-1,y-1,z),u),v),l(l(gd(PP[aa+1],x,y,z-1),gd(PP[ba+1],x-1,y,z-1),u),l(gd(PP[ab+1],x,y-1,z-1),gd(PP[bb+1],x-1,y-1,z-1),u),v),w)}
+  function dot(g,x,y,r,a){if(a<=.004)return;g.globalAlpha=a>1?1:a;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
+  // soft round light, drawn once and stamped: far cheaper than a blur
+  var glow=(function(){var c=document.createElement('canvas');c.width=c.height=64;var q=c.getContext('2d'),d=q.createRadialGradient(32,32,0,32,32,32);d.addColorStop(0,'rgba(255,255,255,1)');d.addColorStop(.25,'rgba(255,255,255,.38)');d.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=d;q.fillRect(0,0,64,64);return c})();
+  function lamp(g,x,y,r,a){if(a<=.004)return;g.globalAlpha=a>1?1:a;g.drawImage(glow,x-r,y-r,r*2,r*2)}
+  var F={};
+  /* strata: layers of sediment settling */
+  F.strata=function(W,H){var L=34,n=120;return function(g,t){for(var i=0;i<L;i++){var k=i/(L-1),y0=H*(.16+k*.98),amp=(1-k)*70+26;g.beginPath();
+      for(var j=0;j<=n;j++){var x=j/n*W,u=j/n,y=y0+amp*(N(u*2.2+i*.045,i*.16,t*.035)*1.5+N(u*6+3,i*.3,t*.05)*.35);j?g.lineTo(x,y):g.moveTo(x,y)}
+      g.lineTo(W,H+90);g.lineTo(0,H+90);g.closePath();g.globalAlpha=1;g.globalCompositeOperation='destination-out';g.fill();g.globalCompositeOperation='source-over';
+      var b=.17+.42*Math.pow(.5+.5*S(i*.9-t*.32),4)+(i%6===0?.22:0);g.strokeStyle='#fff';g.lineWidth=i%6===0?1.7:1;g.globalAlpha=b;g.stroke();
+      var sx=((t*.028+i*.137)%1.3-.15)*W;for(var q=0;q<26;q++){var xx=sx-q*7,uu=xx/W;if(uu<0||uu>1||i%3)continue;dot(g,xx,y0+amp*(N(uu*2.2+i*.045,i*.16,t*.035)*1.5+N(uu*6+3,i*.3,t*.05)*.35),1.8,(1-q/26)*.8)}}}};
+  /* topo: contour lines drifting */
+  F.topo=function(W,H){var cs=16*W/1920,nx=Math.ceil(W/cs)+1,ny=Math.ceil(H/cs)+1,f=new Float32Array(nx*ny);return function(g,t){var i,j,k;for(j=0;j<ny;j++)for(i=0;i<nx;i++){var x=i/32,y=j/32;f[j*nx+i]=N(x+t*.012,y,t*.035)*.75+N(x*2.1,y*2.1+3.7,t*.056)*.25+i/nx*.18}
+      g.strokeStyle='#fff';for(k=0;k<14;k++){var v=-.42+k*.07,m=k%4===1;g.globalAlpha=m?.46:.19;g.lineWidth=m?1.7:1.3;g.beginPath();for(j=0;j<ny-1;j++)for(i=0;i<nx-1;i++){var a=f[j*nx+i],b=f[j*nx+i+1],c=f[(j+1)*nx+i+1],d=f[(j+1)*nx+i],A1=a>v,B1=b>v,C1=c>v,D1=d>v;if(A1===B1&&B1===C1&&C1===D1)continue;var X=i*cs,Y=j*cs,p=[];if(A1!==B1)p.push(X+cs*(v-a)/(b-a),Y);if(B1!==C1)p.push(X+cs,Y+cs*(v-b)/(c-b));if(D1!==C1)p.push(X+cs*(v-d)/(c-d),Y+cs);if(A1!==D1)p.push(X,Y+cs*(v-a)/(d-a));for(var q=0;q+3<p.length;q+=4){g.moveTo(p[q],p[q+1]);g.lineTo(p[q+2],p[q+3])}}g.stroke()}}};
+  /* synapse: signals jumping between points */
+  F.synapse=function(W,H){var r=rng(5),P=[],E=[],i,j;for(i=0;i<210;i++)P.push([r()*W*1.1-W*.05,r()*H*1.1-H*.05,.35+r()*.65,r()*TAU]);
+    P.forEach(function(p,a){var b=[];P.forEach(function(q,c){if(c!==a)b.push([Math.hypot(p[0]-q[0],p[1]-q[1]),c])});b.sort(function(x,y){return x[0]-y[0]});b.slice(0,3).forEach(function(x){if(x[1]>a||r()<.3)E.push([a,x[1],(r()-.5)*90,(r()-.5)*90,r(),.05+r()*.07])})});
+    return function(g,t){var Q=P.map(function(p){return[p[0]+S(t*.17+p[3])*16,p[1]+C(t*.13+p[3])*16]});g.strokeStyle=g.fillStyle='#fff';
+      E.forEach(function(e){var a=Q[e[0]],b=Q[e[1]],mx=(a[0]+b[0])/2+e[2],my=(a[1]+b[1])/2+e[3],d=(P[e[0]][2]+P[e[1]][2])/2;g.globalAlpha=.34*d;g.lineWidth=.8+d*1.2;g.beginPath();g.moveTo(a[0],a[1]);g.quadraticCurveTo(mx,my,b[0],b[1]);g.stroke();
+        var u=(t*e[5]*2.4+e[4]*7)%3;if(u<1)for(var k=0;k<9;k++){var v=u-k*.022;if(v<0)break;var w=1-v;dot(g,w*w*a[0]+2*w*v*mx+v*v*b[0],w*w*a[1]+2*w*v*my+v*v*b[1],2.6*(1-k/10),(1-k/9)*.95*d)}});
+      Q.forEach(function(q,i){var d=P[i][2],b=.5+.5*S(t*.7+P[i][3]*3);lamp(g,q[0],q[1],(16+26*b)*d,.30*d*(.3+b));dot(g,q[0],q[1],1.4+2.4*d,.45+.5*d)})}};
+  /* roots: roots growing down */
+  F.roots=function(W,H){var r=rng(23),R=[];function grow(x,y,a,w,n,d,t0){var p=[[x,y]],i;for(i=0;i<n;i++){a+=(r()-.5)*.42+(1.45-a)*.035;x+=C(a)*9;y+=S(a)*9;p.push([x,y]);if(d<4&&i>5&&r()<(d?.085:.12))grow(x,y,a+(r()<.5?-1:1)*(.35+r()*.6),w*.62,n*(.35+r()*.4)|0,d+1,t0+i*.034)}R.push({p:p,w:w,t:t0,d:d,s:r()})}
+    for(var i=0;i<11;i++)grow(W*(.30+.045*i),-10,1.57+(i-5)*.13+(r()-.5)*.2,5.2-A(i-5)*.35,90+r()*50|0,0,r()*.6);
+    // finished stretches are kept on a hidden canvas, so each frame only draws what grew since the last one
+    var K=document.createElement('canvas'),k,at=-1;K.width=W;K.height=H;k=K.getContext('2d');
+    function upto(t){if(t<at){k.clearRect(0,0,W,H);R.forEach(function(q){q.n=0})}at=t;k.strokeStyle='#fff';k.lineCap='round';R.forEach(function(q){var L=q.p.length-1,m=Math.min(L,Math.max(0,(t-q.t)/.034|0)),i;for(i=q.n||0;i<m;i++){k.globalAlpha=[.62,.42,.30,.22,.16][q.d];k.lineWidth=Math.max(.6,q.w*(1-i/L*.8));k.beginPath();k.moveTo(q.p[i][0],q.p[i][1]);k.lineTo(q.p[i+1][0],q.p[i+1][1]);k.stroke()}q.n=Math.max(q.n||0,m)})}
+    return function(g,t){upto(Math.min(t,16));g.globalAlpha=1;g.drawImage(K,0,0);R.forEach(function(q){var L=q.p.length-1,n=(t-q.t)/.034;if(n<1)return;if(n<L){var z=q.p[n|0];lamp(g,z[0],z[1],9,.8)}else if(q.d<3){var u=(t*.10+q.s)%1,y=q.p[(u*L)|0];lamp(g,y[0],y[1],11,.75*S(u*Math.PI))}})}};
+  /* murmur: a flock turning */
+  F.murmur=function(W,H,o){var r=rng(77),P=[];for(var i=0;i<4200;i++){var l=(r()+r()+r())/1.5-1;P.push([l*1.7,gs(r)*.55,gs(r)*.55,r()])}
+    return function(g,t){g.fillStyle='#fff';for(var i=0;i<P.length;i++){var p=P[i],s=t*.30-p[0]*.55,th=(.34+.30*S(p[0]*2.1+t*.41))*(1-Math.min(.86,p[0]*p[0]*.30)),
+        x=p[0]*.62+.10*S(s*1.3)+p[1]*th*.42+.10*S(p[1]*1.5+t*.5),y=.26*S(s)+.13*S(s*2.1+1.3)+p[1]*th*.62*C(s*1.1)+p[2]*th*.34+.05*S(p[2]*2+p[0]*3-t*.6),z=p[2]*th*C(s)+p[1]*th*S(s*1.1);
+        var a=.18*S(t*.11),X=x*C(a)-y*S(a),Y=x*S(a)+y*C(a),f=1/(1-z*.35);dot(g,W*(o.x+X*.40*f),H*(o.y+Y*.60*f),(.85+p[3]*.9)*f,(.26+.52*p[3])*Math.min(1.15,.8+z*.8))}}};
+  /* ripple: rings spreading over a dot field */
+  F.ripple=function(W,H){var r=rng(9),D=[];for(var i=0;i<9;i++)D.push([.45+r()*.55,.06+r()*.9,r()*9,5.5+r()*4]);var gx=96,gy=54;
+    return function(g,t){g.fillStyle='#fff';for(var j=0;j<=gy;j++)for(var i=0;i<=gx;i++){var x=i/gx,y=j/gy,h=0;for(var k=0;k<D.length;k++){var d=D[k],a=(t+d[2])%d[3],q=Math.hypot(x-d[0],(y-d[1])*.62),z=q-a*.115;if(z>.02||z<-.24)continue;h+=S(z*105)*Math.exp(-A(z+.06)*15)*Math.exp(-a*.34)*Math.exp(-q*1.6)*1.9}
+        var b=A(h);dot(g,x*W,y*H+h*-11,1.05+b*2.5,.13+b*.95)}}};
+  /* crowd: bokeh crowd drifting */
+  F.crowd=function(W,H){var r=rng(7),n=2400,P=[];for(var i=0;i<n;i++){var g0=r()<.55?r()*4|0:-1,cx=[-.9,.2,1.1,-.2][Math.max(0,g0)],cy=[.25,-.35,.3,.5][Math.max(0,g0)];P.push(g0<0?[(r()-.5)*5,(r()-.5)*2.6,r()*6+.4,r()]:[cx+(r()-.5)*.9,cy+(r()-.5)*.6,r()*6+.4,r()])}
+    return function(g,t){g.fillStyle='#fff';var cX=S(t*.045)*.9,cZ=t*.06%6,f=W*.47;for(var i=0;i<n;i++){var p=P[i],z=p[2]-cZ;if(z<.25)z+=6;var x=(p[0]-cX)/z*f+W/2,y=(p[1]+S(t*.08+p[3]*6)*.03)/z*f+H/2;if(x<-40||x>W+40||y<-40||y>H+40)continue;var nr=z<1.1,q=Math.max(.7,2.6/z),a=Math.min(1,.85/z)*(.45+p[3]*.55)*Math.min(1,(6.4-z)/1.2);if(nr){q*=2.6;a*=.35}dot(g,x,y,q,Math.min(.9,a))}}};
+  /* startrails: a night sky turning */
+  F.startrails=function(W,H,o){var r=rng(31),P=[];for(var i=0;i<430;i++)P.push([Math.pow(r(),.62)*W*.98+14,r()*TAU,.25+Math.pow(r(),3)*.75,.55+r()*1.3]);
+    // stars share one turn of the sky, so the trails are drawn once per length step on a hidden square and that square is turned
+    var Z=1700,Q=document.createElement('canvas'),q=Q.getContext('2d'),had=-1;Q.width=Q.height=Z*2*.8;
+    function sky(len){had=len;q.setTransform(.8,0,0,.8,0,0);q.clearRect(0,0,Z*2,Z*2);q.strokeStyle='#fff';q.lineCap='butt';P.forEach(function(p){var l=len*p[3];for(var k=0;k<4;k++){q.globalAlpha=p[2]*[.22,.36,.56,.95][k];q.lineWidth=1+p[2]*1.7;q.beginPath();q.arc(Z,Z,p[0],p[1]+l*k/4,p[1]+l*(k+1)/4);q.stroke()}})}
+    return function(g,t){var cx=W*o.x,cy=H*o.y,len=Math.min(1,.30+t*.055)*.95,st=Math.floor(len*28)/28;if(st!==had)sky(st);g.save();g.globalAlpha=1;g.translate(cx,cy);g.rotate(t*.022);g.drawImage(Q,-Z,-Z,Z*2,Z*2);g.strokeStyle='#fff';
+        P.forEach(function(p){if(p[2]<=.6)return;var a=p[1]+st*p[3],e=p[1]+len*p[3];g.globalAlpha=p[2]*.95;g.lineWidth=1+p[2]*1.7;g.beginPath();g.arc(0,0,p[0],a-.004,e);g.stroke();lamp(g,C(e)*p[0],S(e)*p[0],9*p[2],.9)});g.restore()}};
+  /* attractor: a looping dust orbit */
+  F.attractor=function(W,H,o){var n=20000,P=new Float32Array(n*3),x=-5,y=0,z=0,i,a=1.4;function st(){for(var k=0;k<2;k++){var d=.0036,dx=-a*x-4*y-4*z-y*y,dy=-a*y-4*z-4*x-z*z,dz=-a*z-4*x-4*y-x*x;x+=dx*d;y+=dy*d;z+=dz*d}}
+    for(i=0;i<900;i++)st();for(i=0;i<n;i++){st();P[i*3]=(x+2.6)/9;P[i*3+1]=(y+2.6)/9;P[i*3+2]=(z+2.6)/9}
+    return function(g,t){g.fillStyle='#fff';var a=t*.12,ca=C(a),sa=S(a),b=.6+.25*S(t*.09),cb=C(b),sb=S(b),R=H*(o.r||.44),hd=(t*520)%n;for(var i=0;i<n;i++){var X=P[i*3]*ca-P[i*3+1]*sa,Y=P[i*3]*sa+P[i*3+1]*ca,Z=P[i*3+2],y2=Y*cb-Z*sb,z2=Y*sb+Z*cb,f=3.4/(3.4+z2),e=(hd-i+n)%n,h=e<1600?1-e/1600:0;g.globalAlpha=Math.min(1,.20*f*f+h*.75);var q=(1.1+h*1.4)*f;g.fillRect(W*o.x+X*R*f-q/2,H*o.y+y2*R*f-q/2,q,q)}}};
+  /* flow: strands in a current */
+  F.flow=function(W,H){var r=rng(28),P=[],M=26;for(var i=0;i<900;i++)P.push([r()*W*1.1-W*.05,r()*H*1.1-H*.05,r()*9,4+r()*5,.35+r()*.65]);function an(x,y,t){return S(x*.0019*1920/W+t*.05)*1.3+C(y*.0026*1080/H-t*.04)*1.1+S((x+y)*.0009+1.7)*.9-.35}
+    return function(g,t){g.strokeStyle='#fff';g.lineCap='round';P.forEach(function(p){var a=(t+p[2])%p[3],k=a/p[3],x=p[0],y=p[1],s=5.2,hd=k*1.55*M,i,b=S(k*Math.PI)*p[4];g.lineWidth=.9+p[4]*.9;g.beginPath();g.moveTo(x,y);var st0=Math.max(0,hd-M),started=0;for(i=0;i<hd;i++){var q=an(x,y,t);x+=C(q)*s;y+=S(q)*s;if(i>=st0){started?g.lineTo(x,y):g.moveTo(x,y);started=1}}g.globalAlpha=b*.75;g.stroke();dot(g,x,y,1.3+p[4]*.9,b)});g.fillStyle='#fff'}};
+  /* cloud: linked clusters turning, one picked out */
+  F.cloud=function(W,H,o){var r=rng(31),P=[],L=[];[[-.55,-.15,.2],[.45,-.35,-.3],[.15,.5,.35],[-.2,.2,-.6],[.6,.2,.4]].forEach(function(c,k){for(var i=0;i<54;i++)P.push([c[0]+gs(r)*.18,c[1]+gs(r)*.14,c[2]+gs(r)*.18,k])});
+    P.forEach(function(p,i){var b=[];P.forEach(function(q,j){if(j!==i&&q[3]===p[3])b.push([Math.pow(p[0]-q[0],2)+Math.pow(p[1]-q[1],2)+Math.pow(p[2]-q[2],2),j])});b.sort(function(a,c){return a[0]-c[0]});b.slice(0,3).forEach(function(e){if(e[1]>i&&e[0]<.034)L.push([i,e[1]])})});
+    return function(g,t){var a=.6+t*.10,ca=C(a),sa=S(a),R=H*(o.r||.52),Q=P.map(function(p){var x=p[0]*ca+p[2]*sa,z=-p[0]*sa+p[2]*ca,f=2.6/(2.6+z);return[W*o.x+x*R*f,H*o.y+p[1]*R*f,z,f]}),pk=[17,75,130,190,240][(t/4.2|0)%5],u=t/4.2%1;g.strokeStyle=g.fillStyle='#fff';g.lineWidth=1;L.forEach(function(l){var h=l[0]===pk||l[1]===pk;g.globalAlpha=h?.8*S(u*Math.PI):.15*(Q[l[0]][3]+Q[l[1]][3])/2;g.beginPath();g.moveTo(Q[l[0]][0],Q[l[0]][1]);g.lineTo(Q[l[1]][0],Q[l[1]][1]);g.stroke()});
+      Q.forEach(function(q,i){dot(g,q[0],q[1],2.6*q[3]+.7,Math.max(.2,Math.min(.9,.58-q[2]*.45)))});var q=Q[pk],e=S(u*Math.PI);dot(g,q[0],q[1],7,e);g.globalAlpha=e*.8;g.lineWidth=1.6;g.beginPath();g.arc(q[0],q[1],14+20*(1-Math.pow(1-u,3)),0,TAU);g.stroke()}};
+  /* windows: a tower lighting up */
+  F.windows=function(W,H){var r=rng(12),nx=46,ny=22,P=[];for(var j=0;j<ny;j++)for(var i=0;i<nx;i++)P.push([i,j,r(),r(),r()]);return function(g,t){var w=W/nx,h=H/ny;g.fillStyle='#fff';P.forEach(function(p){var b=Math.pow(.5+.5*S(t*(.16+p[2]*.3)+p[3]*40),9)*(p[4]>.45?1:.15),pr=Math.exp(-Math.pow(N(p[0]*.07,p[1]*.1,t*.06)*3.4-.5,2)*3);g.globalAlpha=.05+.10*pr+b*.62;g.fillRect(p[0]*w+w*.16,p[1]*h+h*.15,w*.68,h*.70);if(b>.4)lamp(g,(p[0]+.5)*w,(p[1]+.5)*h,w*1.7,b*.28)})}};
+  /* weave: a cloth of two threads */
+  F.weave=function(W,H){var nx=64,ny=44;return function(g,t){var P=[],i,j;for(j=0;j<=ny;j++)for(i=0;i<=nx;i++){var u=i/nx*2-1,v=j/ny*2-1,h=.20*S(u*3.1+t*.42)+.15*S(v*3.7-t*.33+u*1.3)+.10*S((u+v)*5.2+t*.55),x=u*1.75+v*.30,y=v*1.05-u*.12,z=h,c=C(.92),s=S(.92),Y=y*c-z*s,Z=y*s+z*c,f=2.5/(2.5+Z);P.push([W/2+x*W*.40*f,H/2+Y*W*.40*f,.5+h*1.35])}
+      g.strokeStyle='#fff';g.lineWidth=1.25;function seg(a,b){var k=(P[a][2]+P[b][2])/2;g.globalAlpha=Math.max(.05,Math.min(.85,.10+k*k*k*.75));g.beginPath();g.moveTo(P[a][0],P[a][1]);g.lineTo(P[b][0],P[b][1]);g.stroke()}
+      for(j=0;j<=ny;j++)for(i=0;i<=nx;i++){var q=j*(nx+1)+i;if(i<nx&&(i+j*2)%4!==3)seg(q,q+1);if(j<ny&&(i*2+j)%4!==1)seg(q,q+nx+1)}}};
+  /* streams: many streams joining into one */
+  F.streams=function(W,H){var r=rng(41),L=[];for(var i=0;i<64;i++){var y0=(i+.5)/64;L.push([y0*1.24-.12,(y0-.5)*.17+.50,.20+r()*.40,r()])}
+    function Y(l,u,t){var k=Math.max(0,Math.min(1,(u-l[2]*.55)/(.62)));k=k*k*(3-2*k);return l[0]+(l[1]-l[0])*k+.018*S(u*7+l[3]*9+t*.35)*(1-k*.7)}
+    return function(g,t){g.strokeStyle=g.fillStyle='#fff';L.forEach(function(l,i){g.beginPath();for(var k=0;k<=80;k++){var u=k/80;k?g.lineTo(u*W,Y(l,u,t)*H):g.moveTo(0,Y(l,0,t)*H)}g.globalAlpha=.13+.16*l[3];g.lineWidth=1.1;g.stroke();for(var m=0;m<2;m++){var a=(t*(.035+.03*l[3])+l[3]*5+m*.5)%1;for(var q=0;q<16;q++){var v=a-q*.0045;if(v<0)break;dot(g,v*W,Y(l,v,t)*H,2.1*(1-q/20),(1-q/16)*.85)}}})}};
+  /* orbits: bodies on their own orbits */
+  F.orbits=function(W,H,o){var r=rng(3),R=[];for(var i=0;i<9;i++)R.push([.13+i*.105,.34+.05*S(i*2.1),i*.31+.2,r()*TAU,(.34/Math.pow(1+i*.55,1.05))*(i%4===2?-1:1),1+(i*7%3)]);return function(g,t){var cx=W*o.x,cy=H*o.y;g.strokeStyle=g.fillStyle='#fff';lamp(g,cx,cy,H*.11,.55);dot(g,cx,cy,6,1);
+      R.forEach(function(q){var A0=q[0]*W*.62,B0=A0*q[1],th=-.24+.10*S(q[2]),pt=function(a){var x=C(a)*A0,y=S(a)*B0;return[cx+x*C(th)-y*S(th),cy+x*S(th)+y*C(th)]};g.globalAlpha=.20;g.lineWidth=1.1;g.beginPath();g.ellipse(cx,cy,A0,B0,th,0,TAU);g.stroke();for(var m=0;m<q[5];m++){var a=q[3]+t*q[4]+m*TAU/q[5],dn=.72+.42*S(a);for(var k=0;k<26;k++){var z=pt(a-k*.020*(q[4]<0?-1:1));dot(g,z[0],z[1],2.0*(1-k/30),(1-k/26)*.42)}var z0=pt(a);lamp(g,z0[0],z0[1],24*dn,.5);dot(g,z0[0],z0[1],5.6*dn,.98)}})}};
+
+  if(__deck.films)return;__deck.films=true;   // loaded twice: once is enough
+  document.querySelectorAll('canvas[data-film]').forEach(function(cv){var mk=F[cv.dataset.film];if(!mk){console.error('no film '+cv.dataset.film);return}
+    var W=cv.width=+cv.dataset.w||1600,H=cv.height=+cv.dataset.h||900,g=cv.getContext('2d'),draw,s=cv.closest('.slide'),raf=0,last=0,k=0,t0=0,T=cv.dataset.t0?+cv.dataset.t0:20,o={x:cv.dataset.x?+cv.dataset.x:.5,y:cv.dataset.y?+cv.dataset.y:.5,r:+cv.dataset.r||0};
+    function fr(t){draw=draw||mk(W,H,o);g.globalAlpha=1;g.setLineDash([]);g.clearRect(0,0,W,H);g.fillStyle='#fff';draw(g,t);g.globalAlpha=1}
+    cv.__frame=fr;
+    function loop(ms){if(!t0)t0=ms;if(ms-last>24){last=ms;if(!(++k%20))ink();fr((ms-t0)/1000+T)}raf=requestAnimationFrame(loop)}
+    function ink(){var m=(getComputedStyle(s).color.match(/[\d.]+/g)||[255,255,255]).map(Number),f=(m[0]*3+m[1]*6+m[2])/10<128?'invert(1)':'';if(cv.style.filter!==f)cv.style.filter=f}
+    ink();fr(cv.dataset.still?+cv.dataset.still:T+6);
+    var again=function(){ink();setTimeout(ink,120)};new MutationObserver(again).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',again);   // T with reduced motion: no loop to notice
+    __deck.onEnter(s,function(){ink();cancelAnimationFrame(raf);if(still)return;t0=0;raf=requestAnimationFrame(loop)});
+    __deck.onLeave(s,function(){cancelAnimationFrame(raf);raf=0})});
 })();
 
 </script>

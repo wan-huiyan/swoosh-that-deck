@@ -1,6 +1,6 @@
 ---
 name: swoosh-that-deck
-version: "1.6.0"
+version: "1.7.0"
 description: >-
   Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
   draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh
@@ -44,6 +44,10 @@ motion working and copy the markup, the way you'd flip through a swatch book.
 | a new chapter | an iris opens from the centre; a big outlined number fills from the bottom | `data-wipe` on the slide, `.secnum` |
 | a dense table or a lot of text | almost nothing: one fade-in for the block, and the row under the mouse lights up | `class="a" data-a="fade"`; `data-rowlight` on the rows |
 | one plain-spoken line, the slide's point in a few words | the pixel mascot springs up and a speech bubble rises after | `<div class="says"><svg class="mascot"><use href="#m-happy"/></svg><div class="bubble">…</div></div>` |
+| many things that fall into a few groups | the names arrive as one mixed crowd, then fly to their groups | `data-sort` (see "More tricks") |
+| "8x faster" | two bars race; one finishes 8 times sooner | `.race data-times="8"` |
+| the same journey across several slides | one dot carries on along the same line | `svg.journey data-stops data-at` |
+| a choice along a scale | a dot the presenter drags; the matching card stays lit | `.pick` |
 | a headline about something you can picture | a tiny drawing in a pill rides inside the headline and rises with its word | `<span class="pp"><svg>…</svg></span>` inside the `.kt` |
 
 **The two or three slides that carry the finding can get a scene**: a few seconds that act it out before the slide
@@ -61,7 +65,7 @@ python3 <skill>/tools/deck.py new <folder> [--theme scrapbook|quest|cream|ember|
 python3 <skill>/tools/deck.py catalogue <folder> [--theme scrapbook|quest|cream|ember|neon|mono]  # every motion working, to copy from
 ```
 `new` writes `<folder>/deck.html` (a cover and one empty slide, with the stage, chrome and script wired up) and
-`<folder>/kit/` (motion.css, motion.js). Build your slides in `deck.html`; never edit the kit per deck.
+`<folder>/kit/` (motion, tricks and films). Build your slides in `deck.html`; never edit the kit per deck.
 
 **An existing HTML deck:** the kit needs each slide as `<section class="slide …">` inside
 `<div id="viewport"><div id="stage">`, drawn on a fixed 1920×1080 stage (absolute px are fine), plus the
@@ -248,6 +252,41 @@ __deck.scene(document.querySelector('#map'), k => {
 stage · `k.style(el, prop, value)` a style that is undone after. `{cover:true}` is for a layer over the whole slide: the slide
 stays in its start state until `k.entrance()`. Style the layer under `.scene-on` in CSS, so it's hidden the rest of the time.
 
+## More tricks: `tricks.js`, `tricks.css` and `films.js`
+
+`new` puts all three in `kit/`. A blank deck already loads `tricks.js`; add `<script src="kit/films.js"></script>` after it for a film.
+
+| The slide's point is… | What happens | Markup |
+|---|---|---|
+| "these many things are really four groups" | **sort** (scene, about 4s): the real names or logos arrive as one mixed crowd, then each flies to its own group | `<div data-sort>` holding one element per group: a `<b data-label class="a" data-a="mask">` and any number of `.a` items (`.sort-items > span.a` gives pills) |
+| "up to 8x faster" | **race** (scene, 9s): two bars start together, one finishes 8 times sooner, the big number appears and lands in its place on the slide | `<div class="race" data-times="8" data-pre="Up to" data-post="faster than by hand" data-fast="Label printer" data-slow="By hand"></div>` first in the slide; it lands on the slide's first `.count` (or `data-into="selector"`) |
+| the same journey runs through several slides | **journey** (scene, 2s): one dot carries on along the same line from slide to slide; going back, the line draws itself again | the same `<svg class="journey" viewBox="0 0 1920 1080" data-stops="12 34 58 80" data-at="2"><path d="…"/></svg>` on each slide, with the next `data-at`; stops are % of the line's length |
+| "how much of this do you want?" | **pick**: a dot the presenter drags along a scale; the matching card lights up and stays lit, the others dim | `<div class="pick" data-from="One visit" data-to="All year"><div class="pick-row"> cards </div></div>` |
+| "+24%" | **plus**: a bar for before, then exactly 24% more grows on its end | `<i class="plus" style="--by:24;--d:.6s"></i>` |
+| a slide that is mostly mood: cover, chapter, one big line | **film**: a background drawn live in code, so there is no video file to carry | `<canvas data-film="flow" style="opacity:.45" aria-hidden="true"></canvas>` first in the slide, the content in a `.z` |
+
+**The progress bar can be dragged** in every deck that loads `tricks.js`: rest the mouse on it or drag the dot, and it names the slide you
+would land on. For a picture of that slide too, run `thumbs.py` after the last edit, then bundle. `data-noscrub` on `#prog` turns it off;
+`data-peek="…"` on a slide changes the name shown.
+
+**The fifteen films:** `strata` `topo` `synapse` `roots` `murmur` `ripple` `crowd` `startrails` `attractor` `flow` `cloud` `windows` `weave`
+`streams` `orbits`. Pick one that means something on that slide (`streams` where many things join, `orbits` where parts turn around a centre)
+and use each film once in a deck: repeated backgrounds are what make a long deck feel the same. `data-x`, `data-y` (0 to 1) move the centre of
+`murmur`, `startrails`, `attractor`, `cloud` and `orbits`; the others fill the slide. Films are
+white on dark slides and dark on light ones, stop when the slide is left, and stand still for reduced motion and print.
+
+**Using them well**
+- **Sort real things.** The names must be on the finished slide too, readable without the scene. Past about 40 items they get too small.
+- **A race is a claim.** `data-times` drives both the number and the bars, so the bars can't exaggerate it. Keep "up to" if the source says "up to".
+- **Sort, race and journey are scenes**, so the rules above hold: one per slide, two or three in a deck. A journey counts as one, however many slides it crosses.
+- **Say the pick aloud.** Nobody expects to drag a slide; a ring pulses on the dot three times as a hint. It also works with a finger, or Tab and the arrow keys.
+
+**Building your own drag control** (each of these went wrong once):
+- After a drag, take the focus off the handle (`grab.blur()`), or the next arrow key moves the dot instead of the deck.
+- While something is held, ignore hover, or the choice changes as the mouse leaves.
+- Stop touch events on the handle from reaching the deck, or a drag also counts as a swipe.
+- Reduced motion switches transitions off with `!important`: move things with a property you set, not with an animation that has to run.
+
 ## Choreography — the rhythm that makes it feel produced
 
 1. **One order per slide:** eyebrow (0–.2s) → headline `.kt` (.15–.35s) → supporting line `up` (.5–1.2s) → main
@@ -286,6 +325,8 @@ cd <folder>
 uv run --quiet --with playwright python3 -I <skill>/tools/check_deck.py deck.single.html
 uv run --quiet --with playwright --with pillow python3 -I <skill>/tools/film.py deck.single.html frames 1,2,3 0.15,0.5,1.0,2.0,3.5
 uv run --quiet --with playwright --with pillow python3 -I <skill>/tools/compare.py last-good.html deck.single.html --allow 4
+uv run --quiet --with playwright python3 -I <skill>/tools/motion_diff.py last-good.html deck.single.html
+uv run --quiet --with playwright --with pillow python3 -I <skill>/tools/thumbs.py deck.html   # last, then bundle again
 ```
 - `check_deck.py`: wheel bursts, mouse notch, keys and swipes each move exactly one slide; every scene plays, can be
   skipped, and ends on the finished slide; reduced-motion viewers see every element with final values. Run it 3 times
@@ -293,7 +334,12 @@ uv run --quiet --with playwright --with pillow python3 -I <skill>/tools/compare.
 - `compare.py`: photographs every finished slide of two builds and names the ones that differ. Keep the last good
   `deck.single.html` and run it after each edit: `--allow` lists the slides you meant to change, `--out` saves before | after
   pictures. One edited slide can break another through a shared class name.
-- Window size: the checks run at 1920×1080. Also open the deck in a smaller window (e.g. 1280×800): the stage must sit
+- `motion_diff.py`: run it after a redesign. It plays both decks and names every slide that now moves less than it did, going forwards
+  and going back (about a minute and a half for 27 slides). Going back is where motion gets lost: a scene only plays forwards, so if it replaced a line
+  that drew itself, the way back is left with nothing. A slow zoom swapped for a film is listed too; look at each line and decide.
+- A check that fails once and passes on a rerun is usually a stalled test browser (a 0.7s wait can take 5s on a busy machine). Rerun it alone
+  before touching the deck.
+- Window size: the picture checks run at 1920×1080; `check_deck.py` uses 1440×900 and 390×844 but does not judge how a slide looks. Also open the deck in a smaller window (e.g. 1280×800): the stage must sit
   centred with even black bars. (CSS grid centring pushes the stage right and down once the window is smaller
   than the stage, so `fit()` centres by hand; keep it that way.)
 - `film.py`: one strip of 5 frames per listed slide in `frames/` (for a scene, spread the times over its length) — look at each strip; a check that passes does
@@ -320,3 +366,8 @@ uv run --quiet --with playwright --with pillow python3 -I <skill>/tools/compare.
 - **Gallery image swap:** the incoming image fades in while settling from scale 1.03 to 1 (1.2s `--ease`).
 - **Pricing calculator:** range input with a filled track (`--p`), segmented buttons, and output tiles whose bars
   animate `width` .5s.
+- **Living still:** make a photo breathe without a video. Cut it into two or three layers (background, person, hair), and move each a few pixels
+  along a slow noise field in a small WebGL shader, with the edges pinned so nothing tears. Hair needs its own layer: moved together
+  with the face it looks like jelly. Show the plain photo for reduced motion and print.
+- **Dotted world map with pins:** put a dot wherever a grid point falls on land (Natural Earth's land shapes are public domain), fade the dots in from
+  one side, then drop the pins one by one from the real list of places, west to east.

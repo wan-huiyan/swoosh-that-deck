@@ -2,7 +2,7 @@
 """swoosh-that-deck deck tool.
 
   deck.py new <folder> [--theme scrapbook|quest|cream|ember|neon|mono]        a blank two-slide deck + the kit, for your own layout
-  deck.py catalogue <folder> [--theme scrapbook|quest|cream|ember|neon|mono]  the 21-slide catalogue: every motion working, to watch and copy from
+  deck.py catalogue <folder> [--theme scrapbook|quest|cream|ember|neon|mono]  the 27-slide catalogue: every motion working, to watch and copy from
   deck.py bundle <deck.html> [out.html]     inline motion.css, motion.js and every local image as base64
                                              -> one self-contained file to forward (default: <deck>.single.html)
 """
@@ -43,7 +43,7 @@ def new(folder: Path, theme: str, source: str = 'shell.html'):
         sys.exit(f'unknown theme {theme!r}: use ' + ', '.join(THEMES))
     folder.mkdir(parents=True, exist_ok=True)
     (folder / 'kit').mkdir(exist_ok=True)
-    for f in ('motion.css', 'motion.js'):
+    for f in ('motion.css', 'motion.js', 'tricks.css', 'tricks.js', 'films.js'):
         shutil.copy(SKILL / 'kit' / f, folder / 'kit' / f)
     html = (SKILL / 'kit' / source).read_text()
     html = html.replace('data-theme="ember"', f'data-theme="{theme}"', 1)
