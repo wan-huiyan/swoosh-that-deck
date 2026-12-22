@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/motion.css">
 <link rel="stylesheet" href="kit/tricks.css">
+<link rel="stylesheet" href="kit/charts.css">
 <style>
 /* The motion catalogue: every motion in the kit working on a made-up deck, each slide's label (top right) names
    the motions on it. Watch it and copy markup from it; don't use it as a template for a real deck. */
@@ -25,6 +26,7 @@
 .ag-ic{position:absolute;left:164px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--card-dark);border:1.5px solid rgba(255,255,255,.18);font-weight:700;transform:scale(0);transition:transform .5s var(--spring) var(--d)}
 .in .ag-ic{transform:scale(1)}
 .modehint{display:none} [data-theme="cream"] .modehint{display:block}
+.chip-pt{display:block;width:150px;padding:14px 0;text-align:center;border-radius:14px;background:color-mix(in srgb,currentColor 12%,transparent);font-weight:600}.chip-pt.on{outline:3px solid var(--hue);outline-offset:-3px}
 </style>
 </head>
 <body data-theme="ember">
@@ -388,7 +390,102 @@
   </div>
 </section>
 
-<!-- 27 · THANKS — iris wipe; endless column of outlined words scrolls up; sign-off letters rise -->
+<!-- 27 · RIDE — each number rides the end of its bar and counts in step with it, as columns and as rows (charts.js) -->
+<section class="slide t-light" data-section="Numbers ride their bars">
+  <p class="eyebrow acc a" data-a="up">Workshop places sold</p>
+  <h2 class="h-m kt" style="--d:.15s;margin-top:26px">Every season grew, <em>summer</em> most</h2>
+  <div style="display:grid;grid-template-columns:860px 1fr;gap:120px;margin-top:60px">
+    <svg class="plot a" data-a="fade" viewBox="0 0 860 490" width="860" height="490" role="img" aria-label="Places sold per season, last year and this year: spring 22 and 31, summer 28 and 46, autumn 25 and 38.">
+      <g data-ride="up" style="--d:0.70s"><rect class="dim" x="20" y="254" width="96" height="176" rx="8"/><text x="68" y="238" text-anchor="middle" font-size="34">22</text></g>
+      <g data-ride="up" style="--d:0.82s"><rect class="hue" x="128" y="182" width="96" height="248" rx="8"/><text x="176" y="166" text-anchor="middle" font-size="34">31</text></g>
+      <text x="122" y="476" text-anchor="middle" font-size="26">Spring</text>
+      <g data-ride="up" style="--d:1.00s"><rect class="dim" x="300" y="206" width="96" height="224" rx="8"/><text x="348" y="190" text-anchor="middle" font-size="34">28</text></g>
+      <g data-ride="up" style="--d:1.12s"><rect class="hue" x="408" y="62" width="96" height="368" rx="8"/><text x="456" y="46" text-anchor="middle" font-size="34">46</text></g>
+      <text x="402" y="476" text-anchor="middle" font-size="26">Summer</text>
+      <g data-ride="up" style="--d:1.30s"><rect class="dim" x="580" y="230" width="96" height="200" rx="8"/><text x="628" y="214" text-anchor="middle" font-size="34">25</text></g>
+      <g data-ride="up" style="--d:1.42s"><rect class="hue" x="688" y="126" width="96" height="304" rx="8"/><text x="736" y="110" text-anchor="middle" font-size="34">38</text></g>
+      <text x="682" y="476" text-anchor="middle" font-size="26">Autumn</text>
+      <path d="M0 430H820" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/>
+    </svg>
+    <div class="a" data-a="fade">
+      <p style="font-size:26px;margin:0px 0 8px">Herbs</p><div data-ride="right" style="--d:1.50s;font-size:32px"><i class="hue" style="width:453px"></i><b>412</b></div>
+      <p style="font-size:26px;margin:22px 0 8px">Ferns</p><div data-ride="right" style="--d:1.64s;font-size:32px"><i class="dim" style="width:295px"></i><b>268</b></div>
+      <p style="font-size:26px;margin:22px 0 8px">Orchids</p><div data-ride="right" style="--d:1.78s;font-size:32px"><i class="dim" style="width:215px"></i><b>195</b></div>
+      <p style="font-size:26px;margin:22px 0 8px">Trees</p><div data-ride="right" style="--d:1.92s;font-size:32px"><i class="dim" style="width:81px"></i><b>74</b></div>
+    </div>
+  </div>
+  <p class="note a" data-a="up" style="--d:2.1s;font-size:22px;margin-top:20px">Left: grey is last year. Right: plants sold this summer. Made-up demo figures.</p>
+</section>
+
+<!-- 28 · TIP — a dot rides the tip of each line as it draws, over a band that wipes in first (charts.js) -->
+<section class="slide t-dark" data-section="A dot on the tip of the line">
+  <p class="eyebrow acc a" data-a="up">New customers</p>
+  <h2 class="h-m kt" style="--d:.15s;margin-top:26px">They come back <em>sooner</em>, then the gap closes</h2>
+  <svg class="plot" viewBox="0 0 1640 560" width="1640" height="560" style="margin-top:50px" role="img" aria-label="Share of new customers back within eight weeks. This year 47% by week 3, against 20% last year; by week 8, 58% against 49%.">
+    <g class="a" data-a="mask" style="--d:.6s"><rect x="210" y="20" width="300" height="450" rx="14" fill="currentColor" fill-opacity=".07"/><text x="360" y="62" text-anchor="middle" font-size="24">We call, weeks 1 to 3</text></g>
+    <path d="M60 470H1260" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/>
+    <text x="60" y="514" text-anchor="middle" font-size="24">First visit</text><text x="660" y="514" text-anchor="middle" font-size="24">Week 4</text><text x="1260" y="514" text-anchor="middle" font-size="24">Week 8</text>
+    <path class="draw s-dim" data-tip style="--d:1.2s" d="M60 470C85 464 160 449 210 435C260 421 310 404 360 386C410 368 460 349 510 330C560 311 610 292 660 274C710 256 760 240 810 225C860 210 910 195 960 183C1010 171 1060 164 1110 155C1160 146 1235 132 1260 127"/>
+    <path class="draw s-hue" data-tip style="--d:.9s" d="M60 470C85 454 160 412 210 372C260 332 310 270 360 232C410 194 460 162 510 141C560 120 610 114 660 106C710 98 760 97 810 92C860 87 910 82 960 78C1010 74 1060 73 1110 71C1160 69 1235 65 1260 64"/>
+    <g class="a" data-a="up" style="--d:2.3s"><text x="1294" y="68" font-size="34">This year, 58%</text></g>
+    <g class="a" data-a="up" style="--d:2.5s"><text x="1294" y="151" font-size="34" fill-opacity=".7">Last year, 49%</text></g>
+  </svg>
+  <p class="note a" data-a="up" style="--d:2.6s;font-size:22px;margin-top:10px">Share of new customers who have come back. Made-up demo figures.</p>
+</section>
+
+<!-- 29 · HUNDRED — two blocks of 100 light up side by side while their numbers count: a difference you can see (charts.js) -->
+<section class="slide t-white" data-section="Two hundreds, side by side">
+  <p class="eyebrow acc a" data-a="up">Care cards</p>
+  <h2 class="h-m kt" style="--d:.15s;margin-top:26px">Of 100 customers, how many bought <em>again</em>?</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:120px;margin-top:64px">
+    <div class="hundred" data-n="34" style="--d:.8s;display:grid;grid-template-columns:500px 1fr;gap:44px;align-items:center"><p style="font-size:30px;line-height:1.3;margin:0"><b data-num style="display:block;font-size:150px;line-height:1;letter-spacing:-.04em">34</b>in 100 who took a care card home</p></div>
+    <div class="hundred" data-n="12" style="--d:.8s;display:grid;grid-template-columns:500px 1fr;gap:44px;align-items:center"><p style="font-size:30px;line-height:1.3;margin:0"><b data-num style="display:block;font-size:150px;line-height:1;letter-spacing:-.04em">12</b>in 100 who didn’t</p></div>
+  </div>
+  <p class="note a" data-a="up" style="--d:2.2s;font-size:22px;margin-top:40px">People who take a card may be keener already: a sign, not a cause. Made-up demo figures.</p>
+</section>
+
+<!-- 30 · GAP — the second dot slides out from the first, its number counting from one value to the other: the distance is the point (charts.js) -->
+<section class="slide t-light" data-section="A gap that opens">
+  <p class="eyebrow acc a" data-a="up">Bought again, of 100 customers</p>
+  <h2 class="h-m kt" style="--d:.15s;margin-top:26px">The gap is widest for <em>herbs</em></h2>
+  <svg class="plot" viewBox="0 0 1640 590" width="1640" height="590" style="margin-top:44px" role="img" aria-label="Bought again out of 100, without a workshop and with one: herbs 15 and 48, orchids 12 and 31, succulents 11 and 22, ferns 9 and 14, trees 6 and 9.">
+    <g class="a" data-a="fade" style="--d:.5s"><circle cx="400" cy="22" r="11" class="dim"/><text x="424" y="31" font-size="24">No workshop</text><circle cx="640" cy="22" r="11" class="hue"/><text x="664" y="31" font-size="24">Went to one</text></g>
+    <text class="a" data-a="fade" style="--d:.5s" x="0" y="119" font-size="34">Herbs</text>
+    <g data-gap style="--d:0.90s"><line x1="675" y1="108" x2="1452" y2="108" stroke="currentColor" stroke-opacity=".28" stroke-width="10"/><circle class="from dim" cx="660" cy="108" r="15"/><text class="from" x="628" y="119" text-anchor="end" font-size="30" fill-opacity=".75">15</text><circle class="hue" cx="1452" cy="108" r="17"/><text x="1488" y="121" font-size="38">48</text></g>
+    <text class="a" data-a="fade" style="--d:.5s" x="0" y="223" font-size="34">Orchids</text>
+    <g data-gap style="--d:1.06s"><line x1="603" y1="212" x2="1044" y2="212" stroke="currentColor" stroke-opacity=".28" stroke-width="10"/><circle class="from dim" cx="588" cy="212" r="15"/><text class="from" x="556" y="223" text-anchor="end" font-size="30" fill-opacity=".75">12</text><circle class="hue" cx="1044" cy="212" r="17"/><text x="1080" y="225" font-size="38">31</text></g>
+    <text class="a" data-a="fade" style="--d:.5s" x="0" y="327" font-size="34">Succulents</text>
+    <g data-gap style="--d:1.22s"><line x1="579" y1="316" x2="828" y2="316" stroke="currentColor" stroke-opacity=".28" stroke-width="10"/><circle class="from dim" cx="564" cy="316" r="15"/><text class="from" x="532" y="327" text-anchor="end" font-size="30" fill-opacity=".75">11</text><circle class="hue" cx="828" cy="316" r="17"/><text x="864" y="329" font-size="38">22</text></g>
+    <text class="a" data-a="fade" style="--d:.5s" x="0" y="431" font-size="34">Ferns</text>
+    <g data-gap style="--d:1.38s"><line x1="531" y1="420" x2="636" y2="420" stroke="currentColor" stroke-opacity=".28" stroke-width="10"/><circle class="from dim" cx="516" cy="420" r="15"/><text class="from" x="484" y="431" text-anchor="end" font-size="30" fill-opacity=".75">9</text><circle class="hue" cx="636" cy="420" r="17"/><text x="672" y="433" font-size="38">14</text></g>
+    <text class="a" data-a="fade" style="--d:.5s" x="0" y="535" font-size="34">Trees</text>
+    <g data-gap style="--d:1.54s"><line x1="459" y1="524" x2="516" y2="524" stroke="currentColor" stroke-opacity=".28" stroke-width="10"/><circle class="from dim" cx="444" cy="524" r="15"/><text class="from" x="412" y="535" text-anchor="end" font-size="30" fill-opacity=".75">6</text><circle class="hue" cx="516" cy="524" r="17"/><text x="552" y="537" font-size="38">9</text></g>
+  </svg>
+  <p class="note a" data-a="up" style="--d:2.2s;font-size:22px;margin-top:4px">People who come to a workshop may be keener already: a sign, not a cause. Made-up demo figures.</p>
+</section>
+
+<!-- 31 · FILL + BUILD — a table fills one column at a time, then one row's worth of points adds up to its total (charts.js) -->
+<section class="slide t-dark" data-section="A table fills · a sum builds">
+  <p class="eyebrow acc a" data-a="up">Loyalty points</p>
+  <h2 class="h-m kt" style="--d:.15s;margin-top:26px">What each thing <em>earns</em>, and one total</h2>
+  <div style="display:grid;grid-template-columns:1080px 1fr;gap:80px;margin-top:56px;align-items:center">
+    <table data-fill style="--d:.6s;border-collapse:separate;border-spacing:14px;font-size:30px;font-variant-numeric:tabular-nums">
+      <tr style="font-size:24px"><th></th><th style="font-weight:500">Spring</th><th style="font-weight:500">Summer</th><th style="font-weight:500">Autumn</th><th style="font-weight:500">Winter</th></tr>
+      <tr><th style="text-align:left;font-weight:600;padding-right:24px;white-space:nowrap">Visited the shop</th><td style="padding:0"><span class="chip-pt">1.0</span></td><td style="padding:0"><span class="chip-pt on">1.0</span></td><td style="padding:0"><span class="chip-pt">1.0</span></td><td style="padding:0"><span class="chip-pt">1.5</span></td></tr>
+      <tr><th style="text-align:left;font-weight:600;padding-right:24px;white-space:nowrap">Came to a workshop</th><td style="padding:0"><span class="chip-pt">2.0</span></td><td style="padding:0"><span class="chip-pt on">2.5</span></td><td style="padding:0"><span class="chip-pt">2.0</span></td><td style="padding:0"><span class="chip-pt">2.0</span></td></tr>
+      <tr><th style="text-align:left;font-weight:600;padding-right:24px;white-space:nowrap">Had a plant repotted</th><td style="padding:0"><span class="chip-pt">1.5</span></td><td style="padding:0"><span class="chip-pt">1.0</span></td><td style="padding:0"><span class="chip-pt">1.5</span></td><td style="padding:0"><span class="chip-pt">1.0</span></td></tr>
+      <tr><th style="text-align:left;font-weight:600;padding-right:24px;white-space:nowrap">Brought a friend</th><td style="padding:0"><span class="chip-pt">3.0</span></td><td style="padding:0"><span class="chip-pt on">3.5</span></td><td style="padding:0"><span class="chip-pt">3.0</span></td><td style="padding:0"><span class="chip-pt">3.0</span></td></tr>
+    </table>
+    <div>
+      <p class="a" data-a="up" style="--d:1.5s;font-size:28px;line-height:1.35;margin:0 0 26px">One customer’s summer:<br>a visit, a workshop and a friend</p>
+      <div data-build style="--d:1.6s;font-size:44px;font-weight:700"><span>1.0</span><i style="font-style:normal">+</i><span>2.5</span><i style="font-style:normal">+</i><span>3.5</span><i style="font-style:normal">=</i></div>
+      <div data-build style="--d:2.3s;margin-top:18px"><b style="font-size:150px;line-height:1;letter-spacing:-.04em">7.0</b></div>
+    </div>
+  </div>
+  <p class="note a" data-a="up" style="--d:2.4s;font-size:22px;margin-top:34px">Made-up demo figures.</p>
+</section>
+
+<!-- 32 · THANKS — iris wipe; endless column of outlined words scrolls up; sign-off letters rise -->
 <section class="slide t-hero" data-section="Iris wipe · word stack" data-wipe>
   <div class="mesh"><i></i><i></i><i></i><i></i></div><div class="grain"></div>
   <div class="ostack z"><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span><span>thanks</span></div>
@@ -409,6 +506,7 @@
 <div class="nav"><button id="bmode" aria-label="Switch light or dark">◐</button><button id="bprev" aria-label="Previous">←</button><button id="bnext" aria-label="Next">→</button></div>
 <script src="kit/motion.js"></script>
 <script src="kit/tricks.js"></script>
+<script src="kit/charts.js"></script>
 <script src="kit/films.js"></script>
 </body>
 </html>

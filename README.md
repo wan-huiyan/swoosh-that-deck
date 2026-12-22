@@ -15,7 +15,19 @@
 <td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#19"><img src="docs/readme/switch.gif" width="100%" alt="On a paper-white slide, a switch moves by itself from Same date to Same weekday, and minus 22% becomes plus 4%."/></a><br/><sub><b>A switch shows itself once</b>: the misleading view, then the fair one</sub></td>
 </tr>
 </table>
-<p align="center"><b>🪄 New in 1.7.0</b></p>
+<p align="center"><b>📊 New in 1.8.0: charts that show the comparison</b></p>
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#27"><img src="docs/readme/ride.gif" width="100%" alt="Columns and rows grow on a peach slide, each number riding the end of its bar and counting up with it."/></a><br/><sub><b>Numbers that ride their bars</b>: each one counts in step with its bar</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#28"><img src="docs/readme/tip.gif" width="100%" alt="On a night-blue slide a shaded band wipes in, then two lines draw across it with a dot on each tip."/></a><br/><sub><b>Who gets there sooner</b>: a dot on the tip of each line, over the weeks that matter</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#29"><img src="docs/readme/hundred.gif" width="100%" alt="Two blocks of 100 dots light up side by side; one stops at 12, the other carries on to 34."/></a><br/><sub><b>34 of 100, against 12</b>: two hundreds light up together, and one stops early</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#30"><img src="docs/readme/gap.gif" width="100%" alt="On each row a second dot slides out from the first, and its number counts from one value to the other."/></a><br/><sub><b>A gap that opens</b>: the second dot slides out from the first</sub></td>
+</tr>
+</table>
+<p align="center"><b>🪄 From 1.7.0</b></p>
 
 <table>
 <tr>
@@ -65,6 +77,11 @@ slide's point. Claude reads what each slide is saying and picks from this table:
 | a figure that moved | it counts from last year's value to this year's |
 | "17 in every 100 people" | a hundred small figures, and 17 light up one by one |
 | many things that fall into a few groups | the names arrive as one mixed crowd, then each flies to its group |
+| "this one is bigger", in a chart | each number rides the end of its bar and counts in step with it |
+| "it got there sooner" | a dot rides the tip of each line as it draws, so you see when they part |
+| "34 of 100, against 12" | two blocks of 100 light up side by side, and one stops early |
+| how far apart two values are | the second dot slides out from the first, counting as it goes |
+| a table, or a total from its parts | the columns fill one at a time; the parts spring in, then the sum counts up |
 | "8x faster" | two bars race at the real ratio, and the number lands in its place |
 | "24% more" | a bar for before, then exactly 24% more grows on its end |
 | one journey across several slides | a dot carries on along the same line from slide to slide |
@@ -107,7 +124,7 @@ The first six clips at the top of this page are scenes, and so are the crowd of 
 
 ## ✨ More effects, moving
 
-Eighteen more, on top of the twenty-two above. Click one to open a slide that uses it, live.
+Eighteen more, on top of the clips above. Click one to open a slide that uses it, live.
 
 ### Hover and click
 
@@ -251,6 +268,9 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 ## 📜 Version history
 
+- **1.8.0** (Dec 2026): six chart motions (`charts.js`, `charts.css`; catalogue slides 27 to 31): numbers that ride their bars, a dot on the tip of a line
+  as it draws, blocks of 100 side by side, a gap that opens, a table that fills by column, and a sum that builds. Each comes with why it works and
+  when to leave it out. Decks already built don't change.
 - **1.7.0** (Dec 2026): three more scenes (a crowd of real names that sorts itself, a race, one dot that travels from slide to slide), a dot
   you can drag along a scale, a "24% more" bar, a progress bar you can drag with a picture of each slide, and fifteen moving backgrounds
   drawn in code. New tools: `motion_diff.py` (did a redesign lose any motion?) and `thumbs.py`. Decks already built don't change.

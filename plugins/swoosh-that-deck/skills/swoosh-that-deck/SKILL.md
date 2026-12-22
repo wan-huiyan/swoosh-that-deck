@@ -1,6 +1,6 @@
 ---
 name: swoosh-that-deck
-version: "1.7.0"
+version: "1.8.0"
 description: >-
   Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
   draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh
@@ -44,6 +44,11 @@ motion working and copy the markup, the way you'd flip through a swatch book.
 | a new chapter | an iris opens from the centre; a big outlined number fills from the bottom | `data-wipe` on the slide, `.secnum` |
 | a dense table or a lot of text | almost nothing: one fade-in for the block, and the row under the mouse lights up | `class="a" data-a="fade"`; `data-rowlight` on the rows |
 | one plain-spoken line, the slide's point in a few words | the pixel mascot springs up and a speech bubble rises after | `<div class="says"><svg class="mascot"><use href="#m-happy"/></svg><div class="bubble">…</div></div>` |
+| "this one is bigger", in a chart | each number rides the end of its bar and counts in step with it | `data-ride` (see "Chart motions") |
+| "it got there sooner" | a dot rides the tip of each line as it draws, so the room sees when they part | `<path class="draw" data-tip>` |
+| "34 of 100, against 12" | two blocks of 100 light up side by side | `.hundred data-n="34"`, twice |
+| how far apart two values are | the second dot slides out from the first, its number counting from one to the other | `data-gap` |
+| a table read stage by stage, or a total from its parts | the cells pop in column by column; the parts spring in, then the sum counts up | `data-fill`, `data-build` |
 | many things that fall into a few groups | the names arrive as one mixed crowd, then fly to their groups | `data-sort` (see "More tricks") |
 | "8x faster" | two bars race; one finishes 8 times sooner | `.race data-times="8"` |
 | the same journey across several slides | one dot carries on along the same line | `svg.journey data-stops data-at` |
@@ -287,6 +292,31 @@ white on dark slides and dark on light ones, stop when the slide is left, and st
 - Stop touch events on the handle from reaching the deck, or a drag also counts as a swipe.
 - Reduced motion switches transitions off with `!important`: move things with a property you set, not with an animation that has to run.
 
+## Chart motions: `charts.js` and `charts.css`
+
+For slides whose point is a comparison. You draw the finished chart yourself, in SVG or HTML; an attribute says how it arrives. The number
+is always tied to the shape: half way through, it says what the bar shows at that moment. These are examples to borrow from, one part at a time,
+not a set to use whole. `new` puts both files in `kit/` and a blank deck loads them.
+
+| The slide's point is… | What happens | Why it works | Leave it out when | Markup |
+|---|---|---|---|---|
+| "this one is bigger" | **ride**: the bar grows and its number rides the end, counting in step | the eye follows one thing, and lands on the figure | there are more than about 12 bars: let them grow without counting (`.bars`) | `<g data-ride="up"><rect/><text>46</text></g>`, or `<div data-ride="right"><i style="width:450px"></i><b>412</b></div>`: the bar first, then what rides it |
+| "it got there sooner" | **tip**: a dot rides the tip of the line while it draws; start the second line .3s later and the two race | the room sees *when* the lines part, which a finished chart hides | the lines cross many times, or timing isn't the point | `<path class="draw" data-tip>` |
+| "34 of 100, against 12" | **hundred**: blocks of 100 dots light up side by side while the numbers count | both start together; one stops early, and the wait for the other is the difference | the share is under 1 in 100, or the groups are tiny: say "3 of 14" instead | `<div class="hundred" data-n="34"><p><b data-num>34</b> in 100 who…</p></div>`, one per group |
+| "how far apart are these two?" | **gap**: the second dot slides out from the first and its number counts from one value to the other | the distance gets drawn, not only the two ends | the first value isn't a fair starting point for the second | `<g data-gap><line x1 x2/><circle class="from"/><text class="from">15</text><circle/><text>48</text></g>`: the line first |
+| a table read stage by stage | **fill**: the cells pop in one column at a time | it sets the reading order without a word | people will look things up in it: use one fade | `<table data-fill>` |
+| "here is how we got to 7.0" | **build**: the parts spring in one by one, then the total counts up | the sum is worked in front of the room | there are more than about five parts | `<div data-build><span>1.0</span><i>+</i>…<b>7.0</b></div>` |
+
+`--d` on the element sets when it starts, `data-dur` (ms) how long it takes. Colours: `.hue` for the one that matters and `.dim` for the rest
+(bars and dots), `.s-hue` and `.s-dim` for lines; `.plot` on the `<svg>` sets the text. Catalogue slides 27 to 31.
+
+**Using them well**
+- **Colour one thing.** Everything else is `.dim`. If two bars are both the point, the slide has two points.
+- **Start the ones being compared together**, and stagger the rest by .1 to .2s. Starting them far apart hides the comparison.
+- **Draw the honest finished chart first**, with bars from zero. The motion ends on exactly what you wrote, so reduced motion, print and going back all show it.
+- **A shaded band goes in before the lines** (`class="a" data-a="mask"`), so the room knows where to look when they cross it.
+- **Say what it isn't.** A gap that opens on screen feels like cause and effect. If it's only a pattern, write that on the slide.
+
 ## Choreography — the rhythm that makes it feel produced
 
 1. **One order per slide:** eyebrow (0–.2s) → headline `.kt` (.15–.35s) → supporting line `up` (.5–1.2s) → main
@@ -335,7 +365,7 @@ uv run --quiet --with playwright --with pillow python3 -I <skill>/tools/thumbs.p
   `deck.single.html` and run it after each edit: `--allow` lists the slides you meant to change, `--out` saves before | after
   pictures. One edited slide can break another through a shared class name.
 - `motion_diff.py`: run it after a redesign. It plays both decks and names every slide that now moves less than it did, going forwards
-  and going back (about a minute and a half for 27 slides). Going back is where motion gets lost: a scene only plays forwards, so if it replaced a line
+  and going back (about two minutes for 32 slides). Going back is where motion gets lost: a scene only plays forwards, so if it replaced a line
   that drew itself, the way back is left with nothing. A slow zoom swapped for a film is listed too; look at each line and decide.
 - A check that fails once and passes on a rerun is usually a stalled test browser (a 0.7s wait can take 5s on a busy machine). Rerun it alone
   before touching the deck.
@@ -358,6 +388,9 @@ uv run --quiet --with playwright --with pillow python3 -I <skill>/tools/thumbs.p
   .9s `--ease2`) into a small floating menu button top-left on later slides; hovering an icon shows a cream tooltip.
 - **Live dashboard mock:** an SVG chart card with tabs (`data-cycle`), where each panel's bars `scaleX` in,
   line paths draw, points pop with `--spring`, and annotations rise 10px — all via `el.animate()` in `onEnter`.
+- **A picture that acts itself out:** the icon pops, its dashed path wipes towards where it is going, then the next icon pops; a flag's pole grows, then
+  the flag wipes out from it. Use it for "who goes where", with the counts rolling up last.
+- **One burst of confetti:** about 26 small pieces in the theme's colours, 2 s, once, on the closing slide only, and only for news worth it.
 - **Hover-to-expand card:** on hover a white card rises (16px, scale .97→1) over the grid with a small animated chart.
 - **Dot that travels between nodes:** a career-path / journey diagram where one glowing dot moves (left/top
   transitions, 1s `--ease2`) to whichever node is selected, the node scales to 1.12 and earlier nodes turn accent.
