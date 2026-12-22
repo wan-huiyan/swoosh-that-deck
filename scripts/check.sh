@@ -4,6 +4,7 @@
 #   bash scripts/check.sh            offline checks (python3, node)
 #   BROWSER=1 bash scripts/check.sh  also runs the deck checks in headless Chromium (needs: pip install playwright
 #                                    && playwright install chromium)
+#   BROWSER=1 DECKS="cream quest" bash scripts/check.sh  only these decks in the browser (CI gives each its own machine)
 #
 # Prints PASS / FAIL per check, then a total. Exits 1 if anything failed.
 set -u
@@ -89,10 +90,18 @@ PY2
 }
 check "scrapbook and quest share no colour with ember, neon or mono" own_palettes
 
+ALL_DECKS="blank ember neon mono cream scrapbook quest"
+ci_covers_all() { local m; m=$(sed -n 's/^ *deck: \[\(.*\)\]$/\1/p' .github/workflows/test.yml | tr -d ','); [ "$m" = "$ALL_DECKS" ] || { echo "test.yml checks [$m], but the decks are [$ALL_DECKS]"; return 1; }; }
+check "CI checks every deck in the browser" ci_covers_all
+
+# two decks at a time: they don't depend on each other, and more would upset the timing they measure
+deck_result() { cat "$TMP/$1.log"; return "$(cat "$TMP/$1.rc")"; }
 if [ "${BROWSER:-0}" = 1 ]; then
-  check "deck checks in Chromium: blank deck" "$PY" $S/tools/check_deck.py "$TMP/blank/deck.single.html"
-  for th in ember neon mono cream scrapbook quest; do
-    check "deck checks in Chromium: $th (one gesture = one slide, reduced motion)" "$PY" $S/tools/check_deck.py "$TMP/$th/deck.single.html"
+  set -- ${DECKS:-$ALL_DECKS}
+  while [ $# -gt 0 ]; do
+    pair="$1 ${2:-}"; shift; [ $# -gt 0 ] && shift
+    for d in $pair; do ( "$PY" $S/tools/check_deck.py "$TMP/$d/deck.single.html" >"$TMP/$d.log" 2>&1; echo $? >"$TMP/$d.rc" ) & done; wait
+    for d in $pair; do check "deck checks in Chromium: $d (one gesture = one slide, reduced motion)" deck_result "$d"; done
   done
 fi
 

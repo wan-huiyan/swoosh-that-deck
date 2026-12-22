@@ -207,7 +207,7 @@ there to watch every motion working and copy its markup; each of its slides is l
 
 ```bash
 bash scripts/check.sh            # offline: manifests, tools, bundling, catalogues up to date
-BROWSER=1 bash scripts/check.sh  # + the deck checks in headless Chromium (CI runs this one)
+BROWSER=1 bash scripts/check.sh  # + the deck checks in headless Chromium, two decks at a time (CI: one machine per deck)
 ```
 
 The deck check scrolls, flicks, presses keys and swipes, and fails if any gesture moves more or less than one
