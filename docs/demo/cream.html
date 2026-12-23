@@ -1970,10 +1970,11 @@ Promise.all([dom, document.fonts?.ready]).then(boot); dom.then(() => setTimeout(
   addCSS(CSS + `#prog .fill>.buddy{right:-38px;bottom:-6px;width:76px;height:76px}
 #chrome #prog.has-buddy .fill::after{display:none}
 #prog.has-buddy .p-peek{bottom:100px;box-shadow:0 10px 22px rgba(0,0,0,.22)}#prog.has-buddy .p-grip{position:absolute;bottom:20px;width:76px;height:80px;margin-left:-38px;left:calc(22px + var(--at,0)*(100% - 44px));cursor:inherit}
-#chrome[data-low] #count{bottom:59px;translate:0 50%}#chrome[data-low] #prog{right:300px}
+#chrome[data-low] #count{bottom:59px;translate:0 50%}#chrome[data-low] #prog{right:calc(200px + var(--count-w,100px))}
 @media print{.buddy .by-fx{display:none}}`);
   const b = buddy(prog.dataset.buddy), hit = prog.querySelector('.p-hit'), grip = document.createElement('i');
-  prog.classList.add('has-buddy'); if (count && count.offsetTop > 800) chrome?.setAttribute('data-low', '');
+  prog.classList.add('has-buddy'); if (chrome && count?.offsetTop > 800) { chrome.setAttribute('data-low', ''); let wide = 100;          // the bar ends before the counter, however wide its font makes it
+    new ResizeObserver(() => { if (count.offsetWidth > wide) chrome.style.setProperty('--count-w', (wide = count.offsetWidth) + 'px'); }).observe(count, { box: 'border-box' }); }
   fill.append(b.el); grip.className = 'p-grip'; hit?.append(grip);
   const moodAt = i => slides[i]?.dataset.mood || (i <= 0 ? 'sleepy' : i >= N - 1 ? 'party' : i / (N - 1) < .5 ? 'happy' : i / (N - 1) < .8 ? 'focus' : 'love');
   let was = D.cur(), stop = 0;
