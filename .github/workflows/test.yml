@@ -29,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        deck: [blank, ember, neon, mono, cream, scrapbook, quest]
+        deck: [blank, ember, neon, mono, cream, scrapbook, quest, reveal]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,7 +40,7 @@ jobs:
           node-version: "20"
       - name: Install headless Chromium for the deck checks
         run: |
-          pip install playwright
+          pip install playwright pillow
           python -m playwright install --with-deps chromium
       - name: Check this deck in the browser
         run: BROWSER=1 DECKS=${{ matrix.deck }} bash scripts/check.sh

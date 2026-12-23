@@ -92,6 +92,24 @@ check "published catalogues match a fresh build byte for byte" demos_fresh
 no_retired_demos() { local th; for th in ember neon mono; do [ ! -e docs/demo/$th.html ] || { echo "docs/demo/$th.html: ember, neon and mono are kept in the kit but not shown in the demos"; return 1; }; grep -q "demo/$th.html" README.md docs/index.html && { echo "README or docs/index.html links demo/$th.html"; return 1; }; done; return 0; }
 check "ember, neon and mono stay out of the demos and README links" no_retired_demos
 
+# host mode: a reveal.js deck keeps its own slides and gets the motion (examples/reveal: before.html is the made-up deck as written)
+R=examples/reveal
+check "reveal.js sample: the added-to deck has the same elements and words as the original" "$PY" $S/tools/check_reveal.py $R/before.html $R/after.html --offline
+
+adapt_and_bundle() { local out f
+  cp $R/before.html "$TMP/talk.html"
+  "$PY" $S/tools/deck.py adapt "$TMP/talk.html" >/dev/null || return 1
+  grep -q 'href="kit/host.css"' "$TMP/talk.motion.html" && grep -q 'src="kit/motion.js"' "$TMP/talk.motion.html" || { echo "adapt: tags not added"; return 1; }
+  for f in host.css motion.js; do cmp -s $S/kit/$f "$TMP/kit/$f" || { echo "adapt: kit/$f not copied"; return 1; }; done
+  cmp -s $R/before.html "$TMP/talk.html" || { echo "adapt changed the original"; return 1; }
+  out=$("$PY" $S/tools/deck.py bundle "$TMP/talk.motion.html") || { echo "$out"; return 1; }
+  case $out in *"unresolved local refs: none"*) ;; *) echo "$out"; return 1;; esac
+  grep -q 'src="https://cdn.jsdelivr.net/npm/reveal.js' "$TMP/talk.motion.single.html" || { echo "bundle: the CDN link is gone"; return 1; }
+  grep -q 'kit-on' "$TMP/talk.motion.single.html" || { echo "bundle: kit not inlined"; return 1; }
+  printf '<html><head></head><body><section class="slide">x</section></body></html>' > "$TMP/plain.html"
+  ! "$PY" $S/tools/deck.py adapt "$TMP/plain.html" >/dev/null 2>&1 || { echo "adapt accepted a deck that is not reveal.js"; return 1; }; }
+check "deck.py adapt adds the kit to a reveal.js deck, and bundle leaves its CDN links alone" adapt_and_bundle
+
 every_theme_defined() { local th; for th in ember neon mono cream scrapbook quest; do grep -q "\[data-theme=\"$th\"\]{" $S/kit/motion.css || { echo "no token block for $th"; return 1; }; done; }
 check "motion.css defines a token block for every theme" every_theme_defined
 
@@ -110,18 +128,24 @@ PY2
 }
 check "scrapbook and quest share no colour with ember, neon or mono" own_palettes
 
-ALL_DECKS="blank ember neon mono cream scrapbook quest"
+ALL_DECKS="blank ember neon mono cream scrapbook quest reveal"
 ci_covers_all() { local m; m=$(sed -n 's/^ *deck: \[\(.*\)\]$/\1/p' .github/workflows/test.yml | tr -d ','); [ "$m" = "$ALL_DECKS" ] || { echo "test.yml checks [$m], but the decks are [$ALL_DECKS]"; return 1; }; }
 check "CI checks every deck in the browser" ci_covers_all
 
 # two decks at a time: they don't depend on each other, and more would upset the timing they measure
 deck_result() { cat "$TMP/$1.log"; return "$(cat "$TMP/$1.rc")"; }
+# "reveal" is not one of the kit's decks: it is the sample reveal.js deck with the kit added (loads reveal.js from a CDN)
+browser_check() { if [ "$1" = reveal ]; then "$PY" $S/tools/check_reveal.py $R/before.html $R/after.html
+  else "$PY" $S/tools/check_deck.py "$TMP/$1/deck.single.html"; fi; }
 if [ "${BROWSER:-0}" = 1 ]; then
   set -- ${DECKS:-$ALL_DECKS}
   while [ $# -gt 0 ]; do
     pair="$1 ${2:-}"; shift; [ $# -gt 0 ] && shift
-    for d in $pair; do ( "$PY" $S/tools/check_deck.py "$TMP/$d/deck.single.html" >"$TMP/$d.log" 2>&1; echo $? >"$TMP/$d.rc" ) & done; wait
-    for d in $pair; do check "deck checks in Chromium: $d (one gesture = one slide, reduced motion)" deck_result "$d"; done
+    for d in $pair; do ( browser_check "$d" >"$TMP/$d.log" 2>&1; echo $? >"$TMP/$d.rc" ) & done; wait
+    for d in $pair; do
+      if [ "$d" = reveal ]; then check "reveal.js sample in Chromium: gains motion; slides, keys, reduced motion and print unchanged" deck_result "$d"
+      else check "deck checks in Chromium: $d (one gesture = one slide, reduced motion)" deck_result "$d"; fi
+    done
   done
 fi
 

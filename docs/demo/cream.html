@@ -1296,12 +1296,17 @@ div[data-ride=right]>:first-child{flex:none;height:46px;border-radius:0 8px 8px 
    Scenes (a few seconds that act out a slide's finding, then settle into the slide): .opener, .crowd,
    .split[data-full], .lanes, [data-stage], or your own with __deck.scene.
    API: window.__deck = { go(i), cur(), next(), prev(), replay(), onEnter(slideEl, fn), onLeave(slideEl, fn),
-   scene(slideEl, play, { cover }) } */
+   scene(slideEl, play, { cover }) }
+   Host mode: on a reveal.js deck (a .reveal element and no #stage) reveal keeps its layout, keys and URL, and the kit only
+   plays each slide's entrance when reveal shows it. Load host.css instead of motion.css. No scenes there. */
 (() => {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NS = 'http://www.w3.org/2000/svg';
 const stage = document.getElementById('stage');
-const slides = [...document.querySelectorAll('.slide')];
+const reveal = !stage && document.querySelector('.reveal'); // host mode, see the end of this file's header
+const PRINT = !!reveal && /print-pdf/i.test(location.search); // reveal's print view: nothing should move
+const slides = reveal ? [...reveal.querySelectorAll('.slides section')].filter(s => !s.querySelector('section'))
+  : [...document.querySelectorAll('.slide')];
 const chrome = document.getElementById('chrome');
 const $ = id => document.getElementById(id);
 const secEl = $('section'), cntEl = $('count'), fill = document.querySelector('#prog .fill');
@@ -1346,7 +1351,7 @@ if (getComputedStyle(document.body).getPropertyValue('--modes').trim() === '1') 
 // scale from the top-left corner, then centre by hand: grid centring breaks once the window is smaller than the stage
 function fit(){ const k = Math.min(innerWidth / 1920, innerHeight / 1080);
   stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`; }
-addEventListener('resize', fit); fit();
+if (!reveal) { addEventListener('resize', fit); fit(); }
 
 /* ---------- staggers: data-stagger="base,step" sets --d on each child ---------- */
 document.querySelectorAll('[data-stagger]').forEach(p => {
@@ -1432,7 +1437,7 @@ function runDraw(s){
 }
 
 /* ---------- travelling dots: <path data-dot> gets a glowing dot that loops along it, appearing after the line draws ---------- */
-if (!RM) document.querySelectorAll('path[data-dot]').forEach((p, i) => {
+if (!RM && !PRINT) document.querySelectorAll('path[data-dot]').forEach((p, i) => {
   const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'a');
   g.style.setProperty('--d', ((parseFloat(p.style.getPropertyValue('--d')) || .2) + 1) + 's');
   const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', p.dataset.r || 4.5); c.setAttribute('class', 'dot');
@@ -1480,6 +1485,7 @@ document.querySelectorAll('[data-cycle]').forEach(root => {
 const EASE = 'cubic-bezier(.16,1,.3,1)', EASE2 = 'cubic-bezier(.7,0,.2,1)';
 const scenes = new Map(); let live = null;
 function scene(s, play, { cover = false } = {}){
+  if (reveal) return console.warn('swoosh: scenes need the kit\u2019s own 1920\u00d71080 stage, so they do not play in a reveal.js deck.');
   if ('scene' in s.dataset) { scenes.delete(s); s.dataset.scene = 'clash'; console.warn(`swoosh: slide ${slides.indexOf(s) + 1} has more than one scene, so none of them plays. Keep one.`); return; }
   scenes.set(s, { play, cover }); s.dataset.scene = '';
 }
@@ -1643,6 +1649,32 @@ function go(n, dir){
   enter(next, dir);
 }
 const next = () => go(cur + 1, 'fwd'), prev = () => go(cur - 1, 'back');
+
+/* ---------- host mode: play each slide's entrance when reveal.js shows it ---------- */
+// With reduced motion or ?print-pdf nothing is wired up and .kit-on is never set, so host.css hides nothing.
+if (reveal) {
+  slides.forEach(s => s.classList.add('slide')); // charts.js finds a chart's slide by this class
+  window.__deck = { onEnter: (s, f) => enterFns.push(x => { if (x === s) f(s); }), onLeave: (s, f) => leaveFns.push(x => { if (x === s) f(s); }) };
+  if (RM || PRINT) return;
+  reveal.classList.add('kit-on');
+  let shown = null;
+  const show = s => {
+    if (!s || s === shown) return;
+    const prev = shown, my = ++entering; shown = s;
+    if (prev) { leaveFns.forEach(f => f(prev)); setTimeout(() => { if (prev !== shown) prev.classList.remove('in'); }, 1000); }
+    // reveal centres a slide by its scroll height, which counts elements still pushed down for their entrance. So show the
+    // finished slide for an instant, have reveal lay it out again, then go back to the start state
+    s.classList.add('noanim', 'in'); dispatchEvent(new Event('resize')); s.classList.remove('in'); void s.offsetWidth; s.classList.remove('noanim');
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (my === entering) begin(s); }));
+  };
+  // reveal marks the current slide, and the vertical stack around it, with .present
+  const current = () => slides.find(s => s.classList.contains('present') && !s.parentElement.matches('section:not(.present)'));
+  reveal.addEventListener('ready', e => show(e.currentSlide));
+  reveal.addEventListener('slidechanged', e => show(e.currentSlide));
+  if (reveal.classList.contains('ready')) show(current());
+  addEventListener('beforeprint', () => shown?.querySelectorAll('.count').forEach(el => el._done?.()));
+  return;
+}
 
 /* ---------- input: one gesture = one slide ---------- */
 addEventListener('keydown', e => {
