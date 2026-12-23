@@ -1,6 +1,6 @@
 ---
 name: swoosh-that-deck
-version: "1.10.0"
+version: "1.11.0"
 description: >-
   Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
   draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh
@@ -8,8 +8,9 @@ description: >-
   a scene acts it out first: a crowd sorts itself into bars, a figure fills the screen and shrinks into
   its chart. You design the slides; this adds the motion
   (classes and attributes on plain HTML) with choreography rules, reduced motion, one-file bundling
-  and checks that can fail. Six themes: three soft ones (scrapbook, the default; quest; cream) with a light /
-  dark switch, a pixel mascot that says a slide's point, a buddy with moods and clothes that walks the progress bar and a tab icon each, and three plain ones. Use to add motion to an HTML deck or build one with motion. PowerPoint is
+  and checks that can fail. Full motion is on the kit's own 1920×1080 stage; an existing reveal.js deck
+  keeps its slides and gets a smaller set (entrances, count-ups, drawn lines). Six themes: three soft ones (scrapbook, the default; quest; cream) with a light /
+  dark switch, a pixel mascot that says a slide's point, a buddy with moods and clothes that walks the progress bar and a tab icon each, and three plain ones. Use to add motion to an HTML deck (including a reveal.js deck) or build one with motion. PowerPoint is
   not covered; one captioned explainer animation inside a slide is wiggle-that-diagram.
 metadata:
   short-description: Motion for HTML slide decks
@@ -17,7 +18,9 @@ metadata:
 
 # swoosh-that-deck
 
-Motion for HTML slide decks. The slides are yours: their layout, their words, their pictures. This skill adds
+Motion for HTML slide decks. The words and pictures are yours, and so is the layout, on a fixed 1920×1080 stage that
+scales to the window. (A reveal.js deck keeps its own slides and gets a smaller set of motions: see
+"Add the kit to a deck".) This skill adds
 the motion that makes a deck feel produced, as classes and attributes on plain HTML, and the rules for using it
 so that every movement carries a point and nothing moves just to move.
 
@@ -72,7 +75,14 @@ python3 <skill>/tools/deck.py catalogue <folder> [--theme scrapbook|quest|cream|
 `new` writes `<folder>/deck.html` (a cover and one empty slide, with the stage, chrome and script wired up) and
 `<folder>/kit/` (motion, tricks and films). Build your slides in `deck.html`; never edit the kit per deck.
 
-**An existing HTML deck:** the kit needs each slide as `<section class="slide …">` inside
+**An existing reveal.js deck** keeps its slides. No rebuild; scenes and themes are not available there.
+```bash
+python3 <skill>/tools/deck.py adapt talk.html    # writes talk.motion.html and kit/ beside it
+```
+Then add the classes, and check it with `tools/check_reveal.py`. **Read `references/reveal.md` first:** it lists
+what works, what doesn't and two traps. The rest of this file is about decks on the kit's stage.
+
+**Any other existing HTML deck:** the kit needs each slide as `<section class="slide …">` inside
 `<div id="viewport"><div id="stage">`, drawn on a fixed 1920×1080 stage (absolute px are fine), plus the
 `#chrome` block and `<script src="kit/motion.js">` at the end; copy those from `kit/shell.html`. A deck built as a
 scrolling web page has to be moved onto the stage first.

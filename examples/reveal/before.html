@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- The test sample for adding motion to a reveal.js deck: plain reveal.js, no kit. The plant shop and every number in it are made up. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring stock review (made-up)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/theme/white.css">
+<style>
+  .big { font-size: 3em; margin: .1em 0; }
+  .box { fill: #eef3f8; stroke: #234; stroke-width: 2; }
+  .flow { stroke: #234; stroke-width: 4; fill: none; }
+  svg text { font: 26px sans-serif; fill: #222; }
+</style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <section>
+      <h2>Spring stock review</h2>
+      <p>A made-up plant shop. Every number is invented.</p>
+    </section>
+
+    <section>
+      <h3>Orders this spring</h3>
+      <p class="big">1,240</p>
+      <p>Up from 980 last spring: <strong>27%</strong> more.</p>
+    </section>
+
+    <section>
+      <h3>How an order moves</h3>
+      <svg viewBox="0 0 900 200" width="900" height="200">
+        <g><rect class="box" x="10" y="60" width="200" height="80" rx="10"/><text x="110" y="108" text-anchor="middle">Web order</text></g>
+        <path class="flow" d="M210 100 L350 100"/>
+        <g><rect class="box" x="350" y="60" width="200" height="80" rx="10"/><text x="450" y="108" text-anchor="middle">Potting bench</text></g>
+        <path class="flow" d="M550 100 L690 100"/>
+        <g><rect class="box" x="690" y="60" width="200" height="80" rx="10"/><text x="790" y="108" text-anchor="middle">Van</text></g>
+      </svg>
+    </section>
+
+    <section>
+      <section>
+        <h3>What sold</h3>
+        <ul>
+          <li>Ferns, earlier than usual</li>
+          <li>Herbs, in small pots</li>
+          <li>Seed trays, at weekends</li>
+        </ul>
+      </section>
+      <section>
+        <h3>What to change</h3>
+        <ul>
+          <li>Order ferns in January</li>
+          <li class="fragment">Pot herbs a week sooner</li>
+        </ul>
+      </section>
+    </section>
+
+    <section>
+      <h3>Ferns sold, by month</h3>
+      <svg viewBox="0 0 900 330" width="900" height="330">
+        <g><rect x="150" y="210" width="120" height="80" fill="#9ab"/><text x="210" y="195" text-anchor="middle">80</text></g>
+        <g><rect x="390" y="150" width="120" height="140" fill="#9ab"/><text x="450" y="135" text-anchor="middle">140</text></g>
+        <g><rect x="630" y="70" width="120" height="220" fill="#2a76dd"/><text x="690" y="55" text-anchor="middle">220</text></g>
+        <text x="210" y="322" text-anchor="middle">March</text><text x="450" y="322" text-anchor="middle">April</text><text x="690" y="322" text-anchor="middle">May</text>
+      </svg>
+    </section>
+
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.js"></script>
+<script>Reveal.initialize({ hash: true });</script>
+</body>
+</html>

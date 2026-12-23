@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- before.html with swoosh-that-deck motion added: two kit links, two kit scripts, and classes and attributes on the slides. The plant shop and every number in it are made up. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring stock review (made-up)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/theme/white.css">
+<style>
+  .big { font-size: 3em; margin: .1em 0; }
+  .box { fill: #eef3f8; stroke: #234; stroke-width: 2; }
+  .flow { stroke: #234; stroke-width: 4; fill: none; }
+  svg text { font: 26px sans-serif; fill: #222; }
+</style>
+<link rel="stylesheet" href="../../plugins/swoosh-that-deck/skills/swoosh-that-deck/kit/host.css">
+<link rel="stylesheet" href="../../plugins/swoosh-that-deck/skills/swoosh-that-deck/kit/charts.css">
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <section>
+      <h2 class="kt words" style="--d:.2s">Spring stock review</h2>
+      <p class="a" data-a="up" style="--d:.9s">A made-up plant shop. <span class="hl" style="--d:1.6s">Every number is invented.</span></p>
+    </section>
+
+    <section>
+      <h3>Orders this spring</h3>
+      <p class="big"><span class="count" data-from="980" data-to="1240" data-sep>1,240</span></p>
+      <p class="a" data-a="up" style="--d:.6s">Up from 980 last spring: <strong class="keynum">27%</strong> more.</p>
+    </section>
+
+    <section>
+      <h3>How an order moves</h3>
+      <svg viewBox="0 0 900 200" width="900" height="200">
+        <g class="a" data-a="left" style="--d:.2s"><rect class="box" x="10" y="60" width="200" height="80" rx="10"/><text x="110" y="108" text-anchor="middle">Web order</text></g>
+        <path class="flow draw" data-dot data-dur="900" style="--d:.6s" d="M210 100 L350 100"/>
+        <g class="a" data-a="fade" style="--d:1.2s"><rect class="box" x="350" y="60" width="200" height="80" rx="10"/><text x="450" y="108" text-anchor="middle">Potting bench</text></g>
+        <path class="flow draw" data-dot data-dur="900" style="--d:1.6s" d="M550 100 L690 100"/>
+        <g class="a" data-a="right" style="--d:2.2s"><rect class="box" x="690" y="60" width="200" height="80" rx="10"/><text x="790" y="108" text-anchor="middle">Van</text></g>
+      </svg>
+    </section>
+
+    <section>
+      <section>
+        <h3>What sold</h3>
+        <ul data-stagger=".3,.25">
+          <li class="a" data-a="up">Ferns, earlier than usual</li>
+          <li class="a" data-a="up">Herbs, in small pots</li>
+          <li class="a" data-a="up">Seed trays, at weekends</li>
+        </ul>
+      </section>
+      <section>
+        <h3>What to change</h3>
+        <ul>
+          <li class="a" data-a="left" style="--d:.4s">Order ferns in January</li>
+          <li class="fragment">Pot herbs a week sooner</li>
+        </ul>
+      </section>
+    </section>
+
+    <section>
+      <h3>Ferns sold, by month</h3>
+      <svg viewBox="0 0 900 330" width="900" height="330">
+        <g data-ride="up" style="--d:.3s"><rect x="150" y="210" width="120" height="80" fill="#9ab"/><text x="210" y="195" text-anchor="middle">80</text></g>
+        <g data-ride="up" style="--d:.6s"><rect x="390" y="150" width="120" height="140" fill="#9ab"/><text x="450" y="135" text-anchor="middle">140</text></g>
+        <g data-ride="up" style="--d:.9s"><rect x="630" y="70" width="120" height="220" fill="#2a76dd"/><text x="690" y="55" text-anchor="middle">220</text></g>
+        <text x="210" y="322" text-anchor="middle">March</text><text x="450" y="322" text-anchor="middle">April</text><text x="690" y="322" text-anchor="middle">May</text>
+      </svg>
+    </section>
+
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.js"></script>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="../../plugins/swoosh-that-deck/skills/swoosh-that-deck/kit/motion.js"></script>
+<script src="../../plugins/swoosh-that-deck/skills/swoosh-that-deck/kit/charts.js"></script>
+</body>
+</html>

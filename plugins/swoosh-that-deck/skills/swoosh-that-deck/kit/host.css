@@ -1,0 +1,43 @@
+/* swoosh-that-deck · host.css: the motion rules only, for a deck the kit did not build (reveal.js). Load it instead of
+   motion.css, with motion.js. It sets no fonts, colours or layout of its own.
+   Every start state sits under .kit-on, which motion.js adds only when motion is wanted: with reduced motion, ?print-pdf,
+   printing or no script, the deck looks as its author wrote it (plus the highlight and the key-number accent).
+   The accent is the reveal theme's link colour; set --accent on .reveal to change it. */
+.reveal{--accent:var(--r-link-color,#2a76dd);--ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.7,0,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+
+/* entrances: class="a" data-a="up|down|left|right|scale|pop|mask|maskup|blur|fade" */
+.kit-on .a{opacity:0;transition:opacity .9s var(--ease) var(--d,0s),transform 1.2s var(--ease) var(--d,0s),clip-path 1.2s var(--ease2) var(--d,0s),filter 1s var(--ease) var(--d,0s)}
+.kit-on .a[data-a=up]{transform:translateY(70px)}
+.kit-on .a[data-a=down]{transform:translateY(-60px)}
+.kit-on .a[data-a=left]{transform:translateX(-90px)}
+.kit-on .a[data-a=right]{transform:translateX(90px)}
+.kit-on .a[data-a=scale]{transform:scale(.82)}
+.kit-on .a[data-a=pop]{transform:scale(.4);transition-timing-function:var(--spring)}
+.kit-on .a[data-a=mask]{opacity:1;clip-path:inset(0 100% 0 0)}
+.kit-on .a[data-a=maskup]{opacity:1;clip-path:inset(100% 0 0 0)}
+.kit-on .a[data-a=blur]{filter:blur(24px);transform:scale(1.08)}
+.kit-on .in .a{opacity:1;transform:none;filter:none}
+.kit-on .in .a[data-a=mask],.kit-on .in .a[data-a=maskup]{clip-path:inset(0 0 0 0)}
+
+/* letters (.kt) or words (.kt.words) rise out of a mask */
+.kit-on .kt .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .02em .12em;margin:-.04em -.02em -.12em}
+.kit-on .kt .c{display:inline-block;transform:translateY(115%) rotate(6deg);transition:transform 1.1s var(--ease) calc(var(--d,0s) + var(--i)*var(--st,22ms))}
+.kit-on .kt.words .c{--st:70ms}
+.kit-on .in .kt .c{transform:none}
+
+/* a marker under a phrase, and the one number to read */
+.reveal .hl{background:linear-gradient(color-mix(in srgb,var(--accent) 35%,transparent),color-mix(in srgb,var(--accent) 35%,transparent)) no-repeat 0 92%/100% .42em}
+.reveal.kit-on .hl{background-size:0% .42em;transition:background-size 1.1s var(--ease2) var(--d,.8s)}
+.reveal.kit-on .in .hl{background-size:100% .42em}
+.reveal .keynum{display:inline-block;color:var(--accent);transform-origin:center 70%}
+
+/* the dot that travels along <path data-dot> */
+.reveal .dot{fill:var(--accent)}
+
+/* reveal's overview shows every slide at once, and printing wants them finished */
+.kit-on.overview .a,.kit-on.overview .kt .c{opacity:1;transform:none;filter:none;clip-path:none;transition:none}
+.kit-on .noanim *{transition:none!important}
+@media print{
+  .kit-on .a,.kit-on .kt .c{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
+  .reveal .hl{background-size:100% .42em!important}
+}

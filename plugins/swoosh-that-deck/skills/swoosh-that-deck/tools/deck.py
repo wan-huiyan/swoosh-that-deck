@@ -3,6 +3,8 @@
 
   deck.py new <folder> [--theme scrapbook|quest|cream|ember|neon|mono]        a blank two-slide deck + the kit, for your own layout
   deck.py catalogue <folder> [--theme scrapbook|quest|cream|ember|neon|mono]  the 32-slide catalogue: every motion working, to watch and copy from
+  deck.py adapt <reveal.js deck.html>       copy what a reveal.js deck needs into kit/ beside it and write <deck>.motion.html
+                                             with the two tags added; then put the motion classes on your slides
   deck.py bundle <deck.html> [out.html]     inline motion.css, motion.js and every local image as base64
                                              -> one self-contained file to forward (default: <deck>.single.html)
 """
@@ -61,6 +63,25 @@ def new(folder: Path, theme: str, source: str = 'shell.html'):
     print(out)
 
 
+def adapt(deck: Path):
+    """A reveal.js deck keeps its own slides: add the motion kit's two tags (host mode, see kit/motion.js)."""
+    html = deck.read_text()
+    if not re.search(r"""class=(["'])(?:[^"']* )?reveal(?: [^"']*)?\1""", html) or '</body>' not in html:
+        sys.exit(f'{deck}: no <div class="reveal"> and </body>, so this is not a reveal.js deck I can add to')
+    out = deck.with_name(deck.stem + '.motion.html')
+    if out.exists():
+        sys.exit(f'{out} exists; not overwriting')
+    kit = deck.parent / 'kit'
+    kit.mkdir(exist_ok=True)
+    for f in ('host.css', 'motion.js', 'charts.css', 'charts.js'):
+        shutil.copy(SKILL / 'kit' / f, kit / f)
+    head, tail = html.rsplit('</body>', 1)
+    link = '<link rel="stylesheet" href="kit/host.css">\n'
+    head = head.replace('</head>', link + '</head>', 1) if '</head>' in head else head + link  # </head> is optional in HTML
+    out.write_text(head + '<script src="kit/motion.js"></script>\n</body>' + tail)
+    print(out)
+
+
 def bundle(deck: Path, out: Path):
     base = deck.parent
     html = deck.read_text()
@@ -79,8 +100,9 @@ def bundle(deck: Path, out: Path):
         mime = mimetypes.guess_type(p.name)[0] or 'application/octet-stream'
         return f'{m.group(1)}"data:{mime};base64,{base64.b64encode(p.read_bytes()).decode()}"'
 
-    html = re.sub(r'<link rel="stylesheet" href="([^"]+\.css)">', css, html)
-    html = re.sub(r'<script src="([^"]+\.js)"></script>', js, html)
+    # only local files are inlined; a stylesheet or script from the web (a CDN) stays a link
+    html = re.sub(r'<link rel="stylesheet" href="(?!https?:|//)([^"]+\.css)">', css, html)
+    html = re.sub(r'<script src="(?!https?:|//)([^"]+\.js)"></script>', js, html)
     html = re.sub(r'(src=)"([^"]+\.(?:png|jpe?g|gif|svg|webp))"', img, html)
 
     def cssurl(m):
@@ -93,7 +115,7 @@ def bundle(deck: Path, out: Path):
 
     html = re.sub(r'url\(["\']?(?!data:|https?:|#)([^"\')]+\.(?:png|jpe?g|gif|svg|webp|woff2?))["\']?\)', cssurl, html)
     out.write_text(html)
-    left = re.findall(r'(?:src|href)="(?!data:|https?:|#)([^"]+)"', html)
+    left = re.findall(r'(?:src|href)="(?!data:|https?:|//|#)([^"]+)"', html)
     left += re.findall(r'url\(["\']?(?!data:|https?:|#|%23)([^"\')]+)["\']?\)', html)
     print(out, f'{out.stat().st_size / 1e6:.1f} MB', '| unresolved local refs:', left or 'none')
 
@@ -103,6 +125,8 @@ if __name__ == '__main__':
     if len(a) >= 2 and a[0] in ('new', 'catalogue'):
         new(Path(a[1]), a[a.index('--theme') + 1] if '--theme' in a else 'scrapbook',
             'shell.html' if a[0] == 'new' else 'catalogue.html')
+    elif len(a) == 2 and a[0] == 'adapt':
+        adapt(Path(a[1]))
     elif len(a) >= 2 and a[0] == 'bundle':
         d = Path(a[1])
         bundle(d, Path(a[2]) if len(a) > 2 else d.with_name(d.stem + '.single.html'))

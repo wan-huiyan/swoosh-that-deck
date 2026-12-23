@@ -1,6 +1,29 @@
 <h1 align="center">swoosh-that-deck 💨</h1>
 <p align="center"><em>A Claude Code skill that gives your HTML slides motion that carries their point.</em></p>
 
+For people whose HTML slides are built by Claude and who present them live. You say what each slide has to say; Claude
+picks motion that shows it, and browser checks fail if a gesture skips a slide or a slide ends unfinished.
+
+**Where it works:** the full kit draws slides on a fixed 1920×1080 stage that scales to the window, so a deck built as a
+web page has to be moved onto that stage first. A [reveal.js](https://revealjs.com) deck can keep its own slides and
+get a smaller set: entrances, rising headlines, count-ups, highlights, drawn lines and bars that ride up
+([what works and what does not](plugins/swoosh-that-deck/skills/swoosh-that-deck/references/reveal.md)).
+
+<p align="center"><img src="docs/readme/reveal-before-after.png" width="100%" alt="Two slides of a plain reveal.js deck at 0.25, 0.8, 1.5 and 4.5 seconds after arriving. Without the kit each slide is finished at once. With the kit the three boxes of a process arrive in turn with the lines drawing between them, and three chart bars grow with their numbers riding on top. At 4.5 seconds both versions look the same."/></p>
+
+The [made-up sample deck](examples/reveal/) before and after. It was written for this test. Only classes, attributes,
+a few `<span>`s and the kit's own links were added: every word and every other element is as before. The check that made this
+picture also fails if a finished slide has something out of place or the same keys reach a different slide:
+
+```bash
+S=plugins/swoosh-that-deck/skills/swoosh-that-deck
+uv run --quiet --with playwright --with pillow python3 -I $S/tools/check_reveal.py examples/reveal/before.html examples/reveal/after.html
+```
+
+<p align="center"><b><a href="#-install">Install</a></b> · <a href="#-more-effects-moving">See the effects move</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/">Open the motion catalogue</a></p>
+
+## Scenes and charts on the kit's own stage
+
 <table>
 <tr>
 <td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#15"><img src="docs/readme/crowd.gif" width="100%" alt="Grey dots scattered on a cream slide gather into two bars, then sort themselves into terracotta regulars and sand first-time buyers."/></a><br/><sub><b>The mix changed</b>: a crowd gathers into the bars, then sorts itself</sub></td>
@@ -25,7 +48,7 @@
 <td colspan="2" align="center" valign="top"><img src="docs/readme/buddies.gif" width="100%" alt="Forty small characters in five rows, from a cat and a capybara to a boba tea and a robot, get dressed in hats, scarves and glasses, then go through their faces together: happy, heart-eyed, surprised, partying and asleep."/><br/><sub><b>Forty to choose from, 21 things to wear and 11 to hold</b>: <code>data-buddy="fox" data-wear="scarf, coffee"</code>. Set the face for a slide with <code>data-mood="worried"</code></sub></td>
 </tr>
 </table>
-<p align="center"><b>📊 From 1.8.0: charts that show the comparison</b></p>
+<p align="center"><b>📊 Charts that show the comparison</b></p>
 
 <table>
 <tr>
@@ -37,7 +60,7 @@
 <td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#30"><img src="docs/readme/gap.gif" width="100%" alt="On each row a second dot slides out from the first, and its number counts from one value to the other."/></a><br/><sub><b>A gap that opens</b>: the second dot slides out from the first</sub></td>
 </tr>
 </table>
-<p align="center"><b>🪄 From 1.7.0</b></p>
+<p align="center"><b>🪄 Sort, race, journey, pick, a draggable bar and moving backgrounds</b></p>
 
 <table>
 <tr>
@@ -64,8 +87,6 @@
 
 > **You design the slides; swoosh-that-deck gives Claude the motion that makes each one land: the number counts
 > up, the flow draws itself, the phrase that matters gets its highlight, and nothing moves just to move.**
-
-<p align="center"><b><a href="#-install">Install</a></b> · <a href="#-more-effects-moving">See the effects move</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/">Open the motion catalogue</a></p>
 
 ## 🎯 Motion chosen by what the slide says
 
@@ -100,7 +121,7 @@ slide's point. Claude reads what each slide is saying and picks from this table:
 | a mood: a cover, a chapter, one big line | a moving background drawn in code |
 
 Each of these is a class or an attribute on plain HTML (`class="count" data-to="1240"`, `<path class="draw" data-dot>`),
-so the slides stay yours: your layout, your words, your pictures.
+so your words and pictures stay yours, and so does your layout on the 1920×1080 stage.
 
 <table>
 <tr>
@@ -216,14 +237,14 @@ Hover effects need a mouse, so nothing important hides behind them: on a touchsc
 <details><summary>Or clone it as a plain skill</summary>
 
 ```bash
-git clone https://github.com/wan-huiyan/swoosh-that-deck.git /tmp/swoosh-that-deck
-cp -r /tmp/swoosh-that-deck/plugins/swoosh-that-deck/skills/swoosh-that-deck ~/.claude/skills/
+git clone --depth 1 https://github.com/wan-huiyan/swoosh-that-deck.git /tmp/swoosh-that-deck
+mkdir -p ~/.claude/skills && cp -R /tmp/swoosh-that-deck/plugins/swoosh-that-deck/skills/swoosh-that-deck ~/.claude/skills/swoosh-that-deck
 ```
 </details>
 
 ## 💬 Using it
 
-> *"Add swoosh motion to my deck at `talk/deck.html`."*
+> *"Add swoosh motion to my deck at `talk/deck.html`."* (a reveal.js deck keeps its slides)
 > *"Turn these notes into an HTML deck. Design the slides first, then add the motion."*
 > *"Slide 6 is about how orders flow to the warehouse. Make the flow draw itself."*
 
@@ -235,7 +256,7 @@ there to watch every motion working and copy its markup; each of its slides is l
 
 ```bash
 bash scripts/check.sh            # offline: manifests, tools, bundling, catalogues up to date
-BROWSER=1 bash scripts/check.sh  # + the deck checks in headless Chromium, two decks at a time (CI: one machine per deck)
+BROWSER=1 bash scripts/check.sh  # + the deck checks in headless Chromium, two decks at a time (CI: one machine per deck); needs playwright and pillow
 ```
 
 The deck check scrolls, flicks, presses keys and swipes, and fails if any gesture moves more or less than one
@@ -249,7 +270,8 @@ names every slide that differs from your last good build, because editing one sl
 
 - **HTML only.** No PowerPoint or Google Slides; the motion is CSS and a small script.
 - **Slides live on a fixed stage.** A deck built as a scrolling web page has to be moved onto the 1920×1080 stage
-  first.
+  first. The one exception is reveal.js, which gets a smaller set of motions: no scenes, themes, mascot, buddy or films,
+  and no Markdown slides. It has not been run on a deck made by frontend-slides or another tool.
 - **Fonts load from Google Fonts** (Fontshare for `cream`), so a deck opened offline falls back to system fonts.
   `mono` uses Helvetica Neue, which Windows swaps for Arial (no light weight).
 - **A 16:9 deck is small on a phone held upright** (about a fifth of full size). For reading on a phone, send a
@@ -265,7 +287,7 @@ names every slide that differs from your last good build, because editing one sl
 |---|---|---|
 | Python 3 | `deck.py new`, `catalogue`, `bundle` | Copy `kit/` and `shell.html` by hand |
 | [Playwright](https://playwright.dev/python/) + Chromium | `check_deck.py`, `film.py`, `compare.py`, `motion_diff.py`, `thumbs.py` | The deck works; you just can't run the checks |
-| Pillow | `film.py` frame strips, `compare.py`, `thumbs.py` | Watch the deck yourself instead |
+| Pillow | `film.py` frame strips, `compare.py`, `thumbs.py`, `check_reveal.py` | Watch the deck yourself instead |
 
 ## 🔗 Related
 
@@ -279,6 +301,9 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 ## 📜 Version history
 
+- **1.11.0** (Dec 2026): add motion to a reveal.js deck without rebuilding it (`deck.py adapt`, `kit/host.css`,
+  `check_reveal.py`): entrances, rising words, count-ups, the key number, highlights, drawn lines and chart motions;
+  no scenes or themes there. `deck.py bundle` now leaves CDN links alone instead of stopping on them.
 - **1.10.0** (Dec 2026): the progress-bar buddy can be any of 40 characters (it was 8), in clothes you choose with `data-wear`, with four new faces
   (`wink`, `shy`, `grumpy`, `cool`). The drawings are a checked copy of the ones in [cutify-this](https://github.com/wan-huiyan/cutify-this). Every old name still
   works. A bundled deck grows by 29 KB (10 KB zipped). Decks already built don't change.
