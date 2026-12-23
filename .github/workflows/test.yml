@@ -19,6 +19,9 @@ jobs:
           node-version: "20"
       - name: Run the offline checks
         run: bash scripts/check.sh
+      # a note, not a failure: new drawings in cutify-this must not turn an unrelated pull request red here
+      - name: Are there newer buddy drawings in cutify-this?
+        run: node scripts/sync_core.mjs --live || echo "::warning::kit/buddy.js is behind cutify-this, or GitHub could not be read. To update it run node scripts/sync_core.mjs"
   # one machine per deck: each takes about two minutes, and check_deck.py is timing-based, so they don't share one
   deck:
     runs-on: ubuntu-latest

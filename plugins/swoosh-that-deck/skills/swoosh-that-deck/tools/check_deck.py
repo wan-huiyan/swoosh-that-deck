@@ -87,6 +87,7 @@ with sync_playwright() as pw:
     # the buddy on the progress bar (kit/buddy.js), in decks that have one: it can be picked up, put down and dropped, and its face follows
     if total > 2 and pg_has_buddy:
         pg = b.new_page(viewport={'width': 1440, 'height': 900}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        unknown = []; pg.on('console', lambda m: unknown.append(m.text) if m.text.startswith('buddy.js: no such') else None)
         pg.goto(url); pg.wait_for_timeout(1200)
         bd = lambda: pg.evaluate("(()=>{const e=document.querySelector('.buddy');return {face:e.dataset.face,held:e.classList.contains('by-held'),walk:e.classList.contains('by-walk'),cur:__deck.cur()}})()")
         want = lambda i, auto: pg.evaluate(f"document.querySelectorAll('.slide')[{i}].dataset.mood||'{auto}'")
@@ -94,13 +95,18 @@ with sync_playwright() as pw:
         def pull(to):  # pick it up by the head and carry it to a slide
             s = spot(); pg.mouse.move(s['x'], s['y']); pg.mouse.down(); pg.mouse.move(s['l'] + s['w'] * to / (total - 1), s['y'], steps=12)
         ok(bd()['face'] == want(0, 'sleepy'), f'buddy: its first face ({bd()})')
+        # the name and every item asked for in data-buddy and data-wear are really drawn: a name nobody knows would quietly become a cat, or nothing
+        got = pg.evaluate("(()=>{const p=document.getElementById('prog').dataset,e=document.querySelector('.buddy');return {asked:p.buddy,drawn:e.dataset.char,wear:(p.wear||'').split(/[\\s,]+/).filter(Boolean),on:e.querySelectorAll('.by-front>*,.by-behind>*').length}})()")
+        ok(got['asked'] == got['drawn'] and not unknown, f"buddy: it is the one asked for, in the clothes asked for ({got}{', unknown: ' + unknown[0] if unknown else ''})")
+        if got['wear']: ok(got['on'] > 0, f"buddy: its clothes are drawn ({got})")
         mid = total // 2; pull(mid); r = bd(); ok(r['held'] and r['cur'] == 0, f'buddy: picked up by the head, it is held and the slide stays ({r})')
         pg.keyboard.press('Escape'); pg.wait_for_timeout(200); r = bd(); pg.mouse.up(); ok(not r['held'] and r['cur'] == 0, f'buddy: Escape puts it back ({r})')
         pg.wait_for_timeout(1000); pull(mid); pg.mouse.up(); pg.wait_for_timeout(1600); r = bd()
         ok(r['cur'] == mid and not r['held'] and not r['walk'], f'buddy: dropped on slide {mid + 1}, the deck goes there and it stands still ({r})')
         s = spot(); pg.mouse.move(s['x'], s['y']); pg.mouse.down(); pg.mouse.up(); pg.wait_for_timeout(100); r = bd(); ok(r['face'] == 'love' and r['cur'] == mid, f'buddy: a click is a pat and does not move the deck ({r})')
         pg.keyboard.press('End'); pg.wait_for_timeout(1600); r = bd(); ok(r['face'] == want(total - 1, 'party'), f'buddy: its last face ({r})')
-        over = pg.evaluate("(()=>{const a=document.querySelector('.buddy').getBoundingClientRect(),c=document.getElementById('count').getBoundingClientRect();return a.right>c.left&&a.left<c.right&&a.bottom>c.top&&a.top<c.bottom})()")
+        # the drawing, not its 76px box: a flag or a balloon sticks out past the box
+        over = pg.evaluate("(()=>{const a=document.querySelector('.buddy svg>g').getBoundingClientRect(),c=document.getElementById('count').getBoundingClientRect();return a.right>c.left&&a.left<c.right&&a.bottom>c.top&&a.top<c.bottom})()")
         ok(not over, 'buddy: does not cover the slide counter at the end of the bar'); ok(not errs, f'buddy: no page errors {errs[:2]}'); pg.close()
     # reduced motion: everything visible quickly, counters at final value, no line drawing, no travelling dots, no auto-cycle
     ctx = b.new_context(viewport={'width': 1440, 'height': 900}, reduced_motion='reduce'); pg = ctx.new_page()
