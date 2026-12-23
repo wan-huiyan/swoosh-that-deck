@@ -15,14 +15,14 @@
 <td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#19"><img src="docs/readme/switch.gif" width="100%" alt="On a paper-white slide, a switch moves by itself from Same date to Same weekday, and minus 22% becomes plus 4%."/></a><br/><sub><b>A switch shows itself once</b>: the misleading view, then the fair one</sub></td>
 </tr>
 </table>
-<p align="center"><b>🐱 New in 1.9.0: somebody lives on the progress bar</b></p>
+<p align="center"><b>🐱 New in 1.10.0: forty characters for the progress bar, and clothes</b></p>
 
 <table>
 <tr>
 <td colspan="2" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html"><img src="docs/readme/buddy.gif" width="100%" alt="A pink heart sleeps at the start of the progress bar, wakes and walks when the slide changes, dangles from the pointer while the name of each slide shows above it, squeezes its eyes shut when pulled fast, gets dizzy when shaken, and lands."/></a><br/><sub><b>A buddy instead of a dot</b>: it walks from slide to slide. Pick it up, pull it fast, shake it, let it go</sub></td>
 </tr>
 <tr>
-<td colspan="2" align="center" valign="top"><img src="docs/readme/buddies.gif" width="100%" alt="A cat, a bunny, a chick, a frog, a ghost, a calendar, a heart and a star go through their faces together: happy, heart-eyed, surprised, worried, partying and asleep."/><br/><sub><b>Eight to choose from</b>, and you can set the face for each slide: <code>data-mood="worried"</code> on the one with the bad news</sub></td>
+<td colspan="2" align="center" valign="top"><img src="docs/readme/buddies.gif" width="100%" alt="Forty small characters in five rows, from a cat and a capybara to a boba tea and a robot, get dressed in hats, scarves and glasses, then go through their faces together: happy, heart-eyed, surprised, partying and asleep."/><br/><sub><b>Forty to choose from, 21 things to wear and 11 to hold</b>: <code>data-buddy="fox" data-wear="scarf, coffee"</code>. Set the face for a slide with <code>data-mood="worried"</code></sub></td>
 </tr>
 </table>
 <p align="center"><b>📊 From 1.8.0: charts that show the comparison</b></p>
@@ -279,6 +279,9 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 ## 📜 Version history
 
+- **1.10.0** (Dec 2026): the progress-bar buddy can be any of 40 characters (it was 8), in clothes you choose with `data-wear`, with four new faces
+  (`wink`, `shy`, `grumpy`, `cool`). The drawings are a checked copy of the ones in [cutify-this](https://github.com/wan-huiyan/cutify-this). Every old name still
+  works. A bundled deck grows by 29 KB (10 KB zipped). Decks already built don't change.
 - **1.9.0** (Dec 2026): a buddy on the progress bar (`buddy.js`): eight characters that walk when the slide changes, dangle when dragged and
   change face as the deck goes on, or per slide with `data-mood`. On by default in the three soft themes (delete `data-buddy` for the dot).
   Decks already built don't change.

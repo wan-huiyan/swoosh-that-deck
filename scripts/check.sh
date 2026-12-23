@@ -37,6 +37,24 @@ PY
 }
 check "manifests agree (name, version, source path)" versions
 
+check "the buddy core is the one from cutify-this (scripts/sync_core.mjs)" node scripts/sync_core.mjs --check
+
+# every character, face, piece of clothing and prop draws; the first eight names still work; SKILL.md lists exactly what the kit has
+buddy_names() { node - "$S/kit/buddy.js" "$S/SKILL.md" <<'JS'
+const fs = require('fs'), [, , kit, skill] = process.argv, src = fs.readFileSync(kit, 'utf8'), md = fs.readFileSync(skill, 'utf8'), errs = [];
+const core = src.slice(src.indexOf('  /* ---- buddy core:'), src.indexOf('/* ---- end of buddy core ---- */'));
+const { LOOKS, MOODS, WEAR, HOLD, still, wearing } = new Function(core + '\nreturn { LOOKS, MOODS, WEAR, HOLD, still, wearing };')();
+for (const n of ['cat', 'bunny', 'chick', 'frog', 'ghost', 'calendar', 'heart', 'star']) if (!Object.hasOwn(LOOKS, n)) errs.push('gone since 1.9.0: ' + n);
+for (const n in LOOKS) { for (const mood of MOODS) if (/undefined|NaN/.test(still(n, { mood }))) errs.push(`${n} ${mood} draws badly`);
+  for (const w of [...Object.keys(WEAR), ...Object.keys(HOLD)]) { const d = wearing(LOOKS[n], [w], 'Hi'), all = d.front + d.hold + d.back; if (!all || /undefined|NaN/.test(all)) errs.push(`${n} in ${w} draws badly`); } }
+for (const [label, names] of Object.entries({ Characters: Object.keys(LOOKS), Faces: MOODS.filter(m => m !== 'whee' && m !== 'dizzy'), Wear: Object.keys(WEAR), Hold: Object.keys(HOLD) })) {
+  const row = md.split('\n').find(l => l.startsWith(`| **${label}** (${names.length}) |`)); if (!row) { errs.push(`SKILL.md has no "${label} (${names.length})" row`); continue; }
+  const said = [...row.matchAll(/`([a-z]+)`/g)].map(m => m[1]), odd = [...names.filter(n => !said.includes(n)), ...said.filter(n => !names.includes(n))]; if (odd.length) errs.push(`SKILL.md ${label}: ${odd.join(', ')}`); }
+if (errs.length) { console.log(errs.slice(0, 7).join('\n')); process.exit(1); }
+JS
+}
+check "every buddy draws every face and all its clothes, the 1.9.0 names still work, and SKILL.md lists them all" buddy_names
+
 new_and_bundle() { local th rc=0
   "$PY" $S/tools/deck.py new "$TMP/blank" --theme neon >/dev/null || return 1
   grep -q 'data-theme="neon"' "$TMP/blank/deck.html" || { echo "blank deck: theme not set"; return 1; }
@@ -45,6 +63,8 @@ new_and_bundle() { local th rc=0
   case $out in *"unresolved local refs: none"*) ;; *) echo "$out"; rc=1;; esac
   for th in ember neon mono cream scrapbook quest; do
     "$PY" $S/tools/deck.py catalogue "$TMP/$th" --theme $th >/dev/null || return 1
+    # ember is dressed up here, so the browser checks also see a buddy in clothes; neon and mono keep the plain dot
+    [ $th != ember ] || "$PY" -c 'import sys; p = sys.argv[1]; s = open(p).read(); assert s.count("<div id=\"prog\">") == 1; open(p, "w").write(s.replace("<div id=\"prog\">", "<div id=\"prog\" data-buddy=\"capybara\" data-wear=\"wizard, scarf, flag\">"))' "$TMP/$th/deck.html" || return 1
     grep -q "data-theme=\"$th\"" "$TMP/$th/deck.html" || { echo "$th: theme not set"; return 1; }
     out=$("$PY" $S/tools/deck.py bundle "$TMP/$th/deck.html") || return 1
     case $out in *"unresolved local refs: none"*) ;; *) echo "$out"; rc=1;; esac

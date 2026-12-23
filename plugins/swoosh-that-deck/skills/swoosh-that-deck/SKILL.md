@@ -1,6 +1,6 @@
 ---
 name: swoosh-that-deck
-version: "1.9.0"
+version: "1.10.0"
 description: >-
   Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
   draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh
@@ -9,7 +9,7 @@ description: >-
   its chart. You design the slides; this adds the motion
   (classes and attributes on plain HTML) with choreography rules, reduced motion, one-file bundling
   and checks that can fail. Six themes: three soft ones (scrapbook, the default; quest; cream) with a light /
-  dark switch, a pixel mascot that says a slide's point, a buddy with moods that walks the progress bar and a tab icon each, and three plain ones. Use to add motion to an HTML deck or build one with motion. PowerPoint is
+  dark switch, a pixel mascot that says a slide's point, a buddy with moods and clothes that walks the progress bar and a tab icon each, and three plain ones. Use to add motion to an HTML deck or build one with motion. PowerPoint is
   not covered; one captioned explainer animation inside a slide is wiggle-that-diagram.
 metadata:
   short-description: Motion for HTML slide decks
@@ -274,9 +274,21 @@ stays in its start state until `k.entrance()`. Style the layer under `.scene-on`
 would land on. For a picture of that slide too, run `thumbs.py` after the last edit, then bundle. `data-noscrub` on `#prog` turns it off;
 `data-peek="…"` on a slide changes the name shown.
 
-**A buddy on the bar** (`buddy.js`, loaded after `tricks.js`): a little character stands where the dot was. `<div id="prog" data-buddy="cat">`;
-`cat` `bunny` `chick` `frog` `ghost` `calendar` `heart` `star`. `deck.py` sets one for the soft themes (cream: calendar, scrapbook: heart, quest: star);
-delete `data-buddy` for the plain dot, which the plain themes keep.
+**A buddy on the bar** (`buddy.js`, loaded after `tricks.js`): a little character stands where the dot was, in the clothes you give it.
+`<div id="prog" data-buddy="fox" data-wear="scarf, coffee">`. `deck.py` sets a character for the soft themes (cream: calendar, scrapbook: heart,
+quest: star), undressed; change `data-buddy`, or delete it for the plain dot, which the plain themes keep.
+
+| | Names |
+|---|---|
+| **Characters** (40) | animals `cat` `bunny` `chick` `frog` `bear` `panda` `fox` `shiba` `hamster` `koala` `pig` `capybara` `penguin` `sheep` `axolotl` `octopus` `bee` `dino` `unicorn` · food `strawberry` `avocado` `toast` `onigiri` `boba` `egg` `mushroom` `pudding` · things `ghost` `calendar` `heart` `mug` `letter` `bulb` `robot` · sky `star` `cloud` `moon` `sun` · plants `cactus` `sprout` |
+| **Wear** (21) | on the head `crown` `party` `beanie` `beret` `straw` `chef` `grad` `wizard` `santa` `antlers` `halo` `leaf` · by the ear `bow` `flower` · on the face `glasses` `shades` `hearts` · neck `scarf` `bowtie` `bell` · ears `headphones` |
+| **Hold** (11) | `balloon` `flag` `coffee` `magnifier` `pencil` `umbrella` `gift` `daisy` `wand` `mail` `sign` (its words: `data-sign="Hello"`, up to 6 letters) |
+| **Faces** (13) | `sleepy` `happy` `focus` `hmm` `worried` `sad` `wow` `love` `party` `wink` `shy` `grumpy` `cool` |
+
+- **Pick one that belongs to the talk:** `bulb` for ideas, `mug` for a morning update, `sprout` for growth, a client's own animal. One character for the whole deck.
+- **One thing to wear and one to hold is plenty.** At 76px a third is clutter. Two hats land on top of each other. A hat you choose replaces the party hat on the last slide.
+- **The `sign` covers part of the face,** and on wide-eyed ones (`capybara`, `frog`) a whole eye. `flag`, `mail` or `coffee` leave the face clear.
+- A misspelt name gives a cat, or no clothes, with a warning in the console; `check_deck.py` fails on it.
 
 | When | What it does |
 |---|---|
@@ -286,12 +298,13 @@ delete `data-buddy` for the plain dot, which the plain themes keep.
 | nothing | it blinks now and then. Only the sleeper on the cover has a loop (its z's) |
 
 Its face: asleep on the first slide, happy, focused past half way, heart-eyed near the end, a party on the last. **Set the ones that matter by hand:**
-`data-mood="…"` on the slide: `sleepy` `happy` `focus` `hmm` `worried` `sad` `wow` `love` `party`.
+`data-mood="…"` on the slide, any of the 13 faces above.
 - **Match the news.** A grin over "some old results may be wrong" undoes the slide. Bad news gets `worried`, an open question `hmm`, a surprise `wow`.
 - **A last slide that asks for a decision or lists what's unchecked** may want `focus` or `happy` instead of the party.
 - **Leave it off** for a client's own brand, a formal board deck, or news that hurts somebody (job cuts, an incident). When unsure, ask.
 - With a buddy on, the counter moves down beside the bar and the bar ends before it, so the buddy never covers the number.
 - **Adding it to an older deck:** copy this version's `tricks.js` too. With an older one the buddy walks but can't be picked up, and nothing warns you.
+- **A deck that already has a buddy** needs only the new `buddy.js` for the new characters and clothes. Every old name still works.
 - `check_deck.py` picks it up, drops it, presses Escape and pats it in any deck that has one.
 
 **The fifteen films:** `strata` `topo` `synapse` `roots` `murmur` `ripple` `crowd` `startrails` `attractor` `flow` `cloud` `windows` `weave`
@@ -395,7 +408,7 @@ uv run --quiet --with playwright --with pillow python3 -I <skill>/tools/thumbs.p
 - `film.py`: one strip of 5 frames per listed slide in `frames/` (for a scene, spread the times over its length) — look at each strip; a check that passes does
   not prove the slide looks right. Check one dark and one light slide per theme, and a cream deck in both modes.
 - Text that fits by eye can still run into the counter and progress bar along the bottom (ember, neon, cream):
-  on each slide, the lowest element should end above the top of `#count`, or 130px from the bottom of the stage when a buddy walks the bar. Measure it in the browser rather than
+  on each slide, the lowest element should end above the top of `#count`, or 145px from the bottom of the stage when a buddy walks the bar (its hat reaches 142). Measure it in the browser rather than
   judging from a thumbnail.
 - Windows: Helvetica Neue falls back to Arial, which has no Light weight, so `mono` titles show as Regular there.
   If a Windows audience matters, load a light web font (e.g. Inter 300) and set `--sans` on `[data-theme="mono"]`.
