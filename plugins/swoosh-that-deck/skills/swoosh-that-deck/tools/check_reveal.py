@@ -121,6 +121,10 @@ if '--offline' not in sys.argv:
                     if not press(key): break
             walk.append(seen)
         ok(walk[0] == walk[1] and len(set(walk[0])) >= len(where), f'{len(walk[0]) - 1} key presses walk the same {len(set(walk[0]))} states in both decks')
+        # reveal's overview shows every slide at once: each must be finished there
+        p1.evaluate('Reveal.slide(0,0,-1); Reveal.toggleOverview(true)'); p1.wait_for_timeout(300)
+        left = p1.evaluate("[...document.querySelectorAll('.reveal .a,.reveal .kt .c')].filter(e=>+getComputedStyle(e).opacity<.99).length")
+        ok(not left, f'overview: every slide finished ({left} elements still hidden)')
         p1.close()
 
         # reduced motion and print: nothing hidden, nothing moving, final numbers

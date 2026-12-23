@@ -35,7 +35,7 @@
 .reveal .dot{fill:var(--accent)}
 
 /* reveal's overview shows every slide at once, and printing wants them finished */
-.kit-on.overview .a,.kit-on.overview .kt .c{opacity:1;transform:none;filter:none;clip-path:none}
+.kit-on.overview .a,.kit-on.overview .kt .c{opacity:1;transform:none;filter:none;clip-path:none;transition:none}
 .kit-on .noanim *{transition:none!important}
 @media print{
   .kit-on .a,.kit-on .kt .c{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}

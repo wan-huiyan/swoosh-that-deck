@@ -12,7 +12,7 @@ get a smaller set: entrances, rising headlines, count-ups, highlights, drawn lin
 <p align="center"><img src="docs/readme/reveal-before-after.png" width="100%" alt="Two slides of a plain reveal.js deck at 0.25, 0.8, 1.5 and 4.5 seconds after arriving. Without the kit each slide is finished at once. With the kit the three boxes of a process arrive in turn with the lines drawing between them, and three chart bars grow with their numbers riding on top. At 4.5 seconds both versions look the same."/></p>
 
 The [made-up sample deck](examples/reveal/) before and after, with no element or word changed. The check that made this
-picture also fails if a finished slide moves or the same keys reach a different slide:
+picture also fails if a finished slide has something out of place or the same keys reach a different slide:
 
 ```bash
 S=plugins/swoosh-that-deck/skills/swoosh-that-deck
