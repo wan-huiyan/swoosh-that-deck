@@ -66,7 +66,7 @@ def new(folder: Path, theme: str, source: str = 'shell.html'):
 def adapt(deck: Path):
     """A reveal.js deck keeps its own slides: add the motion kit's two tags (host mode, see kit/motion.js)."""
     html = deck.read_text()
-    if not re.search(r'class="(?:[^"]* )?reveal[" ]', html) or '</body>' not in html:
+    if not re.search(r"""class=(["'])(?:[^"']* )?reveal(?: [^"']*)?\1""", html) or '</body>' not in html:
         sys.exit(f'{deck}: no <div class="reveal"> and </body>, so this is not a reveal.js deck I can add to')
     out = deck.with_name(deck.stem + '.motion.html')
     if out.exists():
@@ -76,7 +76,8 @@ def adapt(deck: Path):
     for f in ('host.css', 'motion.js', 'charts.css', 'charts.js'):
         shutil.copy(SKILL / 'kit' / f, kit / f)
     head, tail = html.rsplit('</body>', 1)
-    head = head.replace('</head>', '<link rel="stylesheet" href="kit/host.css">\n</head>', 1)
+    link = '<link rel="stylesheet" href="kit/host.css">\n'
+    head = head.replace('</head>', link + '</head>', 1) if '</head>' in head else head + link  # </head> is optional in HTML
     out.write_text(head + '<script src="kit/motion.js"></script>\n</body>' + tail)
     print(out)
 

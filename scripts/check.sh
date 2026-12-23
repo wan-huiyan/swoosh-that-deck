@@ -106,6 +106,10 @@ adapt_and_bundle() { local out f
   case $out in *"unresolved local refs: none"*) ;; *) echo "$out"; return 1;; esac
   grep -q 'src="https://cdn.jsdelivr.net/npm/reveal.js' "$TMP/talk.motion.single.html" || { echo "bundle: the CDN link is gone"; return 1; }
   grep -q 'kit-on' "$TMP/talk.motion.single.html" || { echo "bundle: kit not inlined"; return 1; }
+  printf "<title>t</title><body><div class='reveal has-dark'></div></body>" > "$TMP/short.html"
+  "$PY" $S/tools/deck.py adapt "$TMP/short.html" >/dev/null && grep -q 'href="kit/host.css"' "$TMP/short.motion.html" || { echo "adapt: no stylesheet added to a deck without </head>"; return 1; }
+  printf '<html><head></head><body><div class="reveal-notes"></div></body></html>' > "$TMP/notes.html"
+  ! "$PY" $S/tools/deck.py adapt "$TMP/notes.html" >/dev/null 2>&1 || { echo "adapt took class reveal-notes for a reveal.js deck"; return 1; }
   printf '<html><head></head><body><section class="slide">x</section></body></html>' > "$TMP/plain.html"
   ! "$PY" $S/tools/deck.py adapt "$TMP/plain.html" >/dev/null 2>&1 || { echo "adapt accepted a deck that is not reveal.js"; return 1; }; }
 check "deck.py adapt adds the kit to a reveal.js deck, and bundle leaves its CDN links alone" adapt_and_bundle
