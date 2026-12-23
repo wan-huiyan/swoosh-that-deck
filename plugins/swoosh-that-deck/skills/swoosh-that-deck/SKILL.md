@@ -287,7 +287,7 @@ quest: star), undressed; change `data-buddy`, or delete it for the plain dot, wh
 
 - **Pick one that belongs to the talk:** `bulb` for ideas, `mug` for a morning update, `sprout` for growth, a client's own animal. One character for the whole deck.
 - **One thing to wear and one to hold is plenty.** At 76px a third is clutter. Two hats land on top of each other. A hat you choose replaces the party hat on the last slide.
-- **The `sign` covers part of the face,** and on wide-eyed ones (`capybara`, `frog`) a whole eye. `flag`, `mail` or `coffee` leave the face clear.
+- **The `sign` covers one eye** on every character except `letter`, `mushroom` and `sprout`. On the others, use `flag`, `mail` or `coffee`.
 - A misspelt name gives a cat, or no clothes, with a warning in the console; `check_deck.py` fails on it.
 
 | When | What it does |
@@ -408,7 +408,7 @@ uv run --quiet --with playwright --with pillow python3 -I <skill>/tools/thumbs.p
 - `film.py`: one strip of 5 frames per listed slide in `frames/` (for a scene, spread the times over its length) — look at each strip; a check that passes does
   not prove the slide looks right. Check one dark and one light slide per theme, and a cream deck in both modes.
 - Text that fits by eye can still run into the counter and progress bar along the bottom (ember, neon, cream):
-  on each slide, the lowest element should end above the top of `#count`, or 145px from the bottom of the stage when a buddy walks the bar (its hat reaches 142). Measure it in the browser rather than
+  on each slide, the lowest element should end above the top of `#count`, or 150px from the bottom of the stage when a buddy walks the bar (the tallest hat reaches 142, 146 in mono). Measure it in the browser rather than
   judging from a thumbnail.
 - Windows: Helvetica Neue falls back to Arial, which has no Light weight, so `mono` titles show as Regular there.
   If a Windows audience matters, load a light web font (e.g. Inter 300) and set `--sans` on `[data-theme="mono"]`.
