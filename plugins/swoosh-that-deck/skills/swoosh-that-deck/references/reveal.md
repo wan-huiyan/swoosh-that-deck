@@ -1,0 +1,55 @@
+# Adding motion to a reveal.js deck
+
+The deck keeps its own slides, theme, layout, keys, fragments and address bar. The kit only plays each slide's
+entrance when reveal.js shows it. This is a smaller set of motions than on the kit's own stage.
+
+```bash
+python3 <skill>/tools/deck.py adapt talk.html
+```
+This copies `kit/host.css`, `kit/motion.js`, `kit/charts.css` and `kit/charts.js` beside the deck and writes
+`talk.motion.html`, which is the deck plus two tags: `host.css` in the head and `motion.js` after the deck's own
+scripts. `talk.html` is not changed. Then add classes and attributes to the slides in `talk.motion.html`, as on
+any kit deck. For chart motions, also add `<link rel="stylesheet" href="kit/charts.css">` and, after `motion.js`,
+`<script src="kit/charts.js"></script>`.
+
+## What works
+
+| Motion | Markup | Note |
+|---|---|---|
+| entrances and stagger | `class="a" data-a="up"`, `data-stagger` | |
+| headline rises word by word | `class="kt words"` | Plain `.kt` (letter by letter) loses the font's kerning, so the finished headline sits a hair differently |
+| count-up | `<span class="count" data-to="1240" data-sep>1,240</span>` | Leave the final number as the text: print and reduced motion show it |
+| the one number to read | `class="keynum"` | Takes the accent colour, also with reduced motion |
+| marker under a phrase | `class="hl"` | |
+| line draws itself, dot travels | `<path class="draw" data-dot>` | |
+| a number rides its bar | `data-ride` with `charts.js` | The other five chart motions load the same way; they have not been checked on a reveal.js deck |
+
+The accent is the reveal theme's link colour. To change it: `.reveal{--accent:#b84f42}`.
+
+## Not covered
+
+- Scenes, the six themes, the bar and tile components, the mascot, the buddy, films, tricks and auto-cycling sets.
+  They need the kit's own stage.
+- Slides written in Markdown, or added by script after the page loads: the kit reads the slides once.
+- `check_deck.py`, `film.py`, `compare.py`, `motion_diff.py` and `thumbs.py`. They expect the kit's stage.
+
+## Two traps
+
+- `class="a"` on an SVG element that has its own `transform` attribute replaces that transform. Put the class on a
+  `<g>` around it.
+- Motion inside a `.fragment` plays when the slide arrives, not when the fragment appears.
+
+## Check before sending
+
+```bash
+uv run --quiet --with playwright --with pillow python3 -I <skill>/tools/check_reveal.py talk.html talk.motion.html --frames frames.png
+python3 <skill>/tools/deck.py bundle talk.motion.html
+```
+`check_reveal.py` fails if an element or word changed, if a finished slide moved or looks different, if a slide with
+motion classes does not move, or if the same key presses reach different slides. It also opens the deck with reduced
+motion and with `?print-pdf`. Look at `frames.png` too. `bundle` inlines local files; a reveal.js loaded from a CDN
+stays a link, so that file needs the network.
+
+Checked with reveal.js 4.6.1, 5.2.1 and 6.0.2 on the made-up sample deck in the repository's `examples/reveal/`
+(a `data-ride` chart, one vertical stack, one fragment). It has not been run on a deck made by frontend-slides or
+any other tool.
