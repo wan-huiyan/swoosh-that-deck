@@ -13,6 +13,8 @@ SKILL = Path(__file__).resolve().parent.parent
 THEMES = ('scrapbook', 'quest', 'cream', 'ember', 'neon', 'mono')
 # themes with the pixel mascot in the wordmark, their own fonts and a tab icon
 SOFT = ('cream', 'scrapbook', 'quest')
+# who walks along the progress bar in each of them (kit/buddy.js); the plain themes keep the dot
+BUDDIES = {'cream': 'calendar', 'scrapbook': 'heart', 'quest': 'star'}
 GOOGLE_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
                 '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">')
 # cream's type (Cabinet Grotesk titles, Satoshi text) comes from Fontshare, and its wordmark carries the pixel mascot.
@@ -43,13 +45,14 @@ def new(folder: Path, theme: str, source: str = 'shell.html'):
         sys.exit(f'unknown theme {theme!r}: use ' + ', '.join(THEMES))
     folder.mkdir(parents=True, exist_ok=True)
     (folder / 'kit').mkdir(exist_ok=True)
-    for f in ('motion.css', 'motion.js', 'tricks.css', 'tricks.js', 'charts.css', 'charts.js', 'films.js'):
+    for f in ('motion.css', 'motion.js', 'tricks.css', 'tricks.js', 'charts.css', 'charts.js', 'films.js', 'buddy.js'):
         shutil.copy(SKILL / 'kit' / f, folder / 'kit' / f)
     html = (SKILL / 'kit' / source).read_text()
     html = html.replace('data-theme="ember"', f'data-theme="{theme}"', 1)
     if theme in SOFT:
         assert GOOGLE_FONTS in html, 'font links in the kit page changed: update GOOGLE_FONTS in deck.py'
         html = html.replace(GOOGLE_FONTS, THEME_FONTS[theme] + '\n' + THEME_ICONS[theme], 1)
+        html = html.replace('<div id="prog">', f'<div id="prog" data-buddy="{BUDDIES[theme]}">', 1)
         html = html.replace('<div id="wordmark">', '<div id="wordmark"><svg class="mascot" aria-hidden="true"><use href="#m-happy"/></svg>', 1)
     out = folder / 'deck.html'
     if out.exists():

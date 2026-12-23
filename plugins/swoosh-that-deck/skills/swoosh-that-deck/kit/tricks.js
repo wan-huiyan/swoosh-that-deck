@@ -98,14 +98,15 @@
   const aria = n => { hit.setAttribute('aria-valuenow', n + 1); hit.setAttribute('aria-valuetext', `Slide ${n + 1}: ${names[n]}`); };
   hit.removeAttribute('aria-hidden'); hit.tabIndex = 0; for (const [a, v] of Object.entries({ role: 'slider', 'aria-label': 'Go to slide', 'aria-valuemin': 1, 'aria-valuemax': N })) hit.setAttribute(a, v);
   slides.forEach((s, i) => D.onEnter(s, () => aria(i)));
-  let drag = false, at = -1, id = null; const frac = e => { const r = prog.getBoundingClientRect(); return clamp((e.clientX - r.left) / r.width); };
+  let drag = false, at = -1, id = null, off = 0; const frac = e => { const r = prog.getBoundingClientRect(); return clamp((e.clientX - off - r.left) / r.width); };
+  const tell = (type, e, go) => prog.dispatchEvent(new CustomEvent('scrub', { detail: { type, x: e?.clientX, n: at, go } }));          // buddy.js listens
   const show = f => { const n = Math.round(f * (N - 1)), w = prog.offsetWidth, x = drag ? f * w : n / (N - 1) * w, L = prog.offsetLeft;
     if (n !== at) { at = n; if (sheet) sheet.style.transform = `translate(${-(n % COLS) * 430}px,${-Math.floor(n / COLS) * 241.667}px)`; num.textContent = n + 1; name.textContent = names[n]; }
     tick.style.transform = `translateX(${n / (N - 1) * w}px)`; peek.style.transform = `translateX(${Math.max(240 - L, Math.min(1680 - L, x))}px)`; if (drag) fill.style.width = f * 100 + '%'; prog.classList.add('hot'); };
-  const hide = () => { prog.classList.remove('hot'); at = -1; };
-  const end = go => { if (!drag) return; const n = at; drag = false; hit.blur(); prog.classList.remove('drag'); fill.style.transition = ''; try { hit.releasePointerCapture(id); } catch {} if (go && n >= 0 && n !== D.cur()) D.go(n); else fill.style.width = D.cur() / (N - 1) * 100 + '%'; hide(); };
-  hit.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); drag = true; id = e.pointerId; try { hit.setPointerCapture(id); } catch {} prog.classList.add('drag'); fill.style.transition = 'none'; show(frac(e)); });
-  hit.addEventListener('pointermove', e => { if (drag && e.pointerId === id && lost(e)) end(false); else if (drag ? e.pointerId === id : e.pointerType === 'mouse') show(frac(e)); }); hit.addEventListener('lostpointercapture', () => end(false));
+  const hide = () => { prog.classList.remove('hot'); at = -1; tell('leave'); };
+  const end = go => { if (!drag) return; const n = at; drag = false; off = 0; tell('end', null, go && n >= 0 && n !== D.cur()); hit.blur(); prog.classList.remove('drag'); fill.style.transition = ''; try { hit.releasePointerCapture(id); } catch {} if (go && n >= 0 && n !== D.cur()) D.go(n); else fill.style.width = D.cur() / (N - 1) * 100 + '%'; hide(); };
+  hit.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); drag = true; id = e.pointerId; try { hit.setPointerCapture(id); } catch {} prog.classList.add('drag'); fill.style.transition = 'none'; const g = e.target.closest('.p-grip')?.getBoundingClientRect(); off = g ? e.clientX - g.left - g.width / 2 : 0; show(frac(e)); tell('start', e); });
+  hit.addEventListener('pointermove', e => { if (drag && e.pointerId === id && lost(e)) end(false); else if (drag ? e.pointerId === id : e.pointerType === 'mouse') { show(frac(e)); tell(drag ? 'move' : 'hover', e); } }); hit.addEventListener('lostpointercapture', () => end(false));
   hit.addEventListener('pointerup', e => e.pointerId === id && end(true)); hit.addEventListener('pointercancel', () => end(false)); hit.addEventListener('pointerleave', () => drag || hide());
   addEventListener('blur', () => { end(false); hide(); });
   addEventListener('keydown', e => { if (!drag) return; e.stopImmediatePropagation(); e.preventDefault(); if (e.key === 'Escape') end(false); }, true);

@@ -76,6 +76,7 @@ with sync_playwright() as pw:
             over:[...s.querySelectorAll('.opener,.full,.crowd-cv')].filter(e=>getComputedStyle(e).display!=='none').length,
             chrome:+getComputedStyle(document.getElementById('chrome')||s).opacity}}""")
         ok(left == {'on': False, 'hidden': 0, 'over': 0, 'chrome': 1}, L + f' ends on the finished slide ({left})')
+    pg_has_buddy = pg.evaluate("!!document.querySelector('.buddy')&&!!document.querySelector('.p-grip')")
     ok(not errs, f'scenes: no page errors {errs[:2]}'); pg.close()
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True); pg = ctx.new_page()
     pg.goto(url); pg.wait_for_timeout(1200); cur = lambda: pg.evaluate("window.__deck.cur()")
@@ -83,6 +84,24 @@ with sync_playwright() as pw:
     pg.evaluate(SWIPE, [300, 600]); pg.wait_for_timeout(500); ok(cur() == 0, 'swipe down -> slide 1')
     pg.evaluate(SWIPE, [600, 570]); pg.wait_for_timeout(500); ok(cur() == 0, 'tiny 30px swipe does nothing')
     ctx.close()
+    # the buddy on the progress bar (kit/buddy.js), in decks that have one: it can be picked up, put down and dropped, and its face follows
+    if total > 2 and pg_has_buddy:
+        pg = b.new_page(viewport={'width': 1440, 'height': 900}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.goto(url); pg.wait_for_timeout(1200)
+        bd = lambda: pg.evaluate("(()=>{const e=document.querySelector('.buddy');return {face:e.dataset.face,held:e.classList.contains('by-held'),walk:e.classList.contains('by-walk'),cur:__deck.cur()}})()")
+        want = lambda i, auto: pg.evaluate(f"document.querySelectorAll('.slide')[{i}].dataset.mood||'{auto}'")
+        spot = lambda: pg.evaluate("(()=>{const r=document.querySelector('.p-grip').getBoundingClientRect(),p=document.getElementById('prog').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+12,l:p.left,w:p.width}})()")
+        def pull(to):  # pick it up by the head and carry it to a slide
+            s = spot(); pg.mouse.move(s['x'], s['y']); pg.mouse.down(); pg.mouse.move(s['l'] + s['w'] * to / (total - 1), s['y'], steps=12)
+        ok(bd()['face'] == want(0, 'sleepy'), f'buddy: its first face ({bd()})')
+        mid = total // 2; pull(mid); r = bd(); ok(r['held'] and r['cur'] == 0, f'buddy: picked up by the head, it is held and the slide stays ({r})')
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(200); r = bd(); pg.mouse.up(); ok(not r['held'] and r['cur'] == 0, f'buddy: Escape puts it back ({r})')
+        pg.wait_for_timeout(1000); pull(mid); pg.mouse.up(); pg.wait_for_timeout(1600); r = bd()
+        ok(r['cur'] == mid and not r['held'] and not r['walk'], f'buddy: dropped on slide {mid + 1}, the deck goes there and it stands still ({r})')
+        s = spot(); pg.mouse.move(s['x'], s['y']); pg.mouse.down(); pg.mouse.up(); pg.wait_for_timeout(100); r = bd(); ok(r['face'] == 'love' and r['cur'] == mid, f'buddy: a click is a pat and does not move the deck ({r})')
+        pg.keyboard.press('End'); pg.wait_for_timeout(1600); r = bd(); ok(r['face'] == want(total - 1, 'party'), f'buddy: its last face ({r})')
+        over = pg.evaluate("(()=>{const a=document.querySelector('.buddy').getBoundingClientRect(),c=document.getElementById('count').getBoundingClientRect();return a.right>c.left&&a.left<c.right&&a.bottom>c.top&&a.top<c.bottom})()")
+        ok(not over, 'buddy: does not cover the slide counter at the end of the bar'); ok(not errs, f'buddy: no page errors {errs[:2]}'); pg.close()
     # reduced motion: everything visible quickly, counters at final value, no line drawing, no travelling dots, no auto-cycle
     ctx = b.new_context(viewport={'width': 1440, 'height': 900}, reduced_motion='reduce'); pg = ctx.new_page()
     pg.goto(url); pg.wait_for_timeout(1000)
@@ -100,6 +119,10 @@ with sync_playwright() as pw:
         # a typographic minus (U+2212) in data-pre is a correct counter, not a failure
         cnt_ok = all(c[0].replace('%', '').replace(',', '').strip().lstrip('+−-≈£$€~ ').startswith(str(abs(float(c[1]))).rstrip('0').rstrip('.')) for c in r['counts'])
         ok(r['hidden'] == 0 and r['drawing'] == 0 and r['dots'] == 0 and r['scene'] == 0 and cnt_ok, f'reduced motion slide {i+1}: {r}')
+    if pg_has_buddy:
+        pg.evaluate('window.__deck.go(1)'); pg.wait_for_timeout(100)
+        moving = pg.evaluate("document.querySelector('.buddy').getAnimations({subtree:true}).filter(a=>a.playState==='running'&&a.effect.getComputedTiming().duration>20).length")
+        ok(moving == 0, f'reduced motion: the buddy changes its face and nothing else moves ({moving} running)')
     ctx.close(); b.close()
 print('\nALL PASS' if not fails else f'\n{len(fails)} FAIL: {fails}')
 sys.exit(1 if fails else 0)

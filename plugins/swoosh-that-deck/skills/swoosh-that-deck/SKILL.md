@@ -1,6 +1,6 @@
 ---
 name: swoosh-that-deck
-version: "1.8.0"
+version: "1.9.0"
 description: >-
   Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
   draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh
@@ -9,7 +9,7 @@ description: >-
   its chart. You design the slides; this adds the motion
   (classes and attributes on plain HTML) with choreography rules, reduced motion, one-file bundling
   and checks that can fail. Six themes: three soft ones (scrapbook, the default; quest; cream) with a light /
-  dark switch, a pixel mascot that says a slide's point and a tab icon each, and three plain ones. Use to add motion to an HTML deck or build one with motion. PowerPoint is
+  dark switch, a pixel mascot that says a slide's point, a buddy with moods that walks the progress bar and a tab icon each, and three plain ones. Use to add motion to an HTML deck or build one with motion. PowerPoint is
   not covered; one captioned explainer animation inside a slide is wiggle-that-diagram.
 metadata:
   short-description: Motion for HTML slide decks
@@ -96,7 +96,7 @@ and each has a tab icon (`deck.py` adds it). All three switch light / dark on **
 |---|---|---|
 | Colours | peach desk `#f4e3da`, paper `#fffaf3`, plum dark slides `#3b2a38`, rose `#ee8fa6` (text on light: `#b8476a`), lilac `#cdb8ee`, butter `#fbe3a0` | night `#1a1931` / `#2b2a55`, lilac light slides `#f5f0fb`, gold `#ffd36e`, pink `#f7a9c4` (text on light: `#b0436d`) |
 | Type | Caveat 700 titles (handwritten) over Atkinson Hyperlegible | Nunito 900 titles and text, Silkscreen for small labels |
-| Extras | washi tape on light cards, a heart riding the progress bar, hearts and sparkles drifting on covers | twinkling star backgrounds, a pixel star on the progress bar, pixel stars drifting on covers |
+| Extras | washi tape on light cards, a heart with a face walking the progress bar, hearts and sparkles drifting on covers | twinkling star backgrounds, a star with a face on the progress bar, pixel stars drifting on covers |
 
 `check.sh` fails if scrapbook or quest reuses a colour from ember, neon or mono.
 
@@ -274,6 +274,26 @@ stays in its start state until `k.entrance()`. Style the layer under `.scene-on`
 would land on. For a picture of that slide too, run `thumbs.py` after the last edit, then bundle. `data-noscrub` on `#prog` turns it off;
 `data-peek="…"` on a slide changes the name shown.
 
+**A buddy on the bar** (`buddy.js`, loaded after `tricks.js`): a little character stands where the dot was. `<div id="prog" data-buddy="cat">`;
+`cat` `bunny` `chick` `frog` `ghost` `calendar` `heart` `star`. `deck.py` sets one for the soft themes (cream: calendar, scrapbook: heart, quest: star);
+delete `data-buddy` for the plain dot, which the plain themes keep.
+
+| When | What it does |
+|---|---|
+| the slide changes | it walks there, looking the way it goes, then stands still |
+| picked up and dragged | it dangles and swings behind the hand, and tries on the face of each slide it passes |
+| pulled fast / shaken / let go / clicked | whee / dizzy / a squash as it lands / a pat (hearts) |
+| nothing | it blinks now and then. Only the sleeper on the cover has a loop (its z's) |
+
+Its face: asleep on the first slide, happy, focused past half way, heart-eyed near the end, a party on the last. **Set the ones that matter by hand:**
+`data-mood="…"` on the slide: `sleepy` `happy` `focus` `hmm` `worried` `sad` `wow` `love` `party`.
+- **Match the news.** A grin over "some old results may be wrong" undoes the slide. Bad news gets `worried`, an open question `hmm`, a surprise `wow`.
+- **A last slide that asks for a decision or lists what's unchecked** may want `focus` or `happy` instead of the party.
+- **Leave it off** for a client's own brand, a formal board deck, or news that hurts somebody (job cuts, an incident). When unsure, ask.
+- With a buddy on, the counter moves down beside the bar and the bar ends before it, so the buddy never covers the number.
+- **Adding it to an older deck:** copy this version's `tricks.js` too. With an older one the buddy walks but can't be picked up, and nothing warns you.
+- `check_deck.py` picks it up, drops it, presses Escape and pats it in any deck that has one.
+
 **The fifteen films:** `strata` `topo` `synapse` `roots` `murmur` `ripple` `crowd` `startrails` `attractor` `flow` `cloud` `windows` `weave`
 `streams` `orbits`. Pick one that means something on that slide (`streams` where many things join, `orbits` where parts turn around a centre)
 and use each film once in a deck: repeated backgrounds are what make a long deck feel the same. `data-x`, `data-y` (0 to 1) move the centre of
@@ -375,7 +395,7 @@ uv run --quiet --with playwright --with pillow python3 -I <skill>/tools/thumbs.p
 - `film.py`: one strip of 5 frames per listed slide in `frames/` (for a scene, spread the times over its length) — look at each strip; a check that passes does
   not prove the slide looks right. Check one dark and one light slide per theme, and a cream deck in both modes.
 - Text that fits by eye can still run into the counter and progress bar along the bottom (ember, neon, cream):
-  on each slide, the lowest element should end above the top of `#count`. Measure it in the browser rather than
+  on each slide, the lowest element should end above the top of `#count`, or 130px from the bottom of the stage when a buddy walks the bar. Measure it in the browser rather than
   judging from a thumbnail.
 - Windows: Helvetica Neue falls back to Arial, which has no Light weight, so `mono` titles show as Regular there.
   If a Windows audience matters, load a light web font (e.g. Inter 300) and set `--sans` on `[data-theme="mono"]`.

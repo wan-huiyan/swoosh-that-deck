@@ -15,7 +15,17 @@
 <td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#19"><img src="docs/readme/switch.gif" width="100%" alt="On a paper-white slide, a switch moves by itself from Same date to Same weekday, and minus 22% becomes plus 4%."/></a><br/><sub><b>A switch shows itself once</b>: the misleading view, then the fair one</sub></td>
 </tr>
 </table>
-<p align="center"><b>📊 New in 1.8.0: charts that show the comparison</b></p>
+<p align="center"><b>🐱 New in 1.9.0: somebody lives on the progress bar</b></p>
+
+<table>
+<tr>
+<td colspan="2" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html"><img src="docs/readme/buddy.gif" width="100%" alt="A pink heart sleeps at the start of the progress bar, wakes and walks when the slide changes, dangles from the pointer while the name of each slide shows above it, squeezes its eyes shut when pulled fast, gets dizzy when shaken, and lands."/></a><br/><sub><b>A buddy instead of a dot</b>: it walks from slide to slide. Pick it up, pull it fast, shake it, let it go</sub></td>
+</tr>
+<tr>
+<td colspan="2" align="center" valign="top"><img src="docs/readme/buddies.gif" width="100%" alt="A cat, a bunny, a chick, a frog, a ghost, a calendar, a heart and a star go through their faces together: happy, heart-eyed, surprised, worried, partying and asleep."/><br/><sub><b>Eight to choose from</b>, and you can set the face for each slide: <code>data-mood="worried"</code> on the one with the bad news</sub></td>
+</tr>
+</table>
+<p align="center"><b>📊 From 1.8.0: charts that show the comparison</b></p>
 
 <table>
 <tr>
@@ -86,6 +96,7 @@ slide's point. Claude reads what each slide is saying and picks from this table:
 | "24% more" | a bar for before, then exactly 24% more grows on its end |
 | one journey across several slides | a dot carries on along the same line from slide to slide |
 | a choice along a scale | a dot you drag; the matching card lights up and stays lit |
+| how far along are we, and how should this slide feel? | a small character walks the progress bar and wears the slide's mood |
 | a mood: a cover, a chapter, one big line | a moving background drawn in code |
 
 Each of these is a class or an attribute on plain HTML (`class="count" data-to="1240"`, `<path class="draw" data-dot>`),
@@ -268,6 +279,9 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 ## 📜 Version history
 
+- **1.9.0** (Dec 2026): a buddy on the progress bar (`buddy.js`): eight characters that walk when the slide changes, dangle when dragged and
+  change face as the deck goes on, or per slide with `data-mood`. On by default in the three soft themes (delete `data-buddy` for the dot).
+  Decks already built don't change.
 - **1.8.0** (Dec 2026): six chart motions (`charts.js`, `charts.css`; catalogue slides 27 to 31): numbers that ride their bars, a dot on the tip of a line
   as it draws, blocks of 100 side by side, a gap that opens, a table that fills by column, and a sum that builds. Each comes with why it works and
   when to leave it out. Decks already built don't change.
