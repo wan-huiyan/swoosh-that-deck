@@ -45,7 +45,7 @@ The accent is the reveal theme's link colour. To change it: `.reveal{--accent:#b
 uv run --quiet --with playwright --with pillow python3 -I <skill>/tools/check_reveal.py talk.html talk.motion.html --frames frames.png
 python3 <skill>/tools/deck.py bundle talk.motion.html
 ```
-`check_reveal.py` fails if an element or word changed, if a finished slide moved or looks different, if a slide with
+`check_reveal.py` fails if a word changed or any element other than a `<span>` was added, removed or altered, if a finished slide moved or looks different, if a slide with
 motion classes does not move, or if the same key presses reach different slides. It also opens the deck with reduced
 motion and with `?print-pdf`. Look at `frames.png` too. `bundle` inlines local files; a reveal.js loaded from a CDN
 stays a link, so that file needs the network.

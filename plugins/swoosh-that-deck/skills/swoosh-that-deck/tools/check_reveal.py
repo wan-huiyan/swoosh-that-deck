@@ -82,7 +82,8 @@ if '--offline' not in sys.argv:
             has = p1.evaluate('q=>!!Reveal.getCurrentSlide().querySelector(q)', MOVES)
             if has:
                 moving.append(n)
-                ok(moved > still + .001, f'slide {n + 1}: moves with the kit (0.7 s frame against finished: {moved:.2%} of pixels, {still:.2%} without the kit)')
+                # one short line drawing itself changes well under 0.1% of the picture; a slide where nothing moves changes none
+                ok(moved > still + .0002, f'slide {n + 1}: moves with the kit (0.7 s frame against finished: {moved:.2%} of pixels, {still:.2%} without the kit)')
             else: print(f'----  slide {n + 1}: no motion classes on it')
         ok(not e0 and not e1, f'no page errors {(e0 + e1)[:2]}')
 
