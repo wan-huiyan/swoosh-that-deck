@@ -76,7 +76,7 @@ with sync_playwright() as pw:
             over:[...s.querySelectorAll('.opener,.full,.crowd-cv')].filter(e=>getComputedStyle(e).display!=='none').length,
             chrome:+getComputedStyle(document.getElementById('chrome')||s).opacity}}""")
         ok(left == {'on': False, 'hidden': 0, 'over': 0, 'chrome': 1}, L + f' ends on the finished slide ({left})')
-    pg_has_buddy = pg.evaluate("!!document.querySelector('.buddy')")
+    pg_has_buddy = pg.evaluate("!!document.querySelector('.buddy')&&!!document.querySelector('.p-grip')")
     ok(not errs, f'scenes: no page errors {errs[:2]}'); pg.close()
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True); pg = ctx.new_page()
     pg.goto(url); pg.wait_for_timeout(1200); cur = lambda: pg.evaluate("window.__deck.cur()")

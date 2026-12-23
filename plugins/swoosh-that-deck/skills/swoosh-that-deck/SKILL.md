@@ -291,6 +291,7 @@ Its face: asleep on the first slide, happy, focused past half way, heart-eyed ne
 - **A last slide that asks for a decision or lists what's unchecked** may want `focus` or `happy` instead of the party.
 - **Leave it off** for a client's own brand, a formal board deck, or news that hurts somebody (job cuts, an incident). When unsure, ask.
 - With a buddy on, the counter moves down beside the bar and the bar ends before it, so the buddy never covers the number.
+- **Adding it to an older deck:** copy this version's `tricks.js` too. With an older one the buddy walks but can't be picked up, and nothing warns you.
 - `check_deck.py` picks it up, drops it, presses Escape and pats it in any deck that has one.
 
 **The fifteen films:** `strata` `topo` `synapse` `roots` `murmur` `ripple` `crowd` `startrails` `attractor` `flow` `cloud` `windows` `weave`
