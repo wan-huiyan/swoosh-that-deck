@@ -1,6 +1,6 @@
 ---
 name: swoosh-that-deck
-version: "1.11.1"
+version: "1.12.0"
 description: >-
   Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
   draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh
@@ -62,7 +62,8 @@ motion working and copy the markup, the way you'd flip through a swatch book.
 settles. See "Scenes" below.
 
 If a slide's point isn't in the table, the default is a plain rise (`data-a="up"`) in reading order. One hero
-motion per slide; the rest is the quiet entrance (see Choreography).
+motion per slide; the rest is the quiet entrance (see Choreography). On somebody's finished talk there is no default:
+move only the slides a movement can act out, and leave the others still.
 
 ## Add the kit to a deck
 
@@ -80,7 +81,7 @@ python3 <skill>/tools/deck.py catalogue <folder> [--theme scrapbook|quest|cream|
 python3 <skill>/tools/deck.py adapt talk.html    # writes talk.motion.html and kit/ beside it
 ```
 Then add the classes, and check it with `tools/check_reveal.py`. **Read `references/reveal.md` first:** it lists
-what works, what doesn't and two traps. The rest of this file is about decks on the kit's stage.
+what works, what doesn't, which slides to leave still and two traps. The rest of this file is about decks on the kit's stage.
 
 **Any other existing HTML deck:** the kit needs each slide as `<section class="slide …">` inside
 `<div id="viewport"><div id="stage">`, drawn on a fixed 1920×1080 stage (absolute px are fine), plus the

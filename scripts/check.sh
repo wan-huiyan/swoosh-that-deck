@@ -107,6 +107,8 @@ adapt_and_bundle() { local out f
   case $out in *"unresolved local refs: none"*) ;; *) echo "$out"; return 1;; esac
   grep -q 'src="https://cdn.jsdelivr.net/npm/reveal.js' "$TMP/talk.motion.single.html" || { echo "bundle: the CDN link is gone"; return 1; }
   grep -q 'kit-on' "$TMP/talk.motion.single.html" || { echo "bundle: kit not inlined"; return 1; }
+  [ ! -e "$TMP/kit/charts.js" ] || { echo "adapt copied the chart files without --charts"; return 1; }
+  cp $R/before.html "$TMP/charts.html"; "$PY" $S/tools/deck.py adapt "$TMP/charts.html" --charts >/dev/null && grep -q 'src="kit/charts.js"' "$TMP/charts.motion.html" && [ -e "$TMP/kit/charts.css" ] || { echo "adapt --charts: chart files not added"; return 1; }
   printf "<title>t</title><body><div class='reveal has-dark'></div></body>" > "$TMP/short.html"
   "$PY" $S/tools/deck.py adapt "$TMP/short.html" >/dev/null && grep -q 'href="kit/host.css"' "$TMP/short.motion.html" || { echo "adapt: no stylesheet added to a deck without </head>"; return 1; }
   printf '<html><head></head><body><div class="reveal-notes"></div></body></html>' > "$TMP/notes.html"
@@ -114,6 +116,39 @@ adapt_and_bundle() { local out f
   printf '<html><head></head><body><section class="slide">x</section></body></html>' > "$TMP/plain.html"
   ! "$PY" $S/tools/deck.py adapt "$TMP/plain.html" >/dev/null 2>&1 || { echo "adapt accepted a deck that is not reveal.js"; return 1; }; }
 check "deck.py adapt adds the kit to a reveal.js deck, and bundle leaves its CDN links alone" adapt_and_bundle
+
+# a talk like other people's: a theme link with an id, a theme that imports its fonts, a file name in a code sample, "</script>" in a script
+hard_bundle() { local d="$TMP/hard" out; mkdir -p "$d/theme/fonts"
+  printf 'f' > "$d/theme/fonts/a.woff"; printf '@font-face{font-family:A;src:url("a.eot");src:url("a.woff")}' > "$d/theme/fonts/f.css"
+  printf '@import url(./fonts/f.css);\nbody{color:red}' > "$d/theme/t.css"; printf 'var s="<script>1</script>";window.ran=1;' > "$d/p.js"
+  printf '<html><head><link rel="stylesheet" href="theme/t.css" id="theme"></head><body><pre><code>&lt;img src="image.png"&gt;</code></pre><a href="?x=1">x</a><script src="p.js"></script></body></html>' > "$d/talk.html"
+  out=$("$PY" $S/tools/deck.py bundle "$d/talk.html") || { echo "$out"; return 1; }
+  case $out in *"unresolved local refs: none"*) ;; *) echo "$out"; return 1;; esac
+  grep -q '<style id="theme">' "$d/talk.single.html" && grep -q 'color:red' "$d/talk.single.html" || { echo "bundle: theme not inlined"; return 1; }
+  grep -q 'data:font/woff;base64,Zg==' "$d/talk.single.html" || { echo "bundle: the theme's font is missing"; return 1; }
+  [ "$(grep -o '</script>' "$d/talk.single.html" | wc -l | tr -d ' ')" = 1 ] || { echo "bundle: a script that writes </script> ends early"; return 1; }
+  printf '<html><head><style>@font-face{font-family:B;src:url(b.ttf)}</style></head><body><section data-background-image="sky.png"></section><p style="background:url(wall.png)"></p><img src="gone.png"><script src="q.js"></script></body></html>' > "$d/miss.html"
+  printf "var h='<img src=\"far.png\"><img src=\"dot.png\">'" > "$d/q.js"; printf 'g' > "$d/dot.png"
+  out=$("$PY" $S/tools/deck.py bundle "$d/miss.html"); case $out in *"['b.ttf', 'sky.png', 'wall.png', 'gone.png', 'far.png']"*) ;; *) echo "bundle does not name missing files: $out"; return 1;; esac
+  # a web font imported after a local file, a font that is only a .ttf, a picture in a style attribute and one written by a script
+  printf '@import url(./fonts/f.css);\n@import url("https://fonts.googleapis.com/css2?family=X:wght@400;700&display=swap");\nbody{color:red}' > "$d/theme/w.css"; cp "$d/dot.png" "$d/b.ttf"
+  printf '<html><head><link rel="stylesheet" href="theme/w.css"><style>@font-face{font-family:B;src:url(b.ttf)}</style></head><body><p style="background:url('"'dot.png'"')"></p><script src="r.js"></script></body></html>' > "$d/web.html"
+  printf "var h='<img src=\"dot.png\">'" > "$d/r.js"
+  out=$("$PY" $S/tools/deck.py bundle "$d/web.html"); case $out in *"unresolved local refs: none"*) ;; *) echo "$out"; return 1;; esac
+  "$PY" - "$d/web.single.html" <<'PY3'
+import re, sys
+from html.parser import HTMLParser
+h = open(sys.argv[1]).read(); css = re.search(r'<style>\n(.*?)</style>', h, re.S).group(1); bad = []
+if not css.lstrip().startswith('@import url("https://fonts.googleapis.com/css2?family=X:wght@400;700&display=swap");'): bad.append('the web import is not first, so browsers ignore it')
+if h.count('data:font/ttf') != 1: bad.append('a font that is only a .ttf is not inlined')
+if '<img src="data:image/png;base64,Zw==">' not in h: bad.append('a picture written by a script is not inlined')
+class P(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        if tag == 'p' and attrs != [('style', 'background:url(data:image/png;base64,Zw==)')]: bad.append(f'a style attribute is broken: {attrs}')
+P().feed(h); sys.exit('; '.join(bad) or 0)
+PY3
+  }
+check "deck.py bundle copes with code samples, theme links with an id, imported stylesheets and scripts that write </script>" hard_bundle
 
 every_theme_defined() { local th; for th in ember neon mono cream scrapbook quest; do grep -q "\[data-theme=\"$th\"\]{" $S/kit/motion.css || { echo "no token block for $th"; return 1; }; done; }
 check "motion.css defines a token block for every theme" every_theme_defined

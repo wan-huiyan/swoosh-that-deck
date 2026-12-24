@@ -4,130 +4,167 @@ For 5.2.1 and 4.6.1 the version number in both files' CDN links was changed befo
 == reveal.js 6.0.2
 PASS the added-to deck has the same elements as the original (62 and 62; only kit tags, class, style, data- and spans differ)
 PASS and the same words (110)
+----  2 span(s) added
 PASS reveal sees the same 6 slides
 PASS the kit is on
-PASS slide 1: finished, every element is where the author put it (largest shift 0 px)
+PASS slide 1: finished, every element is where the author put it (largest shift 0.0 px)
 PASS slide 1: finished, it looks like the original (0.75% of pixels differ, the key number takes the accent colour)
-PASS slide 2: finished, every element is where the author put it (largest shift 1 px)
+PASS slide 2: finished, every element is where the author put it (largest shift 1.4 px)
 PASS slide 2: finished, it looks like the original (0.10% of pixels differ, the key number takes the accent colour)
-PASS slide 3: finished, every element is where the author put it (largest shift 0 px)
+PASS slide 3: finished, every element is where the author put it (largest shift 0.0 px)
 PASS slide 3: finished, it looks like the original (0.00% of pixels differ)
-PASS slide 4: finished, every element is where the author put it (largest shift 0 px)
+PASS slide 4: finished, every element is where the author put it (largest shift 0.0 px)
 PASS slide 4: finished, it looks like the original (0.00% of pixels differ)
-PASS slide 5: finished, every element is where the author put it (largest shift 0 px)
+PASS slide 5: finished, every element is where the author put it (largest shift 0.0 px)
 PASS slide 5: finished, it looks like the original (0.00% of pixels differ)
-PASS slide 6: finished, every element is where the author put it (largest shift 0 px)
+PASS slide 6: finished, every element is where the author put it (largest shift 0.0 px)
 PASS slide 6: finished, it looks like the original (0.00% of pixels differ)
 PASS slide 1: moves with the kit (0.7 s frame against finished: 3.11% of pixels, 0.00% without the kit)
-PASS slide 2: moves with the kit (0.7 s frame against finished: 2.18% of pixels, 0.00% without the kit)
+PASS slide 2: moves with the kit (0.7 s frame against finished: 2.11% of pixels, 0.00% without the kit)
 PASS slide 3: moves with the kit (0.7 s frame against finished: 1.21% of pixels, 0.00% without the kit)
-PASS slide 4: moves with the kit (0.7 s frame against finished: 2.02% of pixels, 0.00% without the kit)
+PASS slide 4: moves with the kit (0.7 s frame against finished: 1.87% of pixels, 0.00% without the kit)
 PASS slide 5: moves with the kit (0.7 s frame against finished: 0.72% of pixels, 0.00% without the kit)
 PASS slide 6: moves with the kit (0.7 s frame against finished: 3.96% of pixels, 0.00% without the kit)
 PASS no page errors []
+PASS slide 1: its address opens it in both decks
+PASS slide 2: its address opens it in both decks
+PASS slide 3: its address opens it in both decks
+PASS slide 4: its address opens it in both decks
+PASS slide 1: opened by its address, every element is where the author put it (largest shift 0.0 px)
+PASS slide 1: window resized while it arrives, the same (largest shift 0.0 px)
+PASS slide 2: opened by its address, every element is where the author put it (largest shift 1.4 px)
+PASS slide 2: window resized while it arrives, the same (largest shift 1.4 px)
+PASS slide 3: opened by its address, every element is where the author put it (largest shift 0.0 px)
+PASS slide 3: window resized while it arrives, the same (largest shift 0.0 px)
+PASS slide 4: opened by its address, every element is where the author put it (largest shift 0.0 px)
+PASS slide 4: window resized while it arrives, the same (largest shift 0.0 px)
+PASS no page errors when opened by address []
+PASS slide 5: its address opens it in both decks
+PASS slide 6: its address opens it in both decks
+PASS slide 5: opened by its address, every element is where the author put it (largest shift 0.0 px)
+PASS slide 5: window resized while it arrives, the same (largest shift 0.0 px)
+PASS slide 6: opened by its address, every element is where the author put it (largest shift 0.0 px)
+PASS slide 6: window resized while it arrives, the same (largest shift 0.0 px)
+PASS no page errors when opened by address []
 PASS 14 key presses walk the same 7 states in both decks
 PASS overview: every slide finished (0 elements still hidden)
 PASS reduced motion: nothing hidden or moving, final numbers ({'on': False, 'hidden': 0, 'counts': [['1,240', '1240']], 'dots': 0})
 PASS reduced motion: a slide is finished when it arrives ([])
 PASS ?print-pdf: every page finished ({'on': False, 'hidden': 0, 'counts': [['1,240', '1240']], 'dots': 0}) []
+PASS ?print-pdf: every element is where the author put it (largest shift 1.4 px)
+PASS ?view=print: every page finished ({'on': False, 'hidden': 0, 'counts': [['1,240', '1240']], 'dots': 0}) []
+PASS ?view=print: every element is where the author put it (largest shift 1.4 px)
 
 ALL PASS
 
 == reveal.js 5.2.1
 PASS the added-to deck has the same elements as the original (62 and 62; only kit tags, class, style, data- and spans differ)
 PASS and the same words (110)
+----  2 span(s) added
 PASS reveal sees the same 6 slides
 PASS the kit is on
-PASS slide 1: finished, every element is where the author put it (largest shift 0 px)
+PASS slide 1: finished, every element is where the author put it (largest shift 0.0 px)
 PASS slide 1: finished, it looks like the original (0.78% of pixels differ, the key number takes the accent colour)
-PASS slide 2: finished, every element is where the author put it (largest shift 1 px)
+PASS slide 2: finished, every element is where the author put it (largest shift 1.4 px)
 PASS slide 2: finished, it looks like the original (0.09% of pixels differ, the key number takes the accent colour)
-PASS slide 3: finished, every element is where the author put it (largest shift 0 px)
+PASS slide 3: finished, every element is where the author put it (largest shift 0.0 px)
 PASS slide 3: finished, it looks like the original (0.00% of pixels differ)
-PASS slide 4: finished, every element is where the author put it (largest shift 0 px)
+PASS slide 4: finished, every element is where the author put it (largest shift 0.0 px)
 PASS slide 4: finished, it looks like the original (0.00% of pixels differ)
-PASS slide 5: finished, every element is where the author put it (largest shift 0 px)
+PASS slide 5: finished, every element is where the author put it (largest shift 0.0 px)
 PASS slide 5: finished, it looks like the original (0.00% of pixels differ)
-PASS slide 6: finished, every element is where the author put it (largest shift 0 px)
+PASS slide 6: finished, every element is where the author put it (largest shift 0.0 px)
 PASS slide 6: finished, it looks like the original (0.00% of pixels differ)
-PASS slide 1: moves with the kit (0.7 s frame against finished: 3.09% of pixels, 0.00% without the kit)
-PASS slide 2: moves with the kit (0.7 s frame against finished: 2.02% of pixels, 0.00% without the kit)
-PASS slide 3: moves with the kit (0.7 s frame against finished: 1.21% of pixels, 0.00% without the kit)
-PASS slide 4: moves with the kit (0.7 s frame against finished: 1.98% of pixels, 0.00% without the kit)
+PASS slide 1: moves with the kit (0.7 s frame against finished: 3.17% of pixels, 0.00% without the kit)
+PASS slide 2: moves with the kit (0.7 s frame against finished: 2.11% of pixels, 0.00% without the kit)
+PASS slide 3: moves with the kit (0.7 s frame against finished: 1.19% of pixels, 0.00% without the kit)
+PASS slide 4: moves with the kit (0.7 s frame against finished: 1.86% of pixels, 0.00% without the kit)
 PASS slide 5: moves with the kit (0.7 s frame against finished: 0.73% of pixels, 0.00% without the kit)
-PASS slide 6: moves with the kit (0.7 s frame against finished: 3.92% of pixels, 0.00% without the kit)
+PASS slide 6: moves with the kit (0.7 s frame against finished: 3.80% of pixels, 0.00% without the kit)
 PASS no page errors []
+PASS slide 1: its address opens it in both decks
+PASS slide 2: its address opens it in both decks
+PASS slide 3: its address opens it in both decks
+PASS slide 4: its address opens it in both decks
+PASS slide 1: opened by its address, every element is where the author put it (largest shift 0.0 px)
+PASS slide 1: window resized while it arrives, the same (largest shift 0.0 px)
+PASS slide 2: opened by its address, every element is where the author put it (largest shift 1.4 px)
+PASS slide 2: window resized while it arrives, the same (largest shift 1.4 px)
+PASS slide 3: opened by its address, every element is where the author put it (largest shift 0.0 px)
+PASS slide 3: window resized while it arrives, the same (largest shift 0.0 px)
+PASS slide 4: opened by its address, every element is where the author put it (largest shift 0.0 px)
+PASS slide 4: window resized while it arrives, the same (largest shift 0.0 px)
+PASS no page errors when opened by address []
+PASS slide 5: its address opens it in both decks
+PASS slide 6: its address opens it in both decks
+PASS slide 5: opened by its address, every element is where the author put it (largest shift 0.0 px)
+PASS slide 5: window resized while it arrives, the same (largest shift 0.0 px)
+PASS slide 6: opened by its address, every element is where the author put it (largest shift 0.0 px)
+PASS slide 6: window resized while it arrives, the same (largest shift 0.0 px)
+PASS no page errors when opened by address []
 PASS 14 key presses walk the same 7 states in both decks
 PASS overview: every slide finished (0 elements still hidden)
 PASS reduced motion: nothing hidden or moving, final numbers ({'on': False, 'hidden': 0, 'counts': [['1,240', '1240']], 'dots': 0})
 PASS reduced motion: a slide is finished when it arrives ([])
 PASS ?print-pdf: every page finished ({'on': False, 'hidden': 0, 'counts': [['1,240', '1240']], 'dots': 0}) []
+PASS ?print-pdf: every element is where the author put it (largest shift 1.4 px)
+PASS ?view=print: every page finished ({'on': False, 'hidden': 0, 'counts': [['1,240', '1240']], 'dots': 0}) []
+PASS ?view=print: every element is where the author put it (largest shift 1.4 px)
 
 ALL PASS
 
 == reveal.js 4.6.1
 PASS the added-to deck has the same elements as the original (62 and 62; only kit tags, class, style, data- and spans differ)
 PASS and the same words (110)
+----  2 span(s) added
 PASS reveal sees the same 6 slides
 PASS the kit is on
-PASS slide 1: finished, every element is where the author put it (largest shift 0 px)
+PASS slide 1: finished, every element is where the author put it (largest shift 0.0 px)
 PASS slide 1: finished, it looks like the original (0.78% of pixels differ, the key number takes the accent colour)
-PASS slide 2: finished, every element is where the author put it (largest shift 1 px)
+PASS slide 2: finished, every element is where the author put it (largest shift 1.4 px)
 PASS slide 2: finished, it looks like the original (0.09% of pixels differ, the key number takes the accent colour)
-PASS slide 3: finished, every element is where the author put it (largest shift 0 px)
+PASS slide 3: finished, every element is where the author put it (largest shift 0.0 px)
 PASS slide 3: finished, it looks like the original (0.00% of pixels differ)
-PASS slide 4: finished, every element is where the author put it (largest shift 0 px)
+PASS slide 4: finished, every element is where the author put it (largest shift 0.0 px)
 PASS slide 4: finished, it looks like the original (0.00% of pixels differ)
-PASS slide 5: finished, every element is where the author put it (largest shift 0 px)
+PASS slide 5: finished, every element is where the author put it (largest shift 0.0 px)
 PASS slide 5: finished, it looks like the original (0.00% of pixels differ)
-PASS slide 6: finished, every element is where the author put it (largest shift 0 px)
+PASS slide 6: finished, every element is where the author put it (largest shift 0.0 px)
 PASS slide 6: finished, it looks like the original (0.00% of pixels differ)
-PASS slide 1: moves with the kit (0.7 s frame against finished: 3.17% of pixels, 0.00% without the kit)
+PASS slide 1: moves with the kit (0.7 s frame against finished: 3.09% of pixels, 0.00% without the kit)
 PASS slide 2: moves with the kit (0.7 s frame against finished: 2.11% of pixels, 0.00% without the kit)
-PASS slide 3: moves with the kit (0.7 s frame against finished: 1.19% of pixels, 0.00% without the kit)
-PASS slide 4: moves with the kit (0.7 s frame against finished: 1.98% of pixels, 0.00% without the kit)
-PASS slide 5: moves with the kit (0.7 s frame against finished: 0.74% of pixels, 0.00% without the kit)
+PASS slide 3: moves with the kit (0.7 s frame against finished: 1.21% of pixels, 0.00% without the kit)
+PASS slide 4: moves with the kit (0.7 s frame against finished: 1.86% of pixels, 0.00% without the kit)
+PASS slide 5: moves with the kit (0.7 s frame against finished: 0.73% of pixels, 0.00% without the kit)
 PASS slide 6: moves with the kit (0.7 s frame against finished: 3.80% of pixels, 0.00% without the kit)
 PASS no page errors []
+PASS slide 1: its address opens it in both decks
+PASS slide 2: its address opens it in both decks
+PASS slide 3: its address opens it in both decks
+PASS slide 4: its address opens it in both decks
+PASS slide 1: opened by its address, every element is where the author put it (largest shift 0.0 px)
+PASS slide 1: window resized while it arrives, the same (largest shift 0.0 px)
+PASS slide 2: opened by its address, every element is where the author put it (largest shift 1.4 px)
+PASS slide 2: window resized while it arrives, the same (largest shift 1.4 px)
+PASS slide 3: opened by its address, every element is where the author put it (largest shift 0.0 px)
+PASS slide 3: window resized while it arrives, the same (largest shift 0.0 px)
+PASS slide 4: opened by its address, every element is where the author put it (largest shift 0.0 px)
+PASS slide 4: window resized while it arrives, the same (largest shift 0.0 px)
+PASS no page errors when opened by address []
+PASS slide 5: its address opens it in both decks
+PASS slide 6: its address opens it in both decks
+PASS slide 5: opened by its address, every element is where the author put it (largest shift 0.0 px)
+PASS slide 5: window resized while it arrives, the same (largest shift 0.0 px)
+PASS slide 6: opened by its address, every element is where the author put it (largest shift 0.0 px)
+PASS slide 6: window resized while it arrives, the same (largest shift 0.0 px)
+PASS no page errors when opened by address []
 PASS 14 key presses walk the same 7 states in both decks
 PASS overview: every slide finished (0 elements still hidden)
 PASS reduced motion: nothing hidden or moving, final numbers ({'on': False, 'hidden': 0, 'counts': [['1,240', '1240']], 'dots': 0})
 PASS reduced motion: a slide is finished when it arrives ([])
 PASS ?print-pdf: every page finished ({'on': False, 'hidden': 0, 'counts': [['1,240', '1240']], 'dots': 0}) []
+PASS ?print-pdf: every element is where the author put it (largest shift 1.4 px)
+PASS ?view=print: every page finished ({'on': False, 'hidden': 0, 'counts': [['1,240', '1240']], 'dots': 0}) []
+PASS ?view=print: every element is where the author put it (largest shift 1.4 px)
 
 ALL PASS
-
-== the documented path: deck.py adapt on a copy of before.html, classes added by hand on four slides, then the check (reveal.js 6.0.2)
-PASS the added-to deck has the same elements as the original (62 and 62; only kit tags, class, style, data- and spans differ)
-PASS and the same words (110)
-PASS reveal sees the same 6 slides
-PASS the kit is on
-PASS slide 1: finished, every element is where the author put it (largest shift 0 px)
-PASS slide 1: finished, it looks like the original (0.00% of pixels differ)
-PASS slide 2: finished, every element is where the author put it (largest shift 0 px)
-PASS slide 2: finished, it looks like the original (0.00% of pixels differ)
-PASS slide 3: finished, every element is where the author put it (largest shift 0 px)
-PASS slide 3: finished, it looks like the original (0.00% of pixels differ)
-PASS slide 4: finished, every element is where the author put it (largest shift 0 px)
-PASS slide 4: finished, it looks like the original (0.00% of pixels differ)
-PASS slide 5: finished, every element is where the author put it (largest shift 0 px)
-PASS slide 5: finished, it looks like the original (0.00% of pixels differ)
-PASS slide 6: finished, every element is where the author put it (largest shift 0 px)
-PASS slide 6: finished, it looks like the original (0.00% of pixels differ)
-PASS slide 1: moves with the kit (0.7 s frame against finished: 0.58% of pixels, 0.00% without the kit)
-PASS slide 2: moves with the kit (0.7 s frame against finished: 1.88% of pixels, 0.00% without the kit)
-PASS slide 3: moves with the kit (0.7 s frame against finished: 0.07% of pixels, 0.00% without the kit)
-PASS slide 4: moves with the kit (0.7 s frame against finished: 0.19% of pixels, 0.00% without the kit)
-----  slide 5: no motion classes on it
-----  slide 6: no motion classes on it
-PASS no page errors []
-PASS 14 key presses walk the same 7 states in both decks
-PASS overview: every slide finished (0 elements still hidden)
-PASS reduced motion: nothing hidden or moving, final numbers ({'on': False, 'hidden': 0, 'counts': [['1,240', '1240']], 'dots': 0})
-PASS reduced motion: a slide is finished when it arrives ([])
-PASS ?print-pdf: every page finished ({'on': False, 'hidden': 0, 'counts': [['1,240', '1240']], 'dots': 0}) []
-
-ALL PASS
-
-== deck.py bundle of that deck, the single file opened from disk
-single file: kit-on True current slide in True errors []
