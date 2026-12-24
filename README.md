@@ -316,7 +316,8 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 - **1.12.0** (Dec 2026): fixes for reveal.js decks, found by [a test on somebody else's talk](proof/beside-plain-claude/) that this skill lost to plain Claude.
   Slides no longer sit too high after a refresh, a link to a slide or a window resize, and `?view=print` prints correctly. `deck.py bundle` now copes with
-  file names in code samples, theme links with an `id`, and stylesheets that import others. `check_reveal.py` tests all of that. `adapt` copies the chart files
+  file names in code samples, theme links with an `id`, stylesheets that import others, and pictures in a `style` attribute. `check_reveal.py` now opens slides by
+  address, resizes the window and compares both print views, so it fails on the old faults. `adapt` copies the chart files
   only with `--charts`. New advice for a finished talk: move few slides. Decks on the kit's own stage behave as before.
 - **1.11.1** (Dec 2026): the `sign` a progress-bar buddy holds no longer covers an eye, on any of the 40 characters, and long words stay on
   the board. With a sign the bar stops a little sooner, so the sign stays clear of the slide counter. Decks already built don't change.

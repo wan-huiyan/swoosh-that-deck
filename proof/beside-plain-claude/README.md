@@ -27,9 +27,9 @@ The skill's own checker passed its version and missed both faults.
 
 | Fault this deck exposed | Now |
 |---|---|
-| Slides too high after opening by address, refreshing or resizing | Fixed. All 41 slides open where the original puts them |
+| Slides too high after opening by address, refreshing or resizing | Fixed. Each of the 41 slides, opened by its address, sits where the original puts it (measured with a script of its own; the skill's checker opens only the slides that move) |
 | `?view=print` cut a headline off | Fixed |
-| `deck.py bundle` stopped on a picture named in a code sample, and left the theme out | Fixed. The talk's own files now all go into the one file; its pictures from the web stay links |
+| `deck.py bundle` stopped on a picture named in a code sample, and left the theme out | Fixed. This talk's own files now all go into the one file; its pictures from the web stay links. A slide background that is a local picture or video is not put in, but listed |
 | The checker missed all of this | It opens slides by address, resizes the window while they arrive, and compares both print views. It fails 1.11.1 on eight points, on this repository's own sample deck |
 | reveal.js announced each slide change twice at phone width | Once |
 | Motion on slides that didn't need it | The instructions now say: on somebody's finished talk, move few slides and leave the rest still |

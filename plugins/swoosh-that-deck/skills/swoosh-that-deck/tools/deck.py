@@ -90,15 +90,27 @@ def data_uri(p: Path):
 
 
 LOCAL = r'(?!data:|https?:|//|#|%23)'
-FILES = r'\.(?:png|jpe?g|gif|svg|webp|woff2?)'
+PICTURES = r'\.(?:png|jpe?g|gif|svg|webp)'
+FONT_FACE = r'@font-face\s*\{[^}]*\}'
+IMPORT = r'@import\s+(?:url\([^)]*\)|"[^"]*"|\'[^\']*\')[^;]*;'
 
 
 def css_urls(css: str, folder: Path):
     """Local pictures and fonts in url(...), looked up from the folder the stylesheet is in."""
-    def url(m):
-        p = folder / m.group(1)
-        return f'url("{data_uri(p)}")' if p.is_file() else m.group(0)
-    return re.sub(r'url\(["\']?' + LOCAL + r'([^"\')]+' + FILES + r')["\']?\)', url, css)
+    def inline(text, kinds):
+        def url(m):  # no quotes around it: this can sit inside a style="..." attribute
+            p = folder / m.group(1)
+            return f'url({data_uri(p)})' if p.is_file() else m.group(0)
+        return re.sub(r'url\(["\']?' + LOCAL + r'([^"\')]+' + kinds + r')["\']?\)', url, text)
+    # a font offered as woff goes in once; its .ttf and .eot are for older browsers
+    css = re.sub(FONT_FACE, lambda m: inline(m.group(0), r'\.woff2?' if re.search(r'\.woff2?\b', m.group(0)) else r'\.(?:ttf|otf)'), css)
+    return inline(css, PICTURES)
+
+
+def asked(css: str):
+    """What a stylesheet still asks for from this folder."""
+    css = re.sub(FONT_FACE, lambda m: re.sub(r'url\([^)]*\.(?:eot|ttf|svg)\b[^)]*\)', '', m.group(0)) if 'data:font/woff' in m.group(0) else m.group(0), css)
+    return re.findall(r'url\(["\']?' + LOCAL + r'([^"\')]+)["\']?\)', css) + re.findall(r'@import\s+["\']' + LOCAL + r'([^"\']+)["\']', css)
 
 
 def css_text(p: Path):
@@ -107,7 +119,9 @@ def css_text(p: Path):
         q = p.parent / m.group(1)
         return css_text(q) if q.is_file() else m.group(0)
     css = re.sub(r'@import\s+(?:url\()?["\']?' + LOCAL + r'([^"\')\s;]+\.css)["\']?\)?\s*;', imported, p.read_text())
-    return css_urls(css, p.parent)
+    # an @import after a rule is ignored, so the ones from the web go back to the top
+    web = re.findall(IMPORT, css)
+    return css_urls('\n'.join(web + ['']) + re.sub(IMPORT, '', css) if web else css, p.parent)
 
 
 class Refs(HTMLParser):
@@ -117,16 +131,17 @@ class Refs(HTMLParser):
     def handle_starttag(self, tag, attrs):
         self.style = tag == 'style'
         for k, v in attrs:
-            if v and (k in ('src', 'data-src', 'poster', 'href') or k.startswith('data-background') and re.search(r'\.\w{2,5}$', v)) \
+            if v and k == 'style': self.found += asked(v)
+            elif v and (k in ('src', 'data-src', 'poster', 'href') or k.startswith('data-background') and re.search(r'\.\w{2,5}$', v)) \
                     and not re.match(r'data:|https?:|//|#|\?|mailto:|javascript:', v):
                 self.found.append(v)
     def handle_endtag(self, tag): self.style = False
-    def handle_data(self, data):  # an .eot or .ttf beside a font that is inside is only for browsers from before 2012
-        if self.style: self.found += [u for u in re.findall(r'url\(["\']?' + LOCAL + r'([^"\')]+)["\']?\)', data) if not re.search(r'\.(?:eot|ttf)\b', u)]
+    def handle_data(self, data):
+        if self.style: self.found += asked(data)
 
 
 def bundle(deck: Path, out: Path):
-    base = deck.parent
+    base, left = deck.parent, []
 
     def css(m):
         a = dict(re.findall(r'([\w-]+)="([^"]*)"', m.group(0)))
@@ -136,21 +151,24 @@ def bundle(deck: Path, out: Path):
         keep = ''.join(f' {k}="{a[k]}"' for k in ('id', 'media') if k in a)
         return f'<style{keep}>\n' + css_text(base / href) + '\n</style>'
 
+    def pictures(text, script=False):
+        def img(m):
+            p = base / m.group(2)
+            if p.is_file(): return f'{m.group(1)}"{data_uri(p)}"'
+            if script: left.append(m.group(2))  # the page's own missing files are found by Refs
+            return m.group(0)
+        return re.sub(r'(src=)"' + LOCAL + r'([^"]+' + PICTURES + r')"', img, text)
+
     def js(m):  # "</script" inside a script would end it early
         p = base / m.group(1)
-        return '<script>\n' + re.sub(r'</(script)', r'<\\/\1', p.read_text(), flags=re.I) + '\n</script>' if p.is_file() else m.group(0)
-
-    def img(m):
-        p = base / m.group(2)
-        return f'{m.group(1)}"{data_uri(p)}"' if p.is_file() else m.group(0)
+        return '<script>\n' + re.sub(r'</(script)', r'<\\/\1', pictures(p.read_text(), True), flags=re.I) + '\n</script>' if p.is_file() else m.group(0)
 
     # only local files are inlined; a stylesheet or script from the web (a CDN) stays a link
-    html = re.sub(r'(src=)"' + LOCAL + r'([^"]+\.(?:png|jpe?g|gif|svg|webp))"', img, deck.read_text())
-    html = css_urls(html, base)
+    html = css_urls(pictures(deck.read_text()), base)
     html = re.sub(r'<link\b[^>]*>', css, html)
     html = re.sub(r'<script src="(?!https?:|//)([^"]+\.js)"></script>', js, html)
     out.write_text(html)
-    left = list(dict.fromkeys(Refs(html).found))
+    left = list(dict.fromkeys(Refs(html).found + left))
     print(out, f'{out.stat().st_size / 1e6:.1f} MB', '| unresolved local refs:', left or 'none')
 
 

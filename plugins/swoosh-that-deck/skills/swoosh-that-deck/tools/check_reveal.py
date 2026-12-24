@@ -101,8 +101,13 @@ if '--offline' not in sys.argv:
 
         # opened by its own address (a link, or a refresh), and resized while it arrives: reveal measures the slide again both times
         for k in range(0, len(moving), 4):
-            some = [(n, *(load(br, d, query=f'#/{where[n][0]}/{where[n][1]}')[0] for d in (before, after))) for n in moving[k:k + 4]]
+            one = p0.evaluate('+!!Reveal.getConfig().hashOneBasedIndex')  # some decks count slides from 1 in the address
+            both = [(n, [load(br, d, query=f'#/{where[n][0] + one}/{where[n][1] + one}') for d in (before, after)]) for n in moving[k:k + 4]]
+            some = [(n, x[0], y[0]) for n, (x, y) in both]
             p0.wait_for_timeout(5500)
+            for n, x, y in some:
+                at = [p.evaluate('(i=>[i.h,i.v||0])(Reveal.getIndices())') for p in (x, y)]
+                ok(at == [where[n]] * 2, f'slide {n + 1}: its address opens it in both decks')
             opened = {n: loose(x.evaluate(BOXES), y.evaluate(BOXES)) for n, x, y in some}
             for n, x, y in some:
                 (h, v), other = where[n], where[(n + 1) % len(where)]
@@ -117,6 +122,8 @@ if '--offline' not in sys.argv:
                 gap = loose(x.evaluate(BOXES), y.evaluate(BOXES))
                 ok(gap <= NEAR, f'slide {n + 1}: window resized while it arrives, the same (largest shift {gap} px)')
                 x.close(); y.close()
+            errs = [e for _, xy in both for _, es in xy for e in es]
+            ok(not errs, f'no page errors when opened by address {errs[:2]}')
 
         if frames_to and moving:  # original (top row of each pair) and with the kit, at four times after arriving
             from PIL import ImageDraw
@@ -147,14 +154,13 @@ if '--offline' not in sys.argv:
                 p.evaluate("document.activeElement?.tagName==='IFRAME'&&document.activeElement.blur()")  # an embedded page can take the keys
                 p.keyboard.press(key); p.wait_for_timeout(350); seen.append(state())
                 return seen[-1] != seen[-2]
-            for _ in range(200):
-                if not press('Space'): break
-            last = seen[-1]
-            for key in ('ArrowUp', 'ArrowLeft'):
-                for _ in range(200):
-                    if not press(key): break
-            walk.append(seen); ends = last[:2] == tuple(where[-1])
-            if not ends: print(f'----  Space stopped on slide {last[0]}/{last[1]}, before the last one')
+            def hold(key):  # until nothing changes, or a deck that loops is back where it was
+                run = {seen[-1]}
+                while press(key) and seen[-1] not in run: run.add(seen[-1])
+                return run
+            ends = tuple(where[-1]) in {s[:2] for s in hold('Space')}
+            if not ends: print(f'----  Space stopped on slide {seen[-1][0]}/{seen[-1][1]}, before the last one')
+            hold('ArrowUp'); hold('ArrowLeft'); walk.append(seen)
         ok(ends and walk[0] == walk[1], f'{len(walk[0]) - 1} key presses walk the same {len(set(walk[0]))} states in both decks')
         # reveal's overview shows every slide at once: each must be finished there
         p1.evaluate('Reveal.slide(0,0,-1); Reveal.toggleOverview(true)'); p1.wait_for_timeout(300)

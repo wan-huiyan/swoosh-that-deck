@@ -22,10 +22,14 @@ PASS slide 6: finished, it looks like the original (0.00% of pixels differ)
 PASS slide 1: moves with the kit (0.7 s frame against finished: 3.11% of pixels, 0.00% without the kit)
 PASS slide 2: moves with the kit (0.7 s frame against finished: 2.11% of pixels, 0.00% without the kit)
 PASS slide 3: moves with the kit (0.7 s frame against finished: 1.21% of pixels, 0.00% without the kit)
-PASS slide 4: moves with the kit (0.7 s frame against finished: 1.86% of pixels, 0.00% without the kit)
+PASS slide 4: moves with the kit (0.7 s frame against finished: 1.87% of pixels, 0.00% without the kit)
 PASS slide 5: moves with the kit (0.7 s frame against finished: 0.72% of pixels, 0.00% without the kit)
 PASS slide 6: moves with the kit (0.7 s frame against finished: 3.96% of pixels, 0.00% without the kit)
 PASS no page errors []
+PASS slide 1: its address opens it in both decks
+PASS slide 2: its address opens it in both decks
+PASS slide 3: its address opens it in both decks
+PASS slide 4: its address opens it in both decks
 PASS slide 1: opened by its address, every element is where the author put it (largest shift 0.0 px)
 PASS slide 1: window resized while it arrives, the same (largest shift 0.0 px)
 PASS slide 2: opened by its address, every element is where the author put it (largest shift 1.4 px)
@@ -34,10 +38,14 @@ PASS slide 3: opened by its address, every element is where the author put it (l
 PASS slide 3: window resized while it arrives, the same (largest shift 0.0 px)
 PASS slide 4: opened by its address, every element is where the author put it (largest shift 0.0 px)
 PASS slide 4: window resized while it arrives, the same (largest shift 0.0 px)
+PASS no page errors when opened by address []
+PASS slide 5: its address opens it in both decks
+PASS slide 6: its address opens it in both decks
 PASS slide 5: opened by its address, every element is where the author put it (largest shift 0.0 px)
 PASS slide 5: window resized while it arrives, the same (largest shift 0.0 px)
 PASS slide 6: opened by its address, every element is where the author put it (largest shift 0.0 px)
 PASS slide 6: window resized while it arrives, the same (largest shift 0.0 px)
+PASS no page errors when opened by address []
 PASS 14 key presses walk the same 7 states in both decks
 PASS overview: every slide finished (0 elements still hidden)
 PASS reduced motion: nothing hidden or moving, final numbers ({'on': False, 'hidden': 0, 'counts': [['1,240', '1240']], 'dots': 0})
@@ -68,12 +76,16 @@ PASS slide 5: finished, it looks like the original (0.00% of pixels differ)
 PASS slide 6: finished, every element is where the author put it (largest shift 0.0 px)
 PASS slide 6: finished, it looks like the original (0.00% of pixels differ)
 PASS slide 1: moves with the kit (0.7 s frame against finished: 3.17% of pixels, 0.00% without the kit)
-PASS slide 2: moves with the kit (0.7 s frame against finished: 2.02% of pixels, 0.00% without the kit)
-PASS slide 3: moves with the kit (0.7 s frame against finished: 1.21% of pixels, 0.00% without the kit)
+PASS slide 2: moves with the kit (0.7 s frame against finished: 2.11% of pixels, 0.00% without the kit)
+PASS slide 3: moves with the kit (0.7 s frame against finished: 1.19% of pixels, 0.00% without the kit)
 PASS slide 4: moves with the kit (0.7 s frame against finished: 1.86% of pixels, 0.00% without the kit)
 PASS slide 5: moves with the kit (0.7 s frame against finished: 0.73% of pixels, 0.00% without the kit)
-PASS slide 6: moves with the kit (0.7 s frame against finished: 3.92% of pixels, 0.00% without the kit)
+PASS slide 6: moves with the kit (0.7 s frame against finished: 3.80% of pixels, 0.00% without the kit)
 PASS no page errors []
+PASS slide 1: its address opens it in both decks
+PASS slide 2: its address opens it in both decks
+PASS slide 3: its address opens it in both decks
+PASS slide 4: its address opens it in both decks
 PASS slide 1: opened by its address, every element is where the author put it (largest shift 0.0 px)
 PASS slide 1: window resized while it arrives, the same (largest shift 0.0 px)
 PASS slide 2: opened by its address, every element is where the author put it (largest shift 1.4 px)
@@ -82,10 +94,14 @@ PASS slide 3: opened by its address, every element is where the author put it (l
 PASS slide 3: window resized while it arrives, the same (largest shift 0.0 px)
 PASS slide 4: opened by its address, every element is where the author put it (largest shift 0.0 px)
 PASS slide 4: window resized while it arrives, the same (largest shift 0.0 px)
+PASS no page errors when opened by address []
+PASS slide 5: its address opens it in both decks
+PASS slide 6: its address opens it in both decks
 PASS slide 5: opened by its address, every element is where the author put it (largest shift 0.0 px)
 PASS slide 5: window resized while it arrives, the same (largest shift 0.0 px)
 PASS slide 6: opened by its address, every element is where the author put it (largest shift 0.0 px)
 PASS slide 6: window resized while it arrives, the same (largest shift 0.0 px)
+PASS no page errors when opened by address []
 PASS 14 key presses walk the same 7 states in both decks
 PASS overview: every slide finished (0 elements still hidden)
 PASS reduced motion: nothing hidden or moving, final numbers ({'on': False, 'hidden': 0, 'counts': [['1,240', '1240']], 'dots': 0})
@@ -115,13 +131,17 @@ PASS slide 5: finished, every element is where the author put it (largest shift 
 PASS slide 5: finished, it looks like the original (0.00% of pixels differ)
 PASS slide 6: finished, every element is where the author put it (largest shift 0.0 px)
 PASS slide 6: finished, it looks like the original (0.00% of pixels differ)
-PASS slide 1: moves with the kit (0.7 s frame against finished: 3.17% of pixels, 0.00% without the kit)
-PASS slide 2: moves with the kit (0.7 s frame against finished: 2.02% of pixels, 0.00% without the kit)
+PASS slide 1: moves with the kit (0.7 s frame against finished: 3.09% of pixels, 0.00% without the kit)
+PASS slide 2: moves with the kit (0.7 s frame against finished: 2.11% of pixels, 0.00% without the kit)
 PASS slide 3: moves with the kit (0.7 s frame against finished: 1.21% of pixels, 0.00% without the kit)
 PASS slide 4: moves with the kit (0.7 s frame against finished: 1.86% of pixels, 0.00% without the kit)
 PASS slide 5: moves with the kit (0.7 s frame against finished: 0.73% of pixels, 0.00% without the kit)
 PASS slide 6: moves with the kit (0.7 s frame against finished: 3.80% of pixels, 0.00% without the kit)
 PASS no page errors []
+PASS slide 1: its address opens it in both decks
+PASS slide 2: its address opens it in both decks
+PASS slide 3: its address opens it in both decks
+PASS slide 4: its address opens it in both decks
 PASS slide 1: opened by its address, every element is where the author put it (largest shift 0.0 px)
 PASS slide 1: window resized while it arrives, the same (largest shift 0.0 px)
 PASS slide 2: opened by its address, every element is where the author put it (largest shift 1.4 px)
@@ -130,10 +150,14 @@ PASS slide 3: opened by its address, every element is where the author put it (l
 PASS slide 3: window resized while it arrives, the same (largest shift 0.0 px)
 PASS slide 4: opened by its address, every element is where the author put it (largest shift 0.0 px)
 PASS slide 4: window resized while it arrives, the same (largest shift 0.0 px)
+PASS no page errors when opened by address []
+PASS slide 5: its address opens it in both decks
+PASS slide 6: its address opens it in both decks
 PASS slide 5: opened by its address, every element is where the author put it (largest shift 0.0 px)
 PASS slide 5: window resized while it arrives, the same (largest shift 0.0 px)
 PASS slide 6: opened by its address, every element is where the author put it (largest shift 0.0 px)
 PASS slide 6: window resized while it arrives, the same (largest shift 0.0 px)
+PASS no page errors when opened by address []
 PASS 14 key presses walk the same 7 states in both decks
 PASS overview: every slide finished (0 elements still hidden)
 PASS reduced motion: nothing hidden or moving, final numbers ({'on': False, 'hidden': 0, 'counts': [['1,240', '1240']], 'dots': 0})
