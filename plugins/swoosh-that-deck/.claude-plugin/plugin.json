@@ -1,7 +1,7 @@
 {
   "name": "swoosh-that-deck",
   "description": "A motion kit for HTML slide decks: slides that swoosh in, letters that rise out of a mask, highlights that sweep in behind words, numbers that count up, lines that draw themselves with glowing dots travelling along them, auto-cycling tabs and accordions, quiet looping decorations, and short scenes that act out a finding before the slide settles. One gesture moves exactly one slide. Six themes (scrapbook, quest and cream, each with light and dark; plus ember, neon and mono), a one-file bundler for forwarding, reduced motion, and deck checks that can fail. A reveal.js deck can keep its own slides and get a smaller set of the motions.",
-  "version": "1.12.0",
+  "version": "1.12.1",
   "author": {
     "name": "Huiyan Wan"
   },

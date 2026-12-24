@@ -1,9 +1,9 @@
 # Checks a swoosh-that-deck deck: one gesture = one slide (wheel bursts, a mouse notch, keys, swipes),
 # that scenes play, can be skipped, print finished and leave the finished slide, and that reduced-motion viewers get every element
-# visible with final values and no JS motion.
+# visible with final values and no JS motion, and that the floating ◐ ← → buttons can be seen on every slide colour.
 # Slides sit on a scaled 1920x1080 stage and never scroll.
 # Run: uv run --quiet --with playwright python3 -I check_deck.py <deck.html>     (full navigation test from 5 slides; a shorter deck gets a short one)
-import sys, pathlib
+import base64, sys, pathlib
 from playwright.sync_api import sync_playwright
 url = pathlib.Path(sys.argv[1]).resolve().as_uri()
 fails = []
@@ -20,6 +20,44 @@ SWIPE = """([y0,y1])=>new Promise(res=>{const t=document.body;const mk=y=>new To
   if(++k<n)setTimeout(step,16);else{t.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[mk(y1)],bubbles:true,cancelable:true}));res();}};step();})"""
 STATE = """()=>{const a=[...document.querySelectorAll('.slide')];return {cur:window.__deck.cur(),
   nact:a.filter(s=>s.classList.contains('active')).length,scroll:scrollY+document.scrollingElement.scrollTop}}"""
+# The ◐ ← → buttons are fixed to the window, so they can sit on any slide or on the black around it. Measured from a picture, not from
+# the CSS, so it holds however a deck draws them. sign = the arrow against its button; shape = the weakest point round the button against
+# what is behind it (its fill or its edge, whichever shows more).
+BUTTONS = """async([png,scale,boxes])=>{const im=new Image();im.src='data:image/png;base64,'+png;await im.decode();
+  const c=Object.assign(document.createElement('canvas'),{width:im.width,height:im.height}),g=c.getContext('2d');g.drawImage(im,0,0);
+  const at=(x,y)=>[...g.getImageData(Math.round(x*scale),Math.round(y*scale),1,1).data].slice(0,3);
+  const lum=p=>p.map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+  const con=(p,q)=>{const a=lum(p),b=lum(q);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+  const back=at(1,1);
+  return boxes.map(({id,x,y,r})=>{const seen={},inside=[];
+    for(let dx=-r*.6;dx<=r*.6;dx+=1/scale)for(let dy=-r*.6;dy<=r*.6;dy+=1/scale){const p=at(x+dx,y+dy);inside.push(p);seen[p]=(seen[p]||0)+1}
+    const fill=Object.entries(seen).sort((a,b)=>b[1]-a[1])[0][0].split(',').map(Number);
+    let shape=99;for(let a=0;a<360;a+=15){let best=1;for(let d=r*.7;d<=r*1.2;d+=1/scale)best=Math.max(best,con(at(x+d*Math.cos(a*Math.PI/180),y+d*Math.sin(a*Math.PI/180)),back));shape=Math.min(shape,best)}
+    return {id,sign:Math.max(...inside.map(p=>con(p,fill))),shape}})}"""
+def buttons(b, url):
+    page = lambda mode: b.new_page(viewport={'width': 1440, 'height': 900}, device_scale_factor=2, reduced_motion='reduce', color_scheme=mode)
+    shown = "[...document.querySelectorAll('.nav button')].filter(e=>e.offsetWidth)"
+    for mode in ('light', 'dark'):
+        pg = page(mode); pg.goto(url); pg.wait_for_timeout(600)
+        if not pg.evaluate(shown + '.length'): pg.close(); return
+        two = pg.evaluate("getComputedStyle(document.body).getPropertyValue('--modes').trim()==='1'")
+        if mode == 'light':
+            pg.evaluate(shown + ".at(-1).focus()"); pg.wait_for_timeout(100)
+            ok(pg.evaluate("+getComputedStyle(document.querySelector('.nav')).opacity") > .9, 'buttons: tabbing to one shows them')
+            pg.evaluate("document.activeElement.blur()")
+        pg.mouse.move(300, 300); pg.wait_for_timeout(500)   # they only show while the mouse is over the deck
+        boxes = pg.evaluate(shown + ".map(e=>{const q=e.getBoundingClientRect();return {id:e.id||e.textContent,x:q.x+q.width/2,y:q.y+q.height/2,r:Math.min(q.width,q.height)/2}})")
+        m = 12; x0 = min(q['x'] - q['r'] for q in boxes) - m; y0 = min(q['y'] - q['r'] for q in boxes) - m
+        clip = {'x': x0, 'y': y0, 'width': max(q['x'] + q['r'] for q in boxes) + m - x0, 'height': max(q['y'] + q['r'] for q in boxes) + m - y0}
+        rel = [{**q, 'x': q['x'] - x0, 'y': q['y'] - y0} for q in boxes]
+        pg.add_style_tag(content='#viewport{opacity:0!important}')
+        for back in ('around the slide', '--bg-dark', '--bg-dark-2', '--bg-light', '--bg-white'):
+            pg.evaluate("v=>document.body.style.setProperty('background',v,'important')" if back[0] == '-' else '()=>0', f'var({back})')
+            got = pg.evaluate(BUTTONS, [base64.b64encode(pg.screenshot(clip=clip)).decode(), 2, rel])
+            ok(all(q['sign'] >= 4.5 and q['shape'] >= 3 for q in got), f"buttons{', ' + mode + ' mode' if two else ''}, on {back}: "
+               + '; '.join(f"{q['id']} sign {q['sign']:.2f}, shape {q['shape']:.2f}" for q in got) + ' (want 4.5 and 3)')
+        pg.close()
+        if not two: break
 with sync_playwright() as pw:
     b = pw.chromium.launch()
     for w, h in [(1440, 900), (390, 844)]:
@@ -44,6 +82,7 @@ with sync_playwright() as pw:
         s = st(); ok(s['nact'] == 1 and s['scroll'] == 0, L + f' exactly one active slide, page not scrolled ({s})')
         ok(not errs, L + f' no page errors {errs[:2]}')
         pg.close()
+    buttons(b, url)
     # scenes: play on arriving forwards, pressing next skips them, they don't play on the way back, R replays them, and
     # they end on the finished slide with nothing left running over it
     pg = b.new_page(viewport={'width': 1440, 'height': 900}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))

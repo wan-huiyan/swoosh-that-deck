@@ -1,6 +1,6 @@
 ---
 name: swoosh-that-deck
-version: "1.12.0"
+version: "1.12.1"
 description: >-
   Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
   draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh
@@ -402,8 +402,8 @@ uv run --quiet --with playwright python3 -I <skill>/tools/motion_diff.py last-go
 uv run --quiet --with playwright --with pillow python3 -I <skill>/tools/thumbs.py deck.html   # last, then bundle again
 ```
 - `check_deck.py`: wheel bursts, mouse notch, keys and swipes each move exactly one slide; every scene plays, can be
-  skipped, and ends on the finished slide; reduced-motion viewers see every element with final values. Run it 3 times
-  (timing-based).
+  skipped, and ends on the finished slide; reduced-motion viewers see every element with final values; the ◐ ← → buttons
+  can be seen on every slide colour, light and dark, and on the black around the slide. Run it 3 times (timing-based).
 - `compare.py`: photographs every finished slide of two builds and names the ones that differ. Keep the last good
   `deck.single.html` and run it after each edit: `--allow` lists the slides you meant to change, `--out` saves before | after
   pictures. One edited slide can break another through a shared class name.
