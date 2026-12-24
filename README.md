@@ -4,6 +4,18 @@
 For people whose HTML slides are built by Claude and who present them live. You say what each slide has to say; Claude
 picks motion that shows it, and browser checks fail if a gesture skips a slide or a slide ends unfinished.
 
+**It also catches a lost animation:** `motion_diff.py` compares a deck before and after a redesign and names each slide
+that moves less than it did. Here one number on slide 5 of the [sample deck](docs/demo/cream.html) was typed in where
+it used to count up, so the finished slide reads the same ([the script that makes the copy](examples/motion-diff/redesign.py), [its output](examples/motion-diff/output.txt)):
+
+```text
+slide 5, forwards
+  LESS: count-ups 3 -> 2
+slide 5, going back
+  LESS: count-ups 3 -> 2
+2 places move less than before
+```
+
 **Where it works:** the full kit draws slides on a fixed 1920×1080 stage that scales to the window, so a deck built as a
 web page has to be moved onto that stage first. A [reveal.js](https://revealjs.com) deck can keep its own slides and
 get a smaller set: entrances, rising headlines, count-ups, highlights, drawn lines and bars that ride up

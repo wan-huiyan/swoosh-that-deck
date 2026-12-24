@@ -1,0 +1,5 @@
+slide 5, forwards
+  LESS: count-ups 3 -> 2
+slide 5, going back
+  LESS: count-ups 3 -> 2
+2 places move less than before
