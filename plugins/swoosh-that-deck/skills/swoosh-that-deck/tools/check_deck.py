@@ -45,15 +45,17 @@ def buttons(b, url):
         if not pg.evaluate(shown + '.length'): print('SKIP buttons: this deck shows none'); pg.close(); return
         two = pg.evaluate("getComputedStyle(document.body).getPropertyValue('--modes').trim()==='1'")
         if mode == 'light':
-            pg.evaluate(shown + ".at(-1).focus()"); pg.wait_for_timeout(100)
+            pg.evaluate(shown + ".at(-1).focus()"); pg.wait_for_timeout(500)
             ok(pg.evaluate("+getComputedStyle(document.querySelector('.nav')).opacity") > .9, 'buttons: tabbing to one shows them')
             pg.evaluate("document.activeElement.blur()")
         pg.mouse.move(300, 300); pg.wait_for_timeout(500)   # they only show while the mouse is over the deck
         # x, y = the middle; w, h = half the width and height
         boxes = pg.evaluate(shown + ".map(e=>{const q=e.getBoundingClientRect(),w=q.width/2,h=q.height/2;return {id:e.id||e.textContent,x:q.x+w,y:q.y+h,w,h}})")
+        gone = [q['id'] for q in boxes if not (0 < q['x'] < 1440 and 0 < q['y'] < 900)]
+        if gone: ok(False, f'buttons: outside the window ({gone})'); pg.close(); return
         x0, y0 = (max(0, min(q[k] - q[s] for q in boxes) - 8) for k, s in ('xw', 'yh'))
         x1, y1 = (min(end, max(q[k] + q[s] for q in boxes) + 8) for k, s, end in (('x', 'w', 1440), ('y', 'h', 900)))
-        shot = lambda: base64.b64encode(pg.screenshot(clip={'x': x0, 'y': y0, 'width': x1 - x0, 'height': y1 - y0})).decode()
+        shot = lambda: base64.b64encode(pg.screenshot(animations='disabled', clip={'x': x0, 'y': y0, 'width': x1 - x0, 'height': y1 - y0})).decode()
         see = lambda v: pg.evaluate("v=>{document.querySelector('.nav').style.visibility=v}", v)
         pg.add_style_tag(content='#viewport{opacity:0!important}')
         for back in ('around the slide', '--hero-bg', '--bg-dark', '--bg-dark-2', '--bg-light', '--bg-white'):
