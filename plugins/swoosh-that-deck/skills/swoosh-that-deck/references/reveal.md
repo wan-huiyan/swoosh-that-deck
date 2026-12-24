@@ -13,13 +13,14 @@ classes and attributes to the slides in `talk.motion.html`, as on any kit deck. 
 
 ## Somebody's finished talk: plain CSS did better
 
-On reveal.js's own demo talk, decks made without this kit won all four blind comparisons with decks made with it
-([the test](https://github.com/wan-huiyan/swoosh-that-deck/tree/main/proof/beside-plain-claude)). So for a finished talk by somebody else, tell the
+On reveal.js's own demo talk, the only one tested, decks made without this kit won all four blind comparisons with decks made
+with it, two of them clearly ([the test](https://github.com/wan-huiyan/swoosh-that-deck/tree/main/proof/beside-plain-claude)). So for a finished talk by somebody else, tell the
 person that, and offer a small block of plain CSS instead of the kit. Either way, do what the better decks did (this list has not been tested in turn):
 
-- **Never hide what is already there.** Nudge an arrow the way it points and let it come back. `class="a"` hides it first and leaves a gap.
+- **Don't hide an arrow or a picture that is already there.** Nudge it the way it points and let it come back. `class="a"` hides it first and
+  leaves a gap. List items that arrive one by one may start hidden: there the order is the point.
 - **Look for slides that name a movement**, and let the named thing perform it: on a list of transitions, "Fade" fades and "Zoom" zooms.
-- **Text about size starts clearly small**, about a third of its size, and grows. The kit has no motion for this.
+- **Text about size starts clearly small**, a fifth to a third of its size, and grows. The kit has no motion for this.
 - **Look at the frames in the middle**, not only the last one: list items that arrive out of order can run over each other.
 
 ### Which slides

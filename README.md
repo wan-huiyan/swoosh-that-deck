@@ -43,7 +43,7 @@ picks motion that shows it, and browser checks fail if a gesture skips a slide o
 web page has to be moved onto that stage first. A [reveal.js](https://revealjs.com) deck can keep its own slides and
 get a smaller set: entrances, rising headlines, count-ups, highlights, drawn lines and bars that ride up
 ([what works and what does not](plugins/swoosh-that-deck/skills/swoosh-that-deck/references/reveal.md)).
-For somebody's finished reveal.js talk, though, [ask Claude without this skill](proof/beside-plain-claude/): that did better in our test.
+For somebody's finished reveal.js talk, though, [ask Claude without this skill](proof/beside-plain-claude/): on the one talk we tested, that did better.
 
 <p align="center"><img src="docs/readme/reveal-before-after.png" width="100%" alt="Two slides of a plain reveal.js deck at 0.25, 0.8, 1.5 and 4.5 seconds after arriving. Without the kit each slide is finished at once. With the kit the three boxes of a process arrive in turn with the lines drawing between them, and three chart bars grow with their numbers riding on top. At 4.5 seconds both versions look the same."/></p>
 
@@ -165,8 +165,8 @@ names every slide that differs from your last good build, because editing one sl
 - **HTML only.** No PowerPoint or Google Slides; the motion is CSS and a small script.
 - **Slides live on a fixed stage.** A deck built as a scrolling web page has to be moved onto the 1920×1080 stage
   first. The one exception is reveal.js, which gets a smaller set of motions: no scenes, themes, mascot, buddy or films,
-  and no Markdown slides. On reveal.js's own demo talk, [plain Claude did better](proof/beside-plain-claude/): than version 1.11.1, and
-  again than 1.12.0, where two blind markers preferred it in all four pairs of decks.
+  and no Markdown slides. On reveal.js's own demo talk, [plain Claude did better](proof/beside-plain-claude/) than version 1.11.1, and
+  then better than 1.12.0: two blind markers preferred it in all four pairs of decks, though one pair was close to a coin toss.
 - **Fonts load from Google Fonts** (Fontshare for `cream`), so a deck opened offline falls back to system fonts.
   `mono` uses Helvetica Neue, which Windows swaps for Arial (no light weight).
 - **A 16:9 deck is small on a phone held upright** (about a fifth of full size). For reading on a phone, send a
@@ -196,7 +196,8 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 ## 📜 Version history
 
-- **1.12.2** (Dec 2026): the test on somebody else's reveal.js talk, [run again with 1.12.0](proof/beside-plain-claude/): plain Claude won all four pairs. The README
+- **1.12.2** (Dec 2026): the test on somebody else's reveal.js talk, [run again with 1.12.0](proof/beside-plain-claude/): plain Claude won all four pairs, two of
+  them clearly. The README
   and the skill now say so, and `references/reveal.md` lists what the plain decks did better. No change to the kit.
 - **1.12.1** (Dec 2026): the ◐ ← → buttons at the bottom right can be seen on light slides. They were white on nearly clear white; now they are
   solid, in each theme's own dark colour, with a light edge that shows on dark slides and on the black around the slide. They also show when you
