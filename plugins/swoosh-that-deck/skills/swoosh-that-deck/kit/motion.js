@@ -13,7 +13,8 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NS = 'http://www.w3.org/2000/svg';
 const stage = document.getElementById('stage');
 const reveal = !stage && document.querySelector('.reveal'); // host mode, see the end of this file's header
-const PRINT = !!reveal && /print-pdf/i.test(location.search); // reveal's print view: nothing should move
+// reveal's print view, by address or by the deck's own settings: nothing should move
+const PRINT = !!reveal && (/print-pdf|[?&]view=print\b/i.test(location.search) || window.Reveal?.getConfig?.()?.view === 'print');
 const slides = reveal ? [...reveal.querySelectorAll('.slides section')].filter(s => !s.querySelector('section'))
   : [...document.querySelectorAll('.slide')];
 const chrome = document.getElementById('chrome');
@@ -360,20 +361,27 @@ function go(n, dir){
 const next = () => go(cur + 1, 'fwd'), prev = () => go(cur - 1, 'back');
 
 /* ---------- host mode: play each slide's entrance when reveal.js shows it ---------- */
-// With reduced motion or ?print-pdf nothing is wired up and .kit-on is never set, so host.css hides nothing.
+// With reduced motion or in reveal's print view nothing is wired up and .kit-on is never set, so host.css hides nothing.
 if (reveal) {
   slides.forEach(s => s.classList.add('slide')); // charts.js finds a chart's slide by this class
   window.__deck = { onEnter: (s, f) => enterFns.push(x => { if (x === s) f(s); }), onLeave: (s, f) => leaveFns.push(x => { if (x === s) f(s); }) };
   if (RM || PRINT) return;
   reveal.classList.add('kit-on');
+  // reveal centres a slide by its scroll height, and measures it again whenever the page loads or the window is resized. Elements
+  // still pushed down for their entrance would count, and the slide would sit too high. So a slide always reports its finished
+  // height: its own box, which ignores movement, plus whatever stuck out of that box when it was last measured finished
+  const tall = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollHeight').get, over = new Map();
+  const rest = s => { s.classList.add('noanim'); s.classList.remove('in'); void s.offsetWidth; s.classList.remove('noanim'); }; // the start state, at once
+  slides.forEach(s => Object.defineProperty(s, 'scrollHeight', { configurable: true, get(){
+    if (!s.classList.contains('in')) { s.classList.add('noanim', 'in'); over.set(s, tall.call(s) - s.offsetHeight); rest(s); }
+    return s.offsetHeight + (over.get(s) || 0);
+  } }));
   let shown = null;
   const show = s => {
     if (!s || s === shown) return;
     const prev = shown, my = ++entering; shown = s;
     if (prev) { leaveFns.forEach(f => f(prev)); setTimeout(() => { if (prev !== shown) prev.classList.remove('in'); }, 1000); }
-    // reveal centres a slide by its scroll height, which counts elements still pushed down for their entrance. So show the
-    // finished slide for an instant, have reveal lay it out again, then go back to the start state
-    s.classList.add('noanim', 'in'); dispatchEvent(new Event('resize')); s.classList.remove('in'); void s.offsetWidth; s.classList.remove('noanim');
+    rest(s); void s.scrollHeight;
     requestAnimationFrame(() => requestAnimationFrame(() => { if (my === entering) begin(s); }));
   };
   // reveal marks the current slide, and the vertical stack around it, with .present

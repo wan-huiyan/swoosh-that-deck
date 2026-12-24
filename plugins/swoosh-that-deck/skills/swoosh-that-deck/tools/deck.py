@@ -3,12 +3,13 @@
 
   deck.py new <folder> [--theme scrapbook|quest|cream|ember|neon|mono]        a blank two-slide deck + the kit, for your own layout
   deck.py catalogue <folder> [--theme scrapbook|quest|cream|ember|neon|mono]  the 32-slide catalogue: every motion working, to watch and copy from
-  deck.py adapt <reveal.js deck.html>       copy what a reveal.js deck needs into kit/ beside it and write <deck>.motion.html
-                                             with the two tags added; then put the motion classes on your slides
-  deck.py bundle <deck.html> [out.html]     inline motion.css, motion.js and every local image as base64
+  deck.py adapt <reveal.js deck.html> [--charts]  copy what a reveal.js deck needs into kit/ beside it and write <deck>.motion.html
+                                             with the two tags added (four with --charts); then put the motion classes on your slides
+  deck.py bundle <deck.html> [out.html]     inline every local stylesheet, script, font and image
                                              -> one self-contained file to forward (default: <deck>.single.html)
 """
 import base64, mimetypes, re, shutil, sys
+from html.parser import HTMLParser
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
@@ -63,8 +64,8 @@ def new(folder: Path, theme: str, source: str = 'shell.html'):
     print(out)
 
 
-def adapt(deck: Path):
-    """A reveal.js deck keeps its own slides: add the motion kit's two tags (host mode, see kit/motion.js)."""
+def adapt(deck: Path, charts: bool = False):
+    """A reveal.js deck keeps its own slides: add the motion kit's tags (host mode, see kit/motion.js)."""
     html = deck.read_text()
     if not re.search(r"""class=(["'])(?:[^"']* )?reveal(?: [^"']*)?\1""", html) or '</body>' not in html:
         sys.exit(f'{deck}: no <div class="reveal"> and </body>, so this is not a reveal.js deck I can add to')
@@ -73,50 +74,83 @@ def adapt(deck: Path):
         sys.exit(f'{out} exists; not overwriting')
     kit = deck.parent / 'kit'
     kit.mkdir(exist_ok=True)
-    for f in ('host.css', 'motion.js', 'charts.css', 'charts.js'):
+    files = ['host.css', 'motion.js'] + (['charts.css', 'charts.js'] if charts else [])
+    for f in files:
         shutil.copy(SKILL / 'kit' / f, kit / f)
     head, tail = html.rsplit('</body>', 1)
-    link = '<link rel="stylesheet" href="kit/host.css">\n'
+    link = ''.join(f'<link rel="stylesheet" href="kit/{f}">\n' for f in files if f.endswith('.css'))
     head = head.replace('</head>', link + '</head>', 1) if '</head>' in head else head + link  # </head> is optional in HTML
-    out.write_text(head + '<script src="kit/motion.js"></script>\n</body>' + tail)
+    out.write_text(head + ''.join(f'<script src="kit/{f}"></script>\n' for f in files if f.endswith('.js')) + '</body>' + tail)
     print(out)
+
+
+def data_uri(p: Path):
+    mime = mimetypes.guess_type(p.name)[0] or 'application/octet-stream'
+    return f'data:{mime};base64,{base64.b64encode(p.read_bytes()).decode()}'
+
+
+LOCAL = r'(?!data:|https?:|//|#|%23)'
+FILES = r'\.(?:png|jpe?g|gif|svg|webp|woff2?)'
+
+
+def css_urls(css: str, folder: Path):
+    """Local pictures and fonts in url(...), looked up from the folder the stylesheet is in."""
+    def url(m):
+        p = folder / m.group(1)
+        return f'url("{data_uri(p)}")' if p.is_file() else m.group(0)
+    return re.sub(r'url\(["\']?' + LOCAL + r'([^"\')]+' + FILES + r')["\']?\)', url, css)
+
+
+def css_text(p: Path):
+    """A stylesheet with the local ones it imports, and their pictures and fonts, inside it."""
+    def imported(m):
+        q = p.parent / m.group(1)
+        return css_text(q) if q.is_file() else m.group(0)
+    css = re.sub(r'@import\s+(?:url\()?["\']?' + LOCAL + r'([^"\')\s;]+\.css)["\']?\)?\s*;', imported, p.read_text())
+    return css_urls(css, p.parent)
+
+
+class Refs(HTMLParser):
+    """Local files the page still asks for. Code samples and scripts are text to a parser, so they are not counted."""
+    def __init__(self, html):
+        super().__init__(); self.found, self.style = [], False; self.feed(html)
+    def handle_starttag(self, tag, attrs):
+        self.style = tag == 'style'
+        for k, v in attrs:
+            if v and (k in ('src', 'data-src', 'poster', 'href') or k.startswith('data-background') and re.search(r'\.\w{2,5}$', v)) \
+                    and not re.match(r'data:|https?:|//|#|\?|mailto:|javascript:', v):
+                self.found.append(v)
+    def handle_endtag(self, tag): self.style = False
+    def handle_data(self, data):  # an .eot or .ttf beside a font that is inside is only for browsers from before 2012
+        if self.style: self.found += [u for u in re.findall(r'url\(["\']?' + LOCAL + r'([^"\')]+)["\']?\)', data) if not re.search(r'\.(?:eot|ttf)\b', u)]
 
 
 def bundle(deck: Path, out: Path):
     base = deck.parent
-    html = deck.read_text()
 
     def css(m):
-        return '<style>\n' + (base / m.group(1)).read_text() + '\n</style>'
+        a = dict(re.findall(r'([\w-]+)="([^"]*)"', m.group(0)))
+        href = a.get('href', '')
+        if a.get('rel') != 'stylesheet' or re.match(r'https?:|//', href) or not (base / href).is_file():
+            return m.group(0)
+        keep = ''.join(f' {k}="{a[k]}"' for k in ('id', 'media') if k in a)
+        return f'<style{keep}>\n' + css_text(base / href) + '\n</style>'
 
-    def js(m):
-        return '<script>\n' + (base / m.group(1)).read_text() + '\n</script>'
+    def js(m):  # "</script" inside a script would end it early
+        p = base / m.group(1)
+        return '<script>\n' + re.sub(r'</(script)', r'<\\/\1', p.read_text(), flags=re.I) + '\n</script>' if p.is_file() else m.group(0)
 
     def img(m):
-        src = m.group(2)
-        if src.startswith(('data:', 'http:', 'https:')):
-            return m.group(0)
-        p = base / src
-        mime = mimetypes.guess_type(p.name)[0] or 'application/octet-stream'
-        return f'{m.group(1)}"data:{mime};base64,{base64.b64encode(p.read_bytes()).decode()}"'
+        p = base / m.group(2)
+        return f'{m.group(1)}"{data_uri(p)}"' if p.is_file() else m.group(0)
 
     # only local files are inlined; a stylesheet or script from the web (a CDN) stays a link
-    html = re.sub(r'<link rel="stylesheet" href="(?!https?:|//)([^"]+\.css)">', css, html)
+    html = re.sub(r'(src=)"' + LOCAL + r'([^"]+\.(?:png|jpe?g|gif|svg|webp))"', img, deck.read_text())
+    html = css_urls(html, base)
+    html = re.sub(r'<link\b[^>]*>', css, html)
     html = re.sub(r'<script src="(?!https?:|//)([^"]+\.js)"></script>', js, html)
-    html = re.sub(r'(src=)"([^"]+\.(?:png|jpe?g|gif|svg|webp))"', img, html)
-
-    def cssurl(m):
-        src = m.group(1)
-        p = base / src
-        if not p.exists():
-            return m.group(0)
-        mime = mimetypes.guess_type(p.name)[0] or 'application/octet-stream'
-        return f'url("data:{mime};base64,{base64.b64encode(p.read_bytes()).decode()}")'
-
-    html = re.sub(r'url\(["\']?(?!data:|https?:|#)([^"\')]+\.(?:png|jpe?g|gif|svg|webp|woff2?))["\']?\)', cssurl, html)
     out.write_text(html)
-    left = re.findall(r'(?:src|href)="(?!data:|https?:|//|#)([^"]+)"', html)
-    left += re.findall(r'url\(["\']?(?!data:|https?:|#|%23)([^"\')]+)["\']?\)', html)
+    left = list(dict.fromkeys(Refs(html).found))
     print(out, f'{out.stat().st_size / 1e6:.1f} MB', '| unresolved local refs:', left or 'none')
 
 
@@ -125,8 +159,8 @@ if __name__ == '__main__':
     if len(a) >= 2 and a[0] in ('new', 'catalogue'):
         new(Path(a[1]), a[a.index('--theme') + 1] if '--theme' in a else 'scrapbook',
             'shell.html' if a[0] == 'new' else 'catalogue.html')
-    elif len(a) == 2 and a[0] == 'adapt':
-        adapt(Path(a[1]))
+    elif len(a) >= 2 and a[0] == 'adapt':
+        adapt(Path(a[1]), '--charts' in a)
     elif len(a) >= 2 and a[0] == 'bundle':
         d = Path(a[1])
         bundle(d, Path(a[2]) if len(a) > 2 else d.with_name(d.stem + '.single.html'))

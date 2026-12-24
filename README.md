@@ -283,7 +283,8 @@ names every slide that differs from your last good build, because editing one sl
 - **HTML only.** No PowerPoint or Google Slides; the motion is CSS and a small script.
 - **Slides live on a fixed stage.** A deck built as a scrolling web page has to be moved onto the 1920×1080 stage
   first. The one exception is reveal.js, which gets a smaller set of motions: no scenes, themes, mascot, buddy or films,
-  and no Markdown slides. It has not been run on a deck made by frontend-slides or another tool.
+  and no Markdown slides. On reveal.js's own demo talk, [plain Claude did better than version 1.11.1](proof/beside-plain-claude/).
+  Version 1.12.0 fixes the faults that test found; the comparison has not been run again.
 - **Fonts load from Google Fonts** (Fontshare for `cream`), so a deck opened offline falls back to system fonts.
   `mono` uses Helvetica Neue, which Windows swaps for Arial (no light weight).
 - **A 16:9 deck is small on a phone held upright** (about a fifth of full size). For reading on a phone, send a
@@ -313,6 +314,10 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 ## 📜 Version history
 
+- **1.12.0** (Dec 2026): fixes for reveal.js decks, found by [a test on somebody else's talk](proof/beside-plain-claude/) that this skill lost to plain Claude.
+  Slides no longer sit too high after a refresh, a link to a slide or a window resize, and `?view=print` prints correctly. `deck.py bundle` now copes with
+  file names in code samples, theme links with an `id`, and stylesheets that import others. `check_reveal.py` tests all of that. `adapt` copies the chart files
+  only with `--charts`. New advice for a finished talk: move few slides. Decks on the kit's own stage behave as before.
 - **1.11.1** (Dec 2026): the `sign` a progress-bar buddy holds no longer covers an eye, on any of the 40 characters, and long words stay on
   the board. With a sign the bar stops a little sooner, so the sign stays clear of the slide counter. Decks already built don't change.
 - **1.11.0** (Dec 2026): add motion to a reveal.js deck without rebuilding it (`deck.py adapt`, `kit/host.css`,

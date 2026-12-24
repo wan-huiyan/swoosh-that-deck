@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # Checks a reveal.js deck that had the kit added (host mode): it keeps its own slides, keys and print view, and only gains motion.
+# Slides are reached three ways: by key, by their own address, and with the window resized while they arrive.
 # Give it the deck as its author wrote it and the same deck with the kit added.
 # Run:  python3 check_reveal.py before.html after.html --offline      the edit itself: same elements and same words
 #       uv run --quiet --with playwright --with pillow python3 -I check_reveal.py before.html after.html [--frames out.png]
@@ -19,18 +20,24 @@ def ok(cond, label):
 class Shape(HTMLParser):
     """Every element with its attributes, and every word, leaving out what adding motion is allowed to add."""
     def __init__(self, path):
-        super().__init__(); self.tags, self.words, self.skip = [], [], 0
+        super().__init__(); self.tags, self.words, self.spans, self.styles = [], [], 0, []
         self.feed(path.read_text())
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if '/kit/' in '/' + (a.get('href') or a.get('src') or ''): return
-        if tag == 'span': return
+        if tag == 'span': self.spans += 1; return
+        # --d and other custom properties set the kit's timing; any other style is the author's
+        self.styles.append((tag, ';'.join(x.strip() for x in (a.get('style') or '').split(';') if x.strip() and not x.strip().startswith('--'))))
         self.tags.append((tag, sorted((k, v) for k, v in a.items() if k not in ('class', 'style') and not k.startswith('data-'))))
     def handle_data(self, data): self.words += data.split()
 
 b, a = Shape(before), Shape(after)
 ok(a.tags == b.tags, f'the added-to deck has the same elements as the original ({len(b.tags)} and {len(a.tags)}; only kit tags, class, style, data- and spans differ)')
 ok(a.words == b.words, f'and the same words ({len(b.words)})')
+if a.spans != b.spans: print(f'----  {a.spans - b.spans} span(s) added')
+if len(a.styles) == len(b.styles):
+    for x, y in zip(b.styles, a.styles):
+        if x != y: print(f'----  <{x[0]}> style changed from "{x[1]}" to "{y[1]}": make sure you meant it')
 
 if '--offline' not in sys.argv:
     from PIL import Image, ImageChops
@@ -40,7 +47,8 @@ if '--offline' not in sys.argv:
     HIDE_DOT = '.dot{visibility:hidden!important} .controls,.progress{display:none!important}'
     BOXES = """()=>[...Reveal.getCurrentSlide().querySelectorAll('*')].filter(e=>e.tagName!=='SPAN'&&e.tagName!=='animateMotion'
         &&!e.classList.contains('dot')&&!e.querySelector(':scope>.dot'))
-        .map(e=>{const r=e.getBoundingClientRect();return [e.tagName,Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)]})"""
+        .map(e=>{const r=e.getBoundingClientRect();return [e.tagName,r.x,r.y,r.width,r.height]})"""
+    PAGES = BOXES.replace('Reveal.getCurrentSlide()', "document.querySelector('.reveal .slides')")
     def load(br, path, query='', **kw):
         pg = br.new_page(viewport=SIZE, **kw); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto(path.as_uri() + query, timeout=90000); pg.wait_for_function('window.Reveal && Reveal.isReady()', timeout=20000)
@@ -50,7 +58,8 @@ if '--offline' not in sys.argv:
     def differ(x, y):
         d = ImageChops.difference(x, y).convert('L').point(lambda v: 255 if v > 24 else 0)
         return d.histogram()[255] / (d.width * d.height)
-    def loose(x, y): return max((max(abs(p - q) for p, q in zip(i[1:], j[1:])) for i, j in zip(x, y)), default=0) if [i[0] for i in x] == [j[0] for j in y] else 999
+    NEAR = 1.5  # px: the key number's own box is about 1 px shorter than plain bold text, with the words in the same place
+    def loose(x, y): return round(max((max(abs(p - q) for p, q in zip(i[1:], j[1:])) for i, j in zip(x, y)), default=0), 1) if [i[0] for i in x] == [j[0] for j in y] else 999
 
     MOVES = '.a,.kt,.count,.draw,.hl,[data-ride],[data-tip],[data-gap],.hundred,table[data-fill],[data-build]'
     with sync_playwright() as pw:
@@ -68,10 +77,13 @@ if '--offline' not in sys.argv:
         for n in range(len(where)):
             visit(n); p1.wait_for_timeout(5500); end0, end1 = shot(p0), shot(p1); L = f'slide {n + 1}:'
             gap = loose(p0.evaluate(BOXES), p1.evaluate(BOXES))
-            ok(gap <= 1, L + f' finished, every element is where the author put it (largest shift {gap} px)')
+            ok(gap <= NEAR, L + f' finished, every element is where the author put it (largest shift {gap} px)')
             accent = p1.evaluate("!!Reveal.getCurrentSlide().querySelector('.keynum,.hl')")
-            d = differ(end0, end1)
-            ok(d < (.01 if accent else .002), L + f' finished, it looks like the original ({d:.2%} of pixels differ{", the key number takes the accent colour" if accent else ""})')
+            d, limit = differ(end0, end1), .01 if accent else .002
+            # a video or an animated picture differs from itself a moment later, so it can't be compared: say so instead of failing
+            own = differ(end0, shot(p0)) if d >= limit else 0
+            if own >= limit: print(f'----  {L} something on it moves in the original too ({own:.2%} of pixels change by themselves), so look at this one yourself')
+            else: ok(d < limit, L + f' finished, it looks like the original ({d:.2%} of pixels differ{", the key number takes the accent colour" if accent else ""})')
         # moving: reveal's own transition off, so whatever still changes after arriving is the kit's, on a slow machine too
         for p in (p0, p1): p.evaluate("Reveal.configure({transition:'none',backgroundTransition:'none'})")
         moving = []
@@ -86,6 +98,25 @@ if '--offline' not in sys.argv:
                 ok(moved > still + .0002, f'slide {n + 1}: moves with the kit (0.7 s frame against finished: {moved:.2%} of pixels, {still:.2%} without the kit)')
             else: print(f'----  slide {n + 1}: no motion classes on it')
         ok(not e0 and not e1, f'no page errors {(e0 + e1)[:2]}')
+
+        # opened by its own address (a link, or a refresh), and resized while it arrives: reveal measures the slide again both times
+        for k in range(0, len(moving), 4):
+            some = [(n, *(load(br, d, query=f'#/{where[n][0]}/{where[n][1]}')[0] for d in (before, after))) for n in moving[k:k + 4]]
+            p0.wait_for_timeout(5500)
+            opened = {n: loose(x.evaluate(BOXES), y.evaluate(BOXES)) for n, x, y in some}
+            for n, x, y in some:
+                (h, v), other = where[n], where[(n + 1) % len(where)]
+                for p in (x, y): p.evaluate("Reveal.configure({transition:'none',backgroundTransition:'none'})"); p.evaluate(f'Reveal.slide({other[0]},{other[1]},-1)')
+                x.wait_for_timeout(1100)
+                for p in (x, y): p.evaluate(f'Reveal.slide({h},{v},-1)')
+                x.wait_for_timeout(250)
+                for p in (x, y): p.set_viewport_size({'width': 1240, 'height': 700})
+            p0.wait_for_timeout(5500)
+            for n, x, y in some:
+                ok(opened[n] <= NEAR, f'slide {n + 1}: opened by its address, every element is where the author put it (largest shift {opened[n]} px)')
+                gap = loose(x.evaluate(BOXES), y.evaluate(BOXES))
+                ok(gap <= NEAR, f'slide {n + 1}: window resized while it arrives, the same (largest shift {gap} px)')
+                x.close(); y.close()
 
         if frames_to and moving:  # original (top row of each pair) and with the kit, at four times after arriving
             from PIL import ImageDraw
@@ -113,15 +144,18 @@ if '--offline' not in sys.argv:
             state = lambda: tuple(p.evaluate('(i=>[i.h,i.v,i.f??-1])(Reveal.getIndices())'))
             seen = [state()]
             def press(key):
+                p.evaluate("document.activeElement?.tagName==='IFRAME'&&document.activeElement.blur()")  # an embedded page can take the keys
                 p.keyboard.press(key); p.wait_for_timeout(350); seen.append(state())
                 return seen[-1] != seen[-2]
             for _ in range(200):
                 if not press('Space'): break
+            last = seen[-1]
             for key in ('ArrowUp', 'ArrowLeft'):
                 for _ in range(200):
                     if not press(key): break
-            walk.append(seen)
-        ok(walk[0] == walk[1] and len(set(walk[0])) >= len(where), f'{len(walk[0]) - 1} key presses walk the same {len(set(walk[0]))} states in both decks')
+            walk.append(seen); ends = last[:2] == tuple(where[-1])
+            if not ends: print(f'----  Space stopped on slide {last[0]}/{last[1]}, before the last one')
+        ok(ends and walk[0] == walk[1], f'{len(walk[0]) - 1} key presses walk the same {len(set(walk[0]))} states in both decks')
         # reveal's overview shows every slide at once: each must be finished there
         p1.evaluate('Reveal.slide(0,0,-1); Reveal.toggleOverview(true)'); p1.wait_for_timeout(300)
         left = p1.evaluate("[...document.querySelectorAll('.reveal .a,.reveal .kt .c')].filter(e=>+getComputedStyle(e).opacity<.99).length")
@@ -141,10 +175,12 @@ if '--offline' not in sys.argv:
         p2.evaluate(f'Reveal.slide({where[-1][0]},{where[-1][1]})'); p2.wait_for_timeout(700); m = shot(p2); p2.wait_for_timeout(1500)
         ok(differ(m, shot(p2)) < .001 and not e2, f'reduced motion: a slide is finished when it arrives ({e2[:2]})')
         p2.close()
-        p3, e3 = load(br, after, query='?print-pdf')
-        p3.wait_for_timeout(1500); r = p3.evaluate(STATE)
-        ok(not r['on'] and not r['hidden'] and final(r['counts']) and not e3, f'?print-pdf: every page finished ({r}) {e3[:2]}')
-        p3.close()
+        for q in ('?print-pdf', '?view=print'):  # the same view: the second address came with reveal.js 5
+            (p3, _), (p4, e4) = load(br, before, query=q), load(br, after, query=q)
+            p4.wait_for_timeout(2000); r, gap = p4.evaluate(STATE), loose(p3.evaluate(PAGES), p4.evaluate(PAGES))
+            ok(not r['on'] and not r['hidden'] and final(r['counts']) and not e4, f'{q}: every page finished ({r}) {e4[:2]}')
+            ok(gap <= NEAR, f'{q}: every element is where the author put it (largest shift {gap} px)')
+            p3.close(); p4.close()
 
         br.close()
 
