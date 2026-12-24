@@ -681,9 +681,11 @@ svg.mascot{width:1em;height:1em;display:inline-block;overflow:visible}
 :is([data-theme="cream"],[data-theme="scrapbook"],[data-theme="quest"]) #wordmark span{margin-left:0}
 #wordmark .mascot{width:34px;height:34px;flex:none}
 [data-theme="ember"] #prog .fill::after{background:#ff245b;box-shadow:none;width:10px;height:10px;top:-4px;right:-5px}
+/* ◐ ← → are fixed to the window, so one can sit on a light slide, a dark slide or the black around it: a solid dark button
+   shows on the first, its light edge on the other two (check_deck.py measures both) */
 .nav{position:fixed;bottom:18px;right:18px;z-index:60;display:flex;gap:8px;opacity:0;transition:opacity .3s}
-body:hover .nav{opacity:.85}
-.nav button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(8px)}
+body:hover .nav,.nav:focus-within{opacity:1}
+.nav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card-dark);color:var(--on-dark);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--on-dark) 60%,transparent);font-size:20px;cursor:pointer}
 .nav #bmode{font-size:17px}
 
 /* replay (R): contents jump back to their start state without transitioning */

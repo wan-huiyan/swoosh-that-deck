@@ -195,6 +195,10 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 ## 📜 Version history
 
+- **1.12.1** (Dec 2026): the ◐ ← → buttons at the bottom right can be seen on light slides. They were white on nearly clear white; now they are
+  solid, in each theme's own dark colour, with a light edge that shows on dark slides and on the black around the slide. They also show when you
+  tab to them. `check_deck.py` measures them on every slide colour, in light and dark. Decks already built don't change: bundle them again with the
+  new `kit/motion.css`.
 - **1.12.0** (Dec 2026): fixes for reveal.js decks, found by [a test on somebody else's talk](proof/beside-plain-claude/) that this skill lost to plain Claude.
   Slides no longer sit too high after a refresh, a link to a slide or a window resize, and `?view=print` prints correctly. `deck.py bundle` now copes with
   file names in code samples, theme links with an `id`, stylesheets that import others, and pictures in a `style` attribute. `check_reveal.py` now opens slides by
