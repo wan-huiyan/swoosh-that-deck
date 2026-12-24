@@ -28,7 +28,8 @@ deck was which, and with the sides swapped between them.
 | Words, elements, keys | unchanged in all four (`<span>`s added around the arrows) | unchanged in all four |
 | Finished slides, reached by key | same as the original in all four | same in all four |
 | **A slide opened by its own address, refreshed, or resized while it arrives** | **same as the original in all four** | two decks: one or two slides 8 to 10 px off |
-| Printed with `?view=print` or `?print-pdf`; reduced motion | fine in all four | fine in all four |
+| Printed with `?view=print`, each deck loaded three times | one slide 33 px off in 2 of 12 loads (the original against itself: 1 of 12) | the same slide 33 px off in 3 of 12 loads |
+| Printed with `?print-pdf`; reduced motion | fine in all four | fine in all four |
 | **Slides that move, and how many act out the slide's point** (both markers gave the same counts) | 5 of 6, 5 of 5, 4 of 6, 5 of 6 | **7 of 8, 6 of 7, 7 of 8, 5 of 6** |
 | Slide overview closed again | one deck plays one slide again | two decks play every moving slide again |
 | Phone width, where reveal.js scrolls | four slides still move, in all four | four slides move in one deck, none in three |
@@ -47,8 +48,11 @@ The faults found in 1.11.1 are gone, and the skill's decks had fewer measured fa
 Limits: one talk, and the markers were sure in only two of the four pairs. They saw still frames, so they could not judge how
 smooth a movement feels. The checks made slide by slide cover 14 of the 41 slides (all the ones that move); words, keys and print
 cover them all. A shift or a moving slide counts only if two runs showed it. Headless Chromium only. The builders had the author's own standing instructions
-loaded. The agent that measured and wrote this up knew which deck was which. Two of its first measurements were wrong and
-were corrected before the marking: a 33 px print shift that the original talk also shows against itself, and a slide measured before its motion had ended.
+loaded. The agent that measured and wrote this up knew which deck was which. Two of its measurements had to be
+corrected. Before any marking, the 33 px print shift was taken out of the facts, because the original talk shows it against itself; it had been seen on
+one deck with the skill and two plain ones. Then a first marking was started and stopped before either marker had given a verdict: its facts listed an 80 px shift in
+a plain deck (Opus, second) that was only a slide measured before its motion had ended. Two new markers then got the corrected facts. Both corrections
+helped the plain side more, and the plain side won, so weigh that.
 
 Files, in [`1.12.0/`](1.12.0/): the eight decks as delivered. To open one, put it in an unpacked copy of reveal.js 5.2.1. The four
 with the skill are folders: each also needs a `kit/` folder with `host.css` and `motion.js` from version 1.12.0 beside the deck
