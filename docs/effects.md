@@ -1,6 +1,6 @@
 # swoosh-that-deck, moving
 
-Every clip is the kit running on a made-up deck, in its three demo themes. Click one to open that slide live and press R to replay it.
+Every clip is the kit running on a made-up deck, in its three demo themes. Click a clip to open its slide live (all but the forty characters) and press R to replay it.
 [Back to the README](../README.md) · [the motion catalogue](https://wan-huiyan.github.io/swoosh-that-deck/)
 
 ## Scenes and charts on the kit's own stage
@@ -57,7 +57,8 @@ Every clip is the kit running on a made-up deck, in its three demo themes. Click
 <td width="50%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#26"><img src="readme/films.gif" width="100%" alt="Five moving backgrounds in turn: a flock, a current, orbits, contour lines and a tower lighting up."/></a><br/><sub><b>Fifteen moving backgrounds</b>: drawn in code, so there is no video file to carry</sub></td>
 </tr>
 </table>
-<p align="center"><b>▶ Play the live demo:</b> <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#14">scrapbook</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#14">quest</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#14">cream</a><br/><b>🪄 Just the new ones:</b> <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#21">scrapbook</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#21">quest</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#21">cream</a><br/><sub>The first row starts at the scenes, the second at slide 21. Press → for the next slide, R to replay, Home for the first of all 27.</sub></p>
+<p align="center"><b>▶ Play the live demo:</b> <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#14">scrapbook</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#14">quest</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#14">cream</a><br/><b>🪄 Just the new ones:</b> <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#21">scrapbook</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#21">quest</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#21">cream</a><br/><sub>The first row starts at the scenes, the second at slide 21. Press → for the next slide, R to replay, Home for the first of all 32.</sub></p>
+
 ## One motion for each kind of point
 
 <table>
@@ -127,7 +128,7 @@ Eighteen more, on top of the clips above. Click one to open a slide that uses it
 </tr>
 <tr>
 <td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/quest.html#11"><img src="readme/marquee.gif" width="100%" alt="Two rows of rounded labels scroll past each other in opposite directions."/></a><br/><sub><b>Ribbons scroll</b>: in opposite directions</sub></td>
-<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#27"><img src="readme/stack.gif" width="100%" alt="The word thanks repeats in a tall scrolling column in handwritten type, with hearts floating up behind it."/></a><br/><sub><b>A word column scrolls</b>: for the last slide</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/scrapbook.html#32"><img src="readme/stack.gif" width="100%" alt="The word thanks repeats in a tall scrolling column in handwritten type, with hearts floating up behind it."/></a><br/><sub><b>A word column scrolls</b>: for the last slide</sub></td>
 <td width="33%" align="center" valign="top"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#13"><img src="readme/moods.gif" width="100%" alt="Three pixel calendars with faces spring up: happy, hmm and wow."/></a><br/><sub><b>A mascot with moods</b>: happy, hmm and wow</sub></td>
 </tr>
 </table>

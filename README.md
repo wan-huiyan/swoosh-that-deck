@@ -3,6 +3,8 @@
 
 <p align="center"><a href="https://wan-huiyan.github.io/swoosh-that-deck/demo/cream.html#15"><img src="docs/readme/crowd.gif" width="640" alt="Grey dots scattered on a cream slide gather into two bars, then sort themselves into terracotta regulars and sand first-time buyers."/></a></p>
 
+In Claude Code, type these two lines, one at a time:
+
 ```bash
 /plugin marketplace add wan-huiyan/swoosh-that-deck
 ```
@@ -23,7 +25,7 @@ slide 5, going back
 2 places move less than before
 ```
 
-<p align="center"><b><a href="docs/effects.md">See every effect move</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/">Open the motion catalogue</a> · <a href="#-install">Other ways to install</a></b></p>
+<p align="center"><b><a href="docs/effects.md">See the effects move</a> · <a href="https://wan-huiyan.github.io/swoosh-that-deck/">Open the motion catalogue</a> · <a href="#-install">Other ways to install</a></b></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/wan-huiyan/swoosh-that-deck" alt="license"/></a>
@@ -88,7 +90,8 @@ slide's point. Claude reads what each slide is saying and picks from this table:
 Each of these is a class or an attribute on plain HTML (`class="count" data-to="1240"`, `<path class="draw" data-dot>`),
 so your words and pictures stay yours, and so does your layout on the 1920×1080 stage.
 
-Every one of these is shown moving in [docs/effects.md](docs/effects.md).
+Most of these are shown moving in [docs/effects.md](docs/effects.md), and all of them in
+[the motion catalogue](https://wan-huiyan.github.io/swoosh-that-deck/).
 
 ## 🎬 Scenes, for the two or three slides that carry the finding
 
