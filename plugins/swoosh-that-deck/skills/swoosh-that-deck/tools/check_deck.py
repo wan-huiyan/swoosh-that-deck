@@ -20,40 +20,46 @@ SWIPE = """([y0,y1])=>new Promise(res=>{const t=document.body;const mk=y=>new To
   if(++k<n)setTimeout(step,16);else{t.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[mk(y1)],bubbles:true,cancelable:true}));res();}};step();})"""
 STATE = """()=>{const a=[...document.querySelectorAll('.slide')];return {cur:window.__deck.cur(),
   nact:a.filter(s=>s.classList.contains('active')).length,scroll:scrollY+document.scrollingElement.scrollTop}}"""
-# The ◐ ← → buttons are fixed to the window, so they can sit on any slide or on the black around it. Measured from a picture, not from
-# the CSS, so it holds however a deck draws them. sign = the arrow against its button; shape = the weakest point round the button against
-# what is behind it (its fill or its edge, whichever shows more).
-BUTTONS = """async([png,scale,boxes])=>{const im=new Image();im.src='data:image/png;base64,'+png;await im.decode();
-  const c=Object.assign(document.createElement('canvas'),{width:im.width,height:im.height}),g=c.getContext('2d');g.drawImage(im,0,0);
-  const at=(x,y)=>[...g.getImageData(Math.round(x*scale),Math.round(y*scale),1,1).data].slice(0,3);
+# The ◐ ← → buttons are fixed to the window, so they can sit on any slide or on the black around it. Measured from two pictures, with
+# and without them, not from the CSS, so it holds however a deck draws them. sign = the arrow against its button; shape = the weakest
+# point round the button against what is behind it (its fill or its edge, whichever shows more).
+BUTTONS = """async([pngs,scale,boxes])=>{
+  const [on,off]=await Promise.all(pngs.map(async png=>{const im=new Image();im.src='data:image/png;base64,'+png;await im.decode();
+    const c=Object.assign(document.createElement('canvas'),{width:im.width,height:im.height}),g=c.getContext('2d');g.drawImage(im,0,0);
+    const d=g.getImageData(0,0,im.width,im.height).data;
+    return (x,y)=>{x=Math.round(x*scale);y=Math.round(y*scale);const i=(y*im.width+x)*4;return x<0||y<0||x>=im.width||y>=im.height?null:[d[i],d[i+1],d[i+2]]}}));
   const lum=p=>p.map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
   const con=(p,q)=>{const a=lum(p),b=lum(q);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
-  const back=at(1,1);
-  return boxes.map(({id,x,y,r})=>{const seen={},inside=[];
-    for(let dx=-r*.6;dx<=r*.6;dx+=1/scale)for(let dy=-r*.6;dy<=r*.6;dy+=1/scale){const p=at(x+dx,y+dy);inside.push(p);seen[p]=(seen[p]||0)+1}
+  return boxes.map(({id,x,y,w,h})=>{const seen={},inside=[],r=Math.min(w,h)*.6;
+    for(let dx=-r;dx<=r;dx+=1/scale)for(let dy=-r;dy<=r;dy+=1/scale){const p=on(x+dx,y+dy);if(p){inside.push(p);seen[p]=(seen[p]||0)+1}}
     const fill=Object.entries(seen).sort((a,b)=>b[1]-a[1])[0][0].split(',').map(Number);
-    let shape=99;for(let a=0;a<360;a+=15){let best=1;for(let d=r*.7;d<=r*1.2;d+=1/scale)best=Math.max(best,con(at(x+d*Math.cos(a*Math.PI/180),y+d*Math.sin(a*Math.PI/180)),back));shape=Math.min(shape,best)}
+    let shape=99;for(let a=0;a<360;a+=15){const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180),end=Math.min(w/Math.abs(c),h/Math.abs(s));
+      let best=0;for(let d=end*.6;d<=end+4;d+=1/scale){const p=on(x+d*c,y+d*s);if(!p){best=0;break}best=Math.max(best,con(p,off(x+d*c,y+d*s)))}
+      if(best)shape=Math.min(shape,best)}  // a side cut off by the window is left out
     return {id,sign:Math.max(...inside.map(p=>con(p,fill))),shape}})}"""
 def buttons(b, url):
-    page = lambda mode: b.new_page(viewport={'width': 1440, 'height': 900}, device_scale_factor=2, reduced_motion='reduce', color_scheme=mode)
     shown = "[...document.querySelectorAll('.nav button')].filter(e=>e.offsetWidth)"
     for mode in ('light', 'dark'):
-        pg = page(mode); pg.goto(url); pg.wait_for_timeout(600)
-        if not pg.evaluate(shown + '.length'): pg.close(); return
+        pg = b.new_page(viewport={'width': 1440, 'height': 900}, device_scale_factor=2, reduced_motion='reduce', color_scheme=mode)
+        pg.goto(url); pg.wait_for_timeout(600)
+        if not pg.evaluate(shown + '.length'): print('SKIP buttons: this deck shows none'); pg.close(); return
         two = pg.evaluate("getComputedStyle(document.body).getPropertyValue('--modes').trim()==='1'")
         if mode == 'light':
             pg.evaluate(shown + ".at(-1).focus()"); pg.wait_for_timeout(100)
             ok(pg.evaluate("+getComputedStyle(document.querySelector('.nav')).opacity") > .9, 'buttons: tabbing to one shows them')
             pg.evaluate("document.activeElement.blur()")
         pg.mouse.move(300, 300); pg.wait_for_timeout(500)   # they only show while the mouse is over the deck
-        boxes = pg.evaluate(shown + ".map(e=>{const q=e.getBoundingClientRect();return {id:e.id||e.textContent,x:q.x+q.width/2,y:q.y+q.height/2,r:Math.min(q.width,q.height)/2}})")
-        m = 12; x0 = min(q['x'] - q['r'] for q in boxes) - m; y0 = min(q['y'] - q['r'] for q in boxes) - m
-        clip = {'x': x0, 'y': y0, 'width': max(q['x'] + q['r'] for q in boxes) + m - x0, 'height': max(q['y'] + q['r'] for q in boxes) + m - y0}
-        rel = [{**q, 'x': q['x'] - x0, 'y': q['y'] - y0} for q in boxes]
+        # x, y = the middle; w, h = half the width and height
+        boxes = pg.evaluate(shown + ".map(e=>{const q=e.getBoundingClientRect(),w=q.width/2,h=q.height/2;return {id:e.id||e.textContent,x:q.x+w,y:q.y+h,w,h}})")
+        x0, y0 = (max(0, min(q[k] - q[s] for q in boxes) - 8) for k, s in ('xw', 'yh'))
+        x1, y1 = (min(end, max(q[k] + q[s] for q in boxes) + 8) for k, s, end in (('x', 'w', 1440), ('y', 'h', 900)))
+        shot = lambda: base64.b64encode(pg.screenshot(clip={'x': x0, 'y': y0, 'width': x1 - x0, 'height': y1 - y0})).decode()
+        see = lambda v: pg.evaluate("v=>{document.querySelector('.nav').style.visibility=v}", v)
         pg.add_style_tag(content='#viewport{opacity:0!important}')
-        for back in ('around the slide', '--bg-dark', '--bg-dark-2', '--bg-light', '--bg-white'):
-            pg.evaluate("v=>document.body.style.setProperty('background',v,'important')" if back[0] == '-' else '()=>0', f'var({back})')
-            got = pg.evaluate(BUTTONS, [base64.b64encode(pg.screenshot(clip=clip)).decode(), 2, rel])
+        for back in ('around the slide', '--hero-bg', '--bg-dark', '--bg-dark-2', '--bg-light', '--bg-white'):
+            if back[0] == '-': pg.evaluate("v=>document.body.style.setProperty('background',v,'important')", f'var({back})')
+            on = shot(); see('hidden'); off = shot(); see('')
+            got = pg.evaluate(BUTTONS, [[on, off], 2, [{**q, 'x': q['x'] - x0, 'y': q['y'] - y0} for q in boxes]])
             ok(all(q['sign'] >= 4.5 and q['shape'] >= 3 for q in got), f"buttons{', ' + mode + ' mode' if two else ''}, on {back}: "
                + '; '.join(f"{q['id']} sign {q['sign']:.2f}, shape {q['shape']:.2f}" for q in got) + ' (want 4.5 and 3)')
         pg.close()
