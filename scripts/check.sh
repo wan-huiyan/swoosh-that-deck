@@ -90,7 +90,7 @@ demos_fresh() { local th; for th in scrapbook quest cream; do cmp -s "$TMP/$th/d
 check "published catalogues match a fresh build byte for byte" demos_fresh
 check "the README's motion_diff example still applies to the sample deck" "$PY" examples/motion-diff/redesign.py "$TMP/redesigned.html"
 
-no_retired_demos() { local th; for th in ember neon mono; do [ ! -e docs/demo/$th.html ] || { echo "docs/demo/$th.html: ember, neon and mono are kept in the kit but not shown in the demos"; return 1; }; grep -q "demo/$th.html" README.md docs/index.html && { echo "README or docs/index.html links demo/$th.html"; return 1; }; done; return 0; }
+no_retired_demos() { local th; for th in ember neon mono; do [ ! -e docs/demo/$th.html ] || { echo "docs/demo/$th.html: ember, neon and mono are kept in the kit but not shown in the demos"; return 1; }; grep -q "demo/$th.html" README.md docs/effects.md docs/index.html && { echo "README, docs/effects.md or docs/index.html links demo/$th.html"; return 1; }; done; return 0; }
 check "ember, neon and mono stay out of the demos and README links" no_retired_demos
 
 # host mode: a reveal.js deck keeps its own slides and gets the motion (examples/reveal: before.html is the made-up deck as written)
