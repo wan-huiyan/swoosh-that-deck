@@ -1,0 +1,3 @@
+/* Two starting positions made for this talk. Loaded before host.css, whose finished state then applies to them too. */
+.reveal.kit-on .a[data-a=fit]{opacity:1;transform:scale(.16)}                      /* "FIT TEXT": small, then grows to fill the slide */
+.reveal.kit-on .a[data-a=big]{transform:scale(.3);transform-origin:0 60%;transition-timing-function:var(--spring)} /* "Three!": the biggest */

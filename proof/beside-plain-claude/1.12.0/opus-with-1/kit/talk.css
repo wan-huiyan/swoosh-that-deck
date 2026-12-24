@@ -1,0 +1,8 @@
+/* This talk only. Loaded before host.css, whose finished states win. */
+/* FIT TEXT starts small and grows to its full size. It and the arrows appear quickly, so the movement itself is seen */
+.reveal.kit-on .a[data-a=grow]{transform:scale(.3);transition:opacity .2s linear var(--d,0s),transform 1.3s var(--ease2) var(--d,0s)}
+.reveal.kit-on span.a{transition:opacity .3s linear var(--d,0s),transform 1s var(--ease2) var(--d,0s)}
+/* "Three!" pops from the left edge, beside its number */
+.reveal li.a{transform-origin:0 50%}
+/* the down arrows start just below the text above them, never over it */
+.reveal.kit-on .a[data-a=drop]{transform:translateY(-38px)}

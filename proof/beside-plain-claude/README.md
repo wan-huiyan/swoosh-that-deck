@@ -1,12 +1,66 @@
 # Beside plain Claude, on somebody else's reveal.js talk
 
 24 December 2026. The deck is reveal.js's own 41-slide demo talk (version 5.2.1, by Hakim El Hattab and contributors,
-MIT). Two fresh agents got the same request, one with this skill (1.11.1) and one without:
+MIT). Fresh agents got the same request, some with this skill and some without:
 
 > "Add motion to this talk where it helps the point of a slide. Don't change my words, my layout, my theme or how the
 > keys work."
 
-**Plain Claude won.** The reviewer would hand its version to the talk's author.
+**Plain Claude won both times: against version 1.11.1, and again against 1.12.0.** It is one talk, but on this evidence a
+finished reveal.js talk is better done by Claude without this skill. What the skill is for is a deck built with it, on its
+own stage, with scenes and charts. That was not compared here.
+
+## Second round: version 1.12.0, eight decks
+
+Four decks with the skill and four without; in each group two by Claude Opus 5.6 and two by Claude Sonnet 5.6. They were put
+in four pairs. Two markers (Claude Opus 5.6) compared each pair from frames and a list of measured facts, without knowing which
+deck was which, and with the sides swapped between them.
+
+| Pair | Marker 1 | Marker 2 | How sure, both |
+|---|---|---|---|
+| Opus, first | plain | plain | leaning |
+| Opus, second | plain | plain | clear |
+| Sonnet, first | plain | plain | clear |
+| Sonnet, second | plain | plain | close to a coin toss |
+
+| | With swoosh-that-deck 1.12.0 | Plain request |
+|---|---|---|
+| Words, elements, keys | unchanged in all four (`<span>`s added around the arrows) | unchanged in all four |
+| Finished slides, reached by key | same as the original in all four | same in all four |
+| **A slide opened by its own address, refreshed, or resized while it arrives** | **same as the original in all four** | two decks: one or two slides 8 to 10 px off |
+| Printed with `?view=print`, each deck loaded three times | one slide 33 px off in 2 of 12 loads (the original against itself: 1 of 12) | the same slide 33 px off in 3 of 12 loads |
+| Printed with `?print-pdf`; reduced motion | fine in all four | fine in all four |
+| **Slides that move, and how many act out the slide's point** (both markers gave the same counts) | 5 of 6, 5 of 5, 4 of 6, 5 of 6 | **7 of 8, 6 of 7, 7 of 8, 5 of 6** |
+| Slide overview closed again | one deck plays one slide again | two decks play every moving slide again |
+| Phone width, where reveal.js scrolls | four slides still move, in all four | four slides move in one deck, none in three |
+| Added to the deck | under 1 KB, plus a folder of about 40 KB beside it | 2.8 to 4.2 KB, no folder |
+
+The faults found in 1.11.1 are gone, and the skill's decks had fewer measured faults. They lost on the motion itself:
+
+- **The arrows went missing first.** The kit brings an element in: it is hidden, then it arrives. So an arrow that says "down" was a
+  gap for the better part of a second. The plain decks left the arrow in place and nudged it the way it points.
+- **The best slide was passed over.** On "Transition Styles", two plain decks let each name perform its own transition: Fade fades,
+  Slide slides, Zoom zooms. None of the skill's decks touched that slide. Its advice to move few slides may be part of the reason.
+- **The kit has no "grow to fit".** On the "FIT TEXT" slide all four had to write their own rule or make do. In one deck the
+  words were nearly full size when they first showed, so it looked like a fade.
+- In both Sonnet decks with the skill, the bullets of the unordered list ran over each other on the way in.
+
+Limits: one talk, and the markers were sure in only two of the four pairs. They saw still frames, so they could not judge how
+smooth a movement feels. The checks made slide by slide cover 14 of the 41 slides (all the ones that move); words, keys and print
+cover them all. A shift or a moving slide counts only if two runs showed it. Headless Chromium only. The builders had the author's own standing instructions
+loaded. The agent that measured and wrote this up knew which deck was which. Two of its measurements had to be
+corrected. Before any marking, the 33 px print shift was taken out of the facts, because the original talk shows it against itself; it had been seen on
+one deck with the skill and two plain ones. Then a first marking was started and stopped before either marker had given a verdict: its facts listed an 80 px shift in
+a plain deck (Opus, second) that was only a slide measured before its motion had ended. Two new markers then got the corrected facts. Both corrections
+helped the plain side more, and the plain side won, so weigh that.
+
+Files, in [`1.12.0/`](1.12.0/): the eight decks as delivered. To open one, put it in an unpacked copy of reveal.js 5.2.1. The four
+with the skill are folders: each also needs a `kit/` folder with `host.css` and `motion.js` from version 1.12.0 beside the deck
+(`sonnet-with-2` brings its own changed `motion.js`).
+
+## First round: version 1.11.1, two decks
+
+One agent with this skill (1.11.1) and one without. **Plain Claude won.** The reviewer would hand its version to the talk's author.
 
 | | swoosh-that-deck 1.11.1 | Plain request |
 |---|---|---|
@@ -23,7 +77,7 @@ MIT). Two fresh agents got the same request, one with this skill (1.11.1) and on
 
 The skill's own checker passed its version and missed both faults.
 
-## What changed in 1.12.0
+### What changed in 1.12.0
 
 | Fault this deck exposed | Now |
 |---|---|
@@ -34,12 +88,9 @@ The skill's own checker passed its version and missed both faults.
 | reveal.js announced each slide change twice at phone width | Once |
 | Motion on slides that didn't need it | The instructions now say: on somebody's finished talk, move few slides and leave the rest still |
 
-**The comparison has not been run again with 1.12.0.** The faults are fixed and measured; whether the new instructions
-pick better slides is not known.
+The second round, above, tested these changes.
 
-What the skill is for is a deck built with it, on its own stage, with scenes and charts. That was not compared here.
-
-## Limits
+### Limits of the first round
 
 - One run per version, one deck, both by Claude Sonnet inside Claude Code with the author's own standing instructions loaded.
 - One reviewer (Claude Opus), who knew which version was which. Headless Chromium only: no Safari, Firefox, real phone or projector.
