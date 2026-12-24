@@ -1,6 +1,6 @@
 ---
 name: swoosh-that-deck
-version: "1.11.0"
+version: "1.11.1"
 description: >-
   Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
   draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh
@@ -297,7 +297,6 @@ quest: star), undressed; change `data-buddy`, or delete it for the plain dot, wh
 
 - **Pick one that belongs to the talk:** `bulb` for ideas, `mug` for a morning update, `sprout` for growth, a client's own animal. One character for the whole deck.
 - **One thing to wear and one to hold is plenty.** At 76px a third is clutter. Two hats land on top of each other. A hat you choose replaces the party hat on the last slide.
-- **The `sign` covers one eye** on every character except `letter`, `mushroom` and `sprout`. On the others, use `flag`, `mail` or `coffee`.
 - A misspelt name gives a cat, or no clothes, with a warning in the console; `check_deck.py` fails on it.
 
 | When | What it does |

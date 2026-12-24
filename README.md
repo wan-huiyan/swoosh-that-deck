@@ -301,6 +301,8 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 ## 📜 Version history
 
+- **1.11.1** (Dec 2026): the `sign` a progress-bar buddy holds no longer covers an eye, on any of the 40 characters, and long words stay on
+  the board. With a sign the bar stops a little sooner, so the sign stays clear of the slide counter. Decks already built don't change.
 - **1.11.0** (Dec 2026): add motion to a reveal.js deck without rebuilding it (`deck.py adapt`, `kit/host.css`,
   `check_reveal.py`): entrances, rising words, count-ups, the key number, highlights, drawn lines and chart motions;
   no scenes or themes there. `deck.py bundle` now leaves CDN links alone instead of stopping on them.
