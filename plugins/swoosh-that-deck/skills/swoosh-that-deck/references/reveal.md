@@ -11,7 +11,18 @@ two tags: `host.css` in the head and `motion.js` after the deck's own scripts. `
 classes and attributes to the slides in `talk.motion.html`, as on any kit deck. For chart motions run it with
 `--charts`: that adds `charts.css` and `charts.js` too.
 
-## Somebody's finished talk: move few slides
+## Somebody's finished talk: plain CSS did better
+
+On reveal.js's own demo talk, decks made without this kit won all four blind comparisons with decks made with it
+([the test](https://github.com/wan-huiyan/swoosh-that-deck/tree/main/proof/beside-plain-claude)). So for a finished talk by somebody else, tell the
+person that, and offer a small block of plain CSS instead of the kit. Either way, do what the better decks did (this list has not been tested in turn):
+
+- **Never hide what is already there.** Nudge an arrow the way it points and let it come back. `class="a"` hides it first and leaves a gap.
+- **Look for slides that name a movement**, and let the named thing perform it: on a list of transitions, "Fade" fades and "Zoom" zooms.
+- **Text about size starts clearly small**, about a third of its size, and grows. The kit has no motion for this.
+- **Look at the frames in the middle**, not only the last one: list items that arrive out of order can run over each other.
+
+### Which slides
 
 The usual rule, "if nothing fits, a plain rise", is for decks you build. On a finished talk:
 

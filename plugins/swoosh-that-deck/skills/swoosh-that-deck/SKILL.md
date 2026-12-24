@@ -1,6 +1,6 @@
 ---
 name: swoosh-that-deck
-version: "1.12.1"
+version: "1.12.2"
 description: >-
   Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
   draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh
@@ -76,7 +76,8 @@ python3 <skill>/tools/deck.py catalogue <folder> [--theme scrapbook|quest|cream|
 `new` writes `<folder>/deck.html` (a cover and one empty slide, with the stage, chrome and script wired up) and
 `<folder>/kit/` (motion, tricks and films). Build your slides in `deck.html`; never edit the kit per deck.
 
-**An existing reveal.js deck** keeps its slides. No rebuild; scenes and themes are not available there.
+**An existing reveal.js deck** keeps its slides. No rebuild; scenes and themes are not available there. If it is somebody's
+finished talk, plain CSS without this kit did better in a blind test: `references/reveal.md` says what to do instead.
 ```bash
 python3 <skill>/tools/deck.py adapt talk.html    # writes talk.motion.html and kit/ beside it
 ```
