@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8"><title>Live page inside a slide</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#14213d;font:600 24px Helvetica,Arial,sans-serif;color:#fff}
+canvas{display:block}p{position:fixed;left:40px;bottom:30px;margin:0;width:45%}
+</style>
+<canvas></canvas><p>Click or tap here: <span id="n">0</span> dots added</p>
+<script>
+const c=document.querySelector('canvas'),x=c.getContext('2d'),dots=[];let n=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){c.width=innerWidth;c.height=innerHeight}size();addEventListener('resize',()=>{size();draw()});
+function add(px,py){dots.push({x:px,y:py,dx:Math.random()*2-1,dy:Math.random()*2-1,h:Math.random()*360})}
+for(let i=0;i<40;i++)add(Math.random()*innerWidth,Math.random()*innerHeight);
+function draw(){x.clearRect(0,0,c.width,c.height);for(const d of dots){if(!still){d.x+=d.dx;d.y+=d.dy;if(d.x<0||d.x>c.width)d.dx*=-1;if(d.y<0||d.y>c.height)d.dy*=-1}x.fillStyle=`hsl(${d.h} 80% 62%)`;x.beginPath();x.arc(d.x,d.y,12,0,7);x.fill()}}
+(function loop(){draw();if(!still)requestAnimationFrame(loop)})();
+addEventListener('pointerdown',e=>{add(e.clientX,e.clientY);document.getElementById('n').textContent=++n;draw()});
+// Keys pressed after clicking in here are handed back to the slides.
+addEventListener('keydown',e=>{const m={ArrowRight:'right',ArrowLeft:'left',ArrowUp:'up',ArrowDown:'down',PageDown:'next',PageUp:'prev',' ':'next'}[e.key];if(m){e.preventDefault();parent.postMessage(JSON.stringify({method:m}),'*')}});
+</script>

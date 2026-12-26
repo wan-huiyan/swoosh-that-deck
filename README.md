@@ -233,26 +233,19 @@ mkdir -p ~/.claude/skills && cp -R /tmp/swoosh-that-deck/plugins/swoosh-that-dec
 
 ## 🔌 Where it works, and reveal.js
 
-The full kit draws slides on a fixed 1920×1080 stage that scales to the window, so a deck built as a
-web page has to be moved onto that stage first. A [reveal.js](https://revealjs.com) deck can keep its own slides and
-get a smaller set: entrances, rising headlines, count-ups, highlights, drawn lines and bars that ride up
-([what works and what does not](plugins/swoosh-that-deck/skills/swoosh-that-deck/references/reveal.md)).
-For somebody's finished reveal.js talk, though, [ask Claude without this skill](proof/beside-plain-claude/): on the one talk we tested, that did better.
+It is for decks you build with it. The kit draws slides on a fixed 1920×1080 stage that scales to the window, so a deck built
+as a web page has to be moved onto that stage first.
 
-<p align="center"><img src="docs/readme/reveal-before-after.png" width="100%" alt="Two slides of a plain reveal.js deck at 0.25, 0.8, 1.5 and 4.5 seconds after arriving. Without the kit each slide is finished at once. With the kit the three boxes of a process arrive in turn with the lines drawing between them, and three chart bars grow with their numbers riding on top. At 4.5 seconds both versions look the same."/></p>
+**A finished [reveal.js](https://revealjs.com) talk? Don't use this skill. Ask Claude this:**
 
-The [made-up sample deck](examples/reveal/) before and after. It was written for this test. Only classes, attributes,
-a few `<span>`s and the kit's own links were added: every word and every other element is as before. The check that made this
-picture also fails if a finished slide has something out of place or the same keys reach a different slide:
+> Add motion to this talk where it helps the point of a slide. Don't change my words, my layout, my theme or how the keys work.
 
-```bash
-S=plugins/swoosh-that-deck/skills/swoosh-that-deck
-uv run --quiet --with playwright --with pillow python3 -I $S/tools/check_reveal.py examples/reveal/before.html examples/reveal/after.html
-```
+On the one talk we tested, Claude with only that request [beat Claude with this skill in all four pairs of decks](proof/beside-plain-claude/), two of them clearly. Say what to
+leave alone: with only "make it better", both decks we tried had their words rewritten. "Add some motion to this talk" kept the words in all four, but moved more slides (10 to 14, against 6 to 8).
 
 ## 💬 Using it
 
-> *"Add swoosh motion to my deck at `talk/deck.html`."* (a reveal.js deck keeps its slides)
+> *"Add swoosh motion to my deck at `talk/deck.html`."*
 >
 > *"Turn these notes into an HTML deck. Design the slides first, then add the motion."*
 >
@@ -291,9 +284,7 @@ slide 5, going back
 
 - **HTML only.** No PowerPoint or Google Slides; the motion is CSS and a small script.
 - **Slides live on a fixed stage.** A deck built as a scrolling web page has to be moved onto the 1920×1080 stage
-  first. The one exception is reveal.js, which gets a smaller set of motions: no scenes, themes, mascot, buddy or films,
-  and no Markdown slides. On reveal.js's own demo talk, [plain Claude did better](proof/beside-plain-claude/) than version 1.11.1, and
-  then better than 1.12.0: two blind markers preferred it in all four pairs of decks, though one pair was close to a coin toss.
+  first. Versions 1.11.0 to 1.12.2 could also add motion to a reveal.js deck; that part [lost to plain Claude](proof/beside-plain-claude/) and is gone.
 - **Fonts load from Google Fonts** (Fontshare for `cream`), so a deck opened offline falls back to system fonts.
   `mono` uses Helvetica Neue, which Windows swaps for Arial (no light weight).
 - **A 16:9 deck is small on a phone held upright** (about a fifth of full size). For reading on a phone, send a
@@ -309,7 +300,7 @@ slide 5, going back
 |---|---|---|
 | Python 3 | `deck.py new`, `catalogue`, `bundle` | Copy `kit/` and `shell.html` by hand |
 | [Playwright](https://playwright.dev/python/) + Chromium | `check_deck.py`, `film.py`, `compare.py`, `motion_diff.py`, `thumbs.py` | The deck works; you just can't run the checks |
-| Pillow | `film.py` frame strips, `compare.py`, `thumbs.py`, `check_reveal.py` | Watch the deck yourself instead |
+| Pillow | `film.py` frame strips, `compare.py`, `thumbs.py` | Watch the deck yourself instead |
 
 ## 🔗 Related
 
@@ -323,6 +314,9 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 ## 📜 Version history
 
+- **2.0.0** (Dec 2026): the reveal.js part is gone (`deck.py adapt`, `kit/host.css`, `check_reveal.py`, `references/reveal.md`), because
+  plain Claude [did better without it](proof/beside-plain-claude/). The README gives the request that won. Everything for decks on the kit's own stage is as
+  before, and decks already built don't change. If you need the old part, it is in the tag `v1.12.2`.
 - **1.12.2** (Dec 2026): the test on somebody else's reveal.js talk, [run again with 1.12.0](proof/beside-plain-claude/): plain Claude won all four pairs, two of
   them clearly. The README
   and the skill now say so, and `references/reveal.md` lists what the plain decks did better. No change to the kit.

@@ -1,6 +1,6 @@
 ---
 name: swoosh-that-deck
-version: "1.12.2"
+version: "2.0.0"
 description: >-
   Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
   draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh
@@ -8,9 +8,8 @@ description: >-
   a scene acts it out first: a crowd sorts itself into bars, a figure fills the screen and shrinks into
   its chart. You design the slides; this adds the motion
   (classes and attributes on plain HTML) with choreography rules, reduced motion, one-file bundling
-  and checks that can fail. Full motion is on the kit's own 1920×1080 stage; an existing reveal.js deck
-  keeps its slides and gets a smaller set (entrances, count-ups, drawn lines). Six themes: three soft ones (scrapbook, the default; quest; cream) with a light /
-  dark switch, a pixel mascot that says a slide's point, a buddy with moods and clothes that walks the progress bar and a tab icon each, and three plain ones. Use to add motion to an HTML deck (including a reveal.js deck) or build one with motion. PowerPoint is
+  and checks that can fail. Slides sit on the kit's own 1920×1080 stage. Six themes: three soft ones (scrapbook, the default; quest; cream) with a light /
+  dark switch, a pixel mascot that says a slide's point, a buddy with moods and clothes that walks the progress bar and a tab icon each, and three plain ones. Use to build an HTML deck with motion, or to add motion to one that can move onto that stage. Not for an existing reveal.js talk (Claude without this skill did better there). PowerPoint is
   not covered; one captioned explainer animation inside a slide is wiggle-that-diagram.
 metadata:
   short-description: Motion for HTML slide decks
@@ -19,8 +18,7 @@ metadata:
 # swoosh-that-deck
 
 Motion for HTML slide decks. The words and pictures are yours, and so is the layout, on a fixed 1920×1080 stage that
-scales to the window. (A reveal.js deck keeps its own slides and gets a smaller set of motions: see
-"Add the kit to a deck".) This skill adds
+scales to the window. This skill adds
 the motion that makes a deck feel produced, as classes and attributes on plain HTML, and the rules for using it
 so that every movement carries a point and nothing moves just to move.
 
@@ -62,8 +60,7 @@ motion working and copy the markup, the way you'd flip through a swatch book.
 settles. See "Scenes" below.
 
 If a slide's point isn't in the table, the default is a plain rise (`data-a="up"`) in reading order. One hero
-motion per slide; the rest is the quiet entrance (see Choreography). On somebody's finished talk there is no default:
-move only the slides a movement can act out, and leave the others still.
+motion per slide; the rest is the quiet entrance (see Choreography).
 
 ## Add the kit to a deck
 
@@ -76,13 +73,15 @@ python3 <skill>/tools/deck.py catalogue <folder> [--theme scrapbook|quest|cream|
 `new` writes `<folder>/deck.html` (a cover and one empty slide, with the stage, chrome and script wired up) and
 `<folder>/kit/` (motion, tricks and films). Build your slides in `deck.html`; never edit the kit per deck.
 
-**An existing reveal.js deck** keeps its slides. No rebuild; scenes and themes are not available there. If it is somebody's
-finished talk, plain CSS without this kit did better in a blind test: `references/reveal.md` says what to do instead.
-```bash
-python3 <skill>/tools/deck.py adapt talk.html    # writes talk.motion.html and kit/ beside it
-```
-Then add the classes, and check it with `tools/check_reveal.py`. **Read `references/reveal.md` first:** it lists
-what works, what doesn't, which slides to leave still and two traps. The rest of this file is about decks on the kit's stage.
+**An existing reveal.js talk, the user's own or somebody else's:** don't use this kit, and don't move the talk onto the stage. In a blind test, a small block of plain CSS
+or script did better than this kit ([the test](https://github.com/wan-huiyan/swoosh-that-deck/tree/main/proof/beside-plain-claude)). Tell the person that, then write that block. Leave the words, the
+layout, the theme and the keys alone, and respect reduced motion and print. What the better decks did (this list has not been tested in turn):
+
+- **Give motion only to the slides a movement can act out**: an order, a direction, a size. Leave the others still, and what already moves too.
+- **Don't hide an arrow or a picture that is already there.** Nudge it the way it points and let it come back.
+- **Look for slides that name a movement**, and let the named thing perform it: on a list of transitions, "Fade" fades and "Zoom" zooms.
+- **Text about size starts clearly small**, a fifth to a third of its size, and grows.
+- **Look at the frames in the middle**, not only the last one: items that arrive out of order can run over each other.
 
 **Any other existing HTML deck:** the kit needs each slide as `<section class="slide …">` inside
 `<div id="viewport"><div id="stage">`, drawn on a fixed 1920×1080 stage (absolute px are fine), plus the

@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+
+	<head>
+		<meta charset="utf-8">
+
+		<title>reveal.js – The HTML Presentation Framework</title>
+
+		<meta name="description" content="A framework for easily creating beautiful presentations using HTML">
+		<meta name="author" content="Hakim El Hattab">
+
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+		<link rel="stylesheet" href="dist/reset.css">
+		<link rel="stylesheet" href="dist/reveal.css">
+		<link rel="stylesheet" href="talk-new/theme.css" id="theme">
+
+		<!-- Theme used for syntax highlighting of code -->
+		<link rel="stylesheet" href="plugin/highlight/monokai.css">
+		<link rel="stylesheet" href="talk-new/talk.css">
+	</head>
+
+	<body>
+
+		<div class="reveal">
+
+			<!-- Any section element inside of this container is displayed as a slide -->
+			<div class="slides">
+
+				<section id="title">
+					<div class="page title">
+						<div class="copy">
+							<h1>reveal.js</h1>
+							<p class="lead">The HTML presentation framework</p>
+							<p class="credit">Created by <a href="https://hakim.se">Hakim El Hattab</a> and <a href="https://github.com/hakimel/reveal.js/graphs/contributors">contributors</a></p>
+							<!-- YOUR NAME AND THE EVENT: remove these arrows and fill in the line below
+							<p class="credit">Your name, event, date</p>
+							-->
+						</div>
+						<div class="door opens">
+							<div class="frame"><pre><span style="--i:0">&lt;section&gt;</span><span style="--i:1">  &lt;h1&gt;</span><span style="--i:2">    reveal.js</span><span style="--i:3">  &lt;/h1&gt;</span><span style="--i:4">&lt;/section&gt;</span></pre></div>
+							<div class="leaf"></div>
+						</div>
+					</div>
+					<aside class="notes">
+						Say: reveal.js is a presentation framework made of HTML. The door opens on the idea: a slide is just a bit of HTML.
+						Reload the page to see the door open again.
+					</aside>
+				</section>
+
+				<section id="hello">
+					<div class="page">
+						<h2>Hello there</h2>
+						<p class="lead" style="max-width:1100px">reveal.js turns HTML into interactive slide decks.<br>Each slide is one <code>&lt;section&gt;</code>.</p>
+						<div class="cols" style="margin-top:52px; gap:72px; align-items:center">
+							<pre><code class="hljs html" data-trim>
+								&lt;section&gt;
+								  &lt;h2&gt;I am a slide&lt;/h2&gt;
+								  &lt;p&gt;Written in HTML.&lt;/p&gt;
+								&lt;/section&gt;
+							</code></pre>
+							<div class="fragment fade-left"><div class="mini-slide"><h3>I am a slide</h3><p>Written in HTML.</p></div></div>
+						</div>
+					</div>
+					<aside class="notes">
+						Say: write this on the left, get that on the right. This whole talk is a web page made this way.
+						Do: press next once to show the finished slide.
+						Lead on: every slide from here does the thing it describes.
+					</aside>
+				</section>
+
+				<!-- ============================== 1. WRITE ============================== -->
+				<!-- The five chapter slides are drawn by talk-new/talk.js. Edit their words there. -->
+				<section id="write" data-chapter="write">
+					<aside class="notes">Five parts: write, move, style, extend, present. First, how you write slides. (The other panels are links, so you can jump to any part from here.)</aside>
+				</section>
+
+				<section id="plain-html">
+					<div class="page">
+						<h2>Lists and tables</h2>
+						<p class="lead">If a browser can show it, it can go on a slide.</p>
+						<div class="html3">
+							<div>
+								<div class="tag">&lt;ul&gt;</div>
+								<ul>
+									<li>No order here</li>
+									<li>Or here</li>
+									<li>Or here</li>
+									<li>Or here</li>
+								</ul>
+							</div>
+							<div>
+								<div class="tag">&lt;ol&gt;</div>
+								<ol>
+									<li>One is smaller than...</li>
+									<li>Two is smaller than...</li>
+									<li>Three!</li>
+								</ol>
+							</div>
+							<div>
+								<div class="tag">&lt;table&gt;</div>
+								<table>
+									<thead>
+										<tr><th>Item</th><th>Value</th><th>Quantity</th></tr>
+									</thead>
+									<tbody>
+										<tr><td>Apples</td><td>$1</td><td>7</td></tr>
+										<tr><td>Lemonade</td><td>$2</td><td>18</td></tr>
+										<tr><td>Bread</td><td>$3</td><td>2</td></tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+					<aside class="notes">Say: nothing new to learn here. Lists, numbered lists and tables are ordinary HTML tags.</aside>
+				</section>
+
+				<section id="quotes">
+					<div class="page">
+						<h2>Clever quotes</h2>
+						<div class="tag" style="margin-top:14px">&lt;blockquote&gt;</div>
+						<blockquote cite="http://searchservervirtualization.techtarget.com/definition/Our-Favorite-Technology-Quotations">
+							&ldquo;For years there has been a theory that millions of monkeys typing at random on millions of typewriters would reproduce the entire works of Shakespeare. The Internet has proven this theory to be untrue.&rdquo;
+						</blockquote>
+						<div class="tag">&lt;q&gt;</div>
+						<p class="inline-quote"><q cite="http://searchservervirtualization.techtarget.com/definition/Our-Favorite-Technology-Quotations">The nice thing about standards is that there are so many to choose from</q></p>
+					</div>
+					<aside class="notes">Quotes come in two forms: a block quote, and an inline quote. Let people read the monkeys one. Pause for the laugh.</aside>
+				</section>
+
+				<section id="markdown" data-markdown>
+					<script type="text/template">
+						<div class="page">
+
+						## Markdown support
+
+						<div class="cols" style="margin-top:30px; grid-template-columns:660px 1fr">
+						<div>
+
+						```html []
+						<section data-markdown>
+						  ## I am Markdown
+
+						  - Write **inline**, or
+						  - load an *external* file
+						</section>
+						```
+
+						</div>
+						<div class="mini-slide">
+
+						### I am Markdown
+
+						- Write **inline**, or
+						- load an *external* file
+
+						</div>
+						</div>
+
+						Instructions and more info are in the [docs](https://revealjs.com/markdown/).
+
+						</div>
+
+						Note: Say: if you would rather not write HTML tags, write Markdown. This slide is itself written in Markdown.
+					</script>
+				</section>
+
+				<section id="code" data-auto-animate>
+					<div class="page">
+						<h2 data-id="code-title">Pretty code</h2>
+						<div class="code-split">
+							<div class="tall-code"><pre data-id="code-animation"><code class="hljs javascript" data-trim data-line-numbers>
+								import React, { useState } from 'react';
+
+								function Example() {
+								  const [count, setCount] = useState(0);
+
+								  return (
+								    ...
+								  );
+								}
+							</code></pre></div>
+							<p class="lead">Code syntax highlighting courtesy of <a href="https://highlightjs.org/usage/">highlight.js</a>.</p>
+						</div>
+					</div>
+					<aside class="notes">Say: code gets colors and line numbers. Watch what happens to this block on the next slide.</aside>
+				</section>
+
+				<section id="code-steps" data-auto-animate>
+					<div class="page">
+						<h2 data-id="code-title">With animations</h2>
+						<div class="code-split">
+							<div class="tall-code"><pre data-id="code-animation"><code class="hljs javascript" data-trim data-line-numbers="|4|8-11|22-24" data-fragment-index="1"><script type="text/template">
+								import React, { useState } from 'react';
+
+								function Example() {
+								  const [count, setCount] = useState(0);
+
+								  return (
+								    <div>
+								      <p>You clicked {count} times</p>
+								      <button onClick={() => setCount(count + 1)}>
+								        Click me
+								      </button>
+								    </div>
+								  );
+								}
+
+								function SecondExample() {
+								  const [count, setCount] = useState(0);
+
+								  return (
+								    <div>
+								      <p>You clicked {count} times</p>
+								      <button onClick={() => setCount(count + 1)}>
+								        Click me
+								      </button>
+								    </div>
+								  );
+								}
+							</script></code></pre></div>
+							<div class="steps">
+								<p class="fragment current-visible" data-fragment-index="1"><b>Step 1</b>Point at one line and the rest dims.</p>
+								<p class="fragment current-visible" data-fragment-index="2"><b>Step 2</b>Point at a few lines together.</p>
+								<p class="fragment current-visible" data-fragment-index="3"><b>Step 3</b>Long code scrolls to the lines you mean.</p>
+							</div>
+						</div>
+					</div>
+					<aside class="notes">
+						Do: press next three times. Each press lights up different lines: 4, then 8 to 11, then 22 to 24.
+						Say: you can walk through code one idea at a time, and nobody has to hunt for the line.
+					</aside>
+				</section>
+
+				<!-- ============================== 2. MOVE ============================== -->
+				<section id="move" data-chapter="move">
+					<aside class="notes">Second part: things that move. Inside one slide, between two slides, and the change itself.</aside>
+				</section>
+
+				<section id="fragments">
+					<div class="page">
+						<h2>Fragments</h2>
+						<div class="big-lines" style="margin-top:36px">
+							<p>Hit the next arrow...</p>
+							<p class="fragment fade-up">... to step through ...</p>
+							<p><span class="fragment">... a</span> <span class="fragment">fragmented</span> <span class="fragment">slide.</span></p>
+						</div>
+					</div>
+					<aside class="notes">
+						This slide has fragments which are also stepped through in the notes window.
+					</aside>
+				</section>
+
+				<!-- The words that share a data-fragment-index move on the same key press -->
+				<section id="fragment-styles">
+					<div class="page">
+						<h2>Fragment styles</h2>
+						<div class="tiles4">
+							<div class="tile">
+								<div class="say">Change size</div>
+								<div class="do"><span class="fragment grow" data-fragment-index="1" style="margin-right:1.6em; transform-origin:0 50%">grow</span><span class="fragment shrink" data-fragment-index="1">shrink</span></div>
+							</div>
+							<div class="tile">
+								<div class="say">Arrive from any side</div>
+								<div class="do"><span class="fragment fade-right" data-fragment-index="2">fade-right</span><span class="fragment fade-up" data-fragment-index="2">up</span><span class="fragment fade-down" data-fragment-index="2">down</span><span class="fragment fade-left" data-fragment-index="2">left</span></div>
+							</div>
+							<div class="tile">
+								<div class="say">Leave again</div>
+								<div class="do" style="font-size:36px"><span class="fragment fade-out" data-fragment-index="3">fade-out</span><span class="fragment fade-in-then-out" data-fragment-index="3">fade-in-then-out</span><br><span class="fragment fade-in-then-semi-out" data-fragment-index="3">fade-in-then-semi-out</span></div>
+							</div>
+							<div class="tile">
+								<div class="say">Highlight</div>
+								<div class="do"><span class="fragment highlight-red" data-fragment-index="4">red</span><span class="fragment highlight-blue" data-fragment-index="4">blue</span><span class="fragment highlight-green" data-fragment-index="4">green</span></div>
+							</div>
+						</div>
+					</div>
+					<aside class="notes">
+						Do: press next four times, one box per press. Each word does what it says.
+						Watch the "Leave again" box on the fourth press: one word disappears and one goes grey.
+					</aside>
+				</section>
+
+				<section id="auto-animate" data-auto-animate data-auto-animate-restart data-auto-animate-easing="cubic-bezier(0.770, 0.000, 0.175, 1.000)">
+					<div class="page">
+						<h2 data-id="aa-title">Auto-Animate</h2>
+						<p class="lead" data-id="aa-text" style="width:640px">Put the same element on two slides. reveal.js moves it from one place to the other.</p>
+						<div class="aa" data-id="box1" style="background:#8d859b; left:72px; top:440px; width:170px; height:170px;"></div>
+						<div class="aa" data-id="box2" style="background:#8d859b; left:282px; top:440px; width:170px; height:170px;"></div>
+						<div class="aa" data-id="box3" style="background:#8d859b; left:492px; top:440px; width:170px; height:170px;"></div>
+					</div>
+					<aside class="notes">Say: here are three grey boxes. Keep an eye on them. Do: press next twice, with a pause between.</aside>
+				</section>
+				<section id="auto-animate-2" data-auto-animate data-auto-animate-easing="cubic-bezier(0.770, 0.000, 0.175, 1.000)">
+					<div class="page">
+						<h2 data-id="aa-title">Now a chart</h2>
+						<p class="lead" data-id="aa-text" style="width:460px">Same three boxes, new size, place and color.</p>
+						<div class="aa" data-id="box1" data-auto-animate-delay="0" style="background:#6fd3e8; left:660px; top:420px; width:150px; height:220px;"></div>
+						<div class="aa" data-id="box2" data-auto-animate-delay="0.1" style="background:#e5358c; left:840px; top:260px; width:150px; height:380px;"></div>
+						<div class="aa" data-id="box3" data-auto-animate-delay="0.2" style="background:#f5df4d; left:1020px; top:80px; width:150px; height:560px;"></div>
+					</div>
+					<aside class="notes">Say: nobody drew this movement. There are only two slides; reveal.js worked out the steps in between. (The bars are a drawing, not data.)</aside>
+				</section>
+				<section id="auto-animate-3" data-auto-animate data-auto-animate-easing="cubic-bezier(0.770, 0.000, 0.175, 1.000)">
+					<div class="page">
+						<h2 data-id="aa-title">Now a deck</h2>
+						<p class="lead" data-id="aa-text" style="width:420px">The link between them is one attribute, <code>data-id</code>. <a href="https://revealjs.com/auto-animate/">Read more</a></p>
+						<div class="aa" data-id="box1" style="background:#6fd3e8; left:640px; top:110px; width:460px; height:300px;"></div>
+						<div class="aa" data-id="box2" style="background:#e5358c; left:690px; top:200px; width:460px; height:300px;"></div>
+						<div class="aa" data-id="box3" style="background:#f5df4d; left:740px; top:290px; width:460px; height:300px;"></div>
+					</div>
+					<aside class="notes">Say: give an element the same data-id on both slides and it travels. The code block earlier used this too.</aside>
+				</section>
+
+				<section id="transitions">
+					<div class="page">
+						<h2 style="margin-bottom:10px">Transition styles</h2>
+						<p class="lead">Click one, and the next slide arrives that way.</p>
+						<div class="trans">
+							<button data-transition="none" aria-pressed="false" style="--d:0s"><span class="stage none"><i class="a">1</i><i class="b">2</i></span>None<em> is next</em></button>
+							<button data-transition="fade" aria-pressed="false" style="--d:.2s"><span class="stage fade"><i class="a">1</i><i class="b">2</i></span>Fade<em> is next</em></button>
+							<button data-transition="slide" aria-pressed="true" style="--d:.4s"><span class="stage slide"><i class="a">1</i><i class="b">2</i></span>Slide<em> is next</em></button>
+							<button data-transition="convex" aria-pressed="false" style="--d:.6s"><span class="stage convex"><i class="a">1</i><i class="b">2</i></span>Convex<em> is next</em></button>
+							<button data-transition="concave" aria-pressed="false" style="--d:.8s"><span class="stage concave"><i class="a">1</i><i class="b">2</i></span>Concave<em> is next</em></button>
+							<button data-transition="zoom" aria-pressed="false" style="--d:1s"><span class="stage zoom"><i class="a">1</i><i class="b">2</i></span>Zoom<em> is next</em></button>
+						</div>
+					</div>
+					<aside class="notes">
+						Say: these six are built in. The small pictures show each one.
+						Do: click Zoom, then press next. The real deck uses it for that one change and then goes back to Slide.
+					</aside>
+				</section>
+
+				<!-- ============================== 3. STYLE ============================== -->
+				<section id="style" data-chapter="style">
+					<aside class="notes">Third part: how it looks.</aside>
+				</section>
+
+				<section id="themes">
+					<div class="page">
+						<div class="themes">
+							<div class="sample">
+								<h2>Themes</h2>
+								<p>reveal.js comes with a few built in. Click one.</p>
+								<p>Text, <a href="#/themes">links</a>, <strong>bold</strong>, <em>italics</em> and <code>code</code> all change with it.</p>
+							</div>
+							<!-- Each button swaps the theme file. talk.js puts this talk's own theme back when you leave. -->
+							<div class="swatches">
+								<button data-theme="dist/theme/black.css" style="--bg:#191919;--fg:#fff;--hd:#fff;--ln:#42affa">Black</button>
+								<button data-theme="dist/theme/white.css" style="--bg:#fff;--fg:#222;--hd:#222;--ln:#2a76dd">White</button>
+								<button data-theme="dist/theme/league.css" style="--bg:#2b2b2b;--fg:#eee;--hd:#eee;--ln:#13daec">League</button>
+								<button data-theme="dist/theme/sky.css" style="--bg:#f7fbfc;--fg:#333;--hd:#333;--ln:#3b759e">Sky</button>
+								<button data-theme="dist/theme/beige.css" style="--bg:#f7f3de;--fg:#333;--hd:#333;--ln:#8b743d">Beige</button>
+								<button data-theme="dist/theme/simple.css" style="--bg:#fff;--fg:#000;--hd:#000;--ln:#00008b">Simple</button>
+								<button data-theme="dist/theme/serif.css" style="--bg:#f0f1eb;--fg:#000;--hd:#383d3d;--ln:#51483d">Serif</button>
+								<button data-theme="dist/theme/blood.css" style="--bg:#222;--fg:#eee;--hd:#eee;--ln:#a23">Blood</button>
+								<button data-theme="dist/theme/night.css" style="--bg:#111;--fg:#eee;--hd:#eee;--ln:#e7ad52">Night</button>
+								<button data-theme="dist/theme/moon.css" style="--bg:#002b36;--fg:#93a1a1;--hd:#eee8d5;--ln:#268bd2">Moon</button>
+								<button data-theme="dist/theme/solarized.css" style="--bg:#fdf6e3;--fg:#657b83;--hd:#586e75;--ln:#268bd2">Solarized</button>
+								<button data-theme="dist/theme/dracula.css" style="--bg:#282a36;--fg:#f8f8f2;--hd:#bd93f9;--ln:#ff79c6">Dracula</button>
+								<button class="wide" aria-pressed="true" style="--bg:#1b1723;--fg:#f7f2e8;--hd:#f7f2e8;--ln:#f5df4d">This talk</button>
+							</div>
+						</div>
+					</div>
+					<aside class="notes">
+						Do: click White, then Beige, then Dracula. End on "This talk", or just press next: the talk's own look comes back by itself.
+						Black is the default theme. Without wifi some themes use a plainer font; colors still change.
+					</aside>
+				</section>
+
+				<section id="fit-text">
+					<div class="page">
+						<div class="fit">
+							<div><h2 class="r-fit-text">Fit text</h2></div>
+							<div><p class="r-fit-text">Add the r-fit-text class to auto-size text</p></div>
+						</div>
+					</div>
+					<aside class="notes">Say: both lines have the same class. Each one is sized to fill the slide, whatever you type.</aside>
+				</section>
+
+				<section id="backgrounds" data-background="#f5df4d">
+					<div class="page colour">
+						<h2>Slide backgrounds</h2>
+						<p>Set <code>data-background="#f5df4d"</code> on a slide to change the background color. All CSS color formats are supported.</p>
+					</div>
+					<aside class="notes">Say: one attribute on the slide. The next five slides change only that. Go through them quickly; the pictures do the work.</aside>
+				</section>
+				<section id="bg-gradient" data-transition="none" data-background-gradient="linear-gradient(to bottom, #283b95, #17b2c3)">
+					<div class="page">
+						<div class="caption">
+							<h2>Gradient backgrounds</h2>
+							<pre><code class="hljs html" data-trim>&lt;section data-background-gradient=
+  "linear-gradient(to bottom, #283b95, #17b2c3)"&gt;</code></pre>
+						</div>
+					</div>
+					<aside class="notes">A gradient.</aside>
+				</section>
+				<section id="bg-image" data-transition="none" data-background="talk-new/stage.svg">
+					<div class="page">
+						<div class="caption">
+							<h2>Image backgrounds</h2>
+							<pre><code class="hljs html" data-trim>&lt;section data-background="stage.svg"&gt;</code></pre>
+						</div>
+					</div>
+					<aside class="notes">A picture.</aside>
+				</section>
+				<section id="bg-tiled" data-transition="none" data-background="talk-new/tile.svg" data-background-repeat="repeat" data-background-size="100px">
+					<div class="page">
+						<div class="caption">
+							<h2>Tiled backgrounds</h2>
+							<pre><code class="hljs html" data-trim>&lt;section data-background="tile.svg"
+  data-background-repeat="repeat" data-background-size="100px"&gt;</code></pre>
+						</div>
+					</div>
+					<aside class="notes">A small picture, repeated.</aside>
+				</section>
+				<section id="bg-video" data-transition="none" data-background-video="talk-new/curtain.mp4" data-background-video-loop data-background-video-muted data-background-color="#2a2236">
+					<div class="page">
+						<div class="caption">
+							<h2>Video backgrounds</h2>
+							<pre><code class="hljs html" data-trim>&lt;section data-background-video="curtain.mp4"
+  data-background-video-loop data-background-video-muted&gt;</code></pre>
+						</div>
+					</div>
+					<aside class="notes">A video. Wait a moment: the curtain opens. It is muted, so the browser will always let it play.</aside>
+				</section>
+				<!-- To bring back your original GIF, change the background below to http://i.giphy.com/90F8aUepslB84.gif (it then needs wifi) -->
+				<section id="bg-gif" data-transition="none" data-background="talk-new/wow.gif">
+					<div class="page">
+						<div class="caption"><h2 style="margin:0">... and GIFs!</h2></div>
+					</div>
+					<aside class="notes">And yes, GIFs. Let it play once.</aside>
+				</section>
+
+				<section id="bg-transition" data-transition="slide" data-background="#4d7e65" data-background-transition="zoom">
+					<div class="page onbg">
+						<h2>Background transitions</h2>
+						<p class="lead">The background can move in its own way. Set one style for the whole deck. This one is "zoom".</p>
+						<pre style="width:900px"><code class="hljs javascript" data-trim>Reveal.configure({ backgroundTransition: 'zoom' })</code></pre>
+					</div>
+					<aside class="notes">Say: look at the green, not the words. It grew from the middle while the text slid in from the side.</aside>
+				</section>
+				<section id="bg-transition-2" data-transition="slide" data-background="#b5533c" data-background-transition="convex">
+					<div class="page onbg">
+						<h2>Or one per slide</h2>
+						<p class="lead">You can override it on any slide. This one is "convex".</p>
+						<pre style="width:900px"><code class="hljs html" data-trim>&lt;section data-background-transition="convex"&gt;</code></pre>
+					</div>
+					<aside class="notes">Say: same deck, different movement, set on this slide only. If people missed it, press back and next again.</aside>
+				</section>
+
+				<!-- ============================== 4. EXTEND ============================== -->
+				<section id="extend" data-chapter="extend">
+					<aside class="notes">Fourth part: it is a web page, so anything the web can do, a slide can do.</aside>
+				</section>
+
+				<section id="lightbox">
+					<div class="page">
+						<h2>Lightbox</h2>
+						<p class="lead" style="max-width:none">Click a picture to open it full screen. It works for <a href="https://revealjs.com/lightbox/">images and videos</a>.</p>
+						<div class="shots" style="margin-top:32px">
+							<div>
+								<span class="thumb" data-preview-image="talk-new/stage.svg"><img src="talk-new/stage.svg" alt="A drawn stage with pink curtains and a yellow slide in the spotlight"></span>
+								<pre><code class="hljs html" data-trim>&lt;img src="…" data-preview-image="…"&gt;</code></pre>
+							</div>
+							<div>
+								<span class="thumb play" data-preview-video="talk-new/curtain.mp4"><img src="talk-new/curtain.jpg" alt="The same stage with the curtains half closed"></span>
+								<pre><code class="hljs html" data-trim>&lt;img src="…" data-preview-video="…"&gt;</code></pre>
+							</div>
+						</div>
+					</div>
+					<aside class="notes">Do: click the left picture, close it, then click the right one. Esc closes it. So does the next button on your clicker: the first press closes, the second moves on.</aside>
+				</section>
+
+				<section id="iframe" data-background-iframe="talk-new/panels.html" data-background-interactive data-preload data-background-color="#2a2236">
+					<div class="page passthrough"><div class="iframe-card">
+						<h2>Iframe backgrounds</h2>
+						<p>Since reveal.js runs on the web, you can embed other web pages. Try interacting with the page in the background.</p>
+					</div></div>
+					<aside class="notes">
+						Say: this is a separate web page, live, behind the slide.
+						Do: move the mouse over the panels, then click. The arrow keys still work afterwards.
+					</aside>
+				</section>
+
+				<section id="global-state" data-state="spotlight">
+					<div class="page">
+						<h2>Global state</h2>
+						<p class="lead" style="max-width:1000px">Set <code>data-state="spotlight"</code> on a slide, and the page gets a <code>spotlight</code> class while that slide is open.</p>
+						<p class="lead" style="margin-top:26px; max-width:1000px">You decide what the class does. Here it turns the lights down.</p>
+						<pre style="margin-top:42px"><code class="hljs html" data-trim>&lt;section data-state="spotlight"&gt;</code></pre>
+					</div>
+					<aside class="notes">Do: move the mouse, the light follows it. Say: go to the next slide and the lights come back on, because the class is gone.</aside>
+				</section>
+
+				<section id="state-events" data-state="customevent">
+					<div class="page">
+						<h2>State events</h2>
+						<p class="lead" style="max-width:1050px">The same name also fires an event, so a slide can run your code when it opens.</p>
+						<pre style="margin-top:36px"><code class="hljs javascript" data-trim>
+Reveal.on( 'customevent', function() {
+  console.log( '"customevent" has fired' );
+} );
+						</code></pre>
+						<div class="console" id="console" aria-live="polite"></div>
+					</div>
+					<aside class="notes">Say: the line at the bottom was not there before. It was written when this slide opened, and the time is real.</aside>
+				</section>
+
+				<!-- ============================== 5. PRESENT ============================== -->
+				<section id="present" data-chapter="present" data-state="pink-arrows">
+					<aside class="notes">Last part: what helps you when you are standing here.</aside>
+				</section>
+
+				<!-- Example of nested vertical slides -->
+				<section>
+					<section id="vertical" data-background-color="#2a2236">
+						<div class="page">
+							<div class="floor">
+								<h2>Vertical slides</h2>
+								<p class="lead">Slides can be nested inside of each other. Use the <strong>Space</strong> key to navigate through all slides.</p>
+								<a class="go" href="#/basement-1">Go down</a>
+							</div>
+							<div class="shaft top"><div class="cable"></div><div class="cab">0</div></div>
+						</div>
+						<aside class="notes">Do: press the down arrow or Space, twice. Careful: the right arrow skips the two basement slides.</aside>
+					</section>
+					<section id="basement-1" data-background-color="#1b1723">
+						<div class="page">
+							<div class="floor">
+								<h2>Basement level 1</h2>
+								<p class="lead">Nested slides are useful for adding additional detail underneath a high level horizontal slide.</p>
+							</div>
+							<div class="shaft"><div class="cable"></div><div class="cab down">-1</div></div>
+						</div>
+						<aside class="notes">Say: keep detail down here. Show it if someone asks, skip it if nobody does.</aside>
+					</section>
+					<section id="basement-2" data-background-color="#0e0b12">
+						<div class="page">
+							<div class="floor">
+								<h2>Basement level 2</h2>
+								<p class="lead">That's it, time to go back up.</p>
+								<a class="go" href="#/vertical">Back to the top</a>
+							</div>
+							<div class="shaft bottom"><div class="cable"></div><div class="cab down">-2</div></div>
+						</div>
+						<aside class="notes">Do: click "Back to the top" to show the way up, then press the right arrow to move on. Or just press Space.</aside>
+					</section>
+				</section>
+
+				<section id="links">
+					<div class="page">
+						<svg class="sky" viewBox="0 0 1280 720" role="img" aria-label="Five planets, one per chapter, joined by a dotted route">
+							<path class="route" d="M150 590 C 300 380, 400 620, 520 470 S 700 330, 800 480 S 960 620, 1010 420 S 1080 240, 1170 170" fill="none" stroke="#f7f2e8" stroke-width="5" stroke-dasharray="4 20" stroke-linecap="round"/>
+							<a class="jump" href="#/write"><circle cx="150" cy="590" r="48" fill="#6fd3e8"/><text x="214" y="640">Write</text></a>
+							<a class="jump" href="#/move"><circle cx="520" cy="470" r="62" fill="#e5358c"/><text x="470" y="596">Move</text></a>
+							<a class="jump" href="#/style"><ellipse cx="800" cy="480" rx="92" ry="20" fill="none" stroke="#f7f2e8" stroke-width="7" transform="rotate(-18 800 480)"/><circle cx="800" cy="480" r="50" fill="#f5df4d"/><text x="752" y="596">Style</text></a>
+							<a class="jump" href="#/extend"><circle cx="1010" cy="420" r="40" fill="#6fd3e8"/><text x="1066" y="440">Extend</text></a>
+							<a class="jump" href="#/present"><circle cx="1170" cy="170" r="70" fill="#e5358c"/><text x="1088" y="300">Present</text></a>
+						</svg>
+						<h2 style="max-width:900px; position:relative; pointer-events:none">Intergalactic interconnections</h2>
+						<p class="lead" style="position:relative; width:800px">You can link between slides internally, <a class="jump" style="white-space:nowrap" href="#/basement-2">like this</a>.</p>
+					</div>
+					<aside class="notes">
+						Do: click "like this" or any planet. A pink button appears on the slide you land on; click it to come back here.
+						This is also your shortcut to any chapter when questions start.
+					</aside>
+				</section>
+
+				<section id="point-of-view">
+					<div class="page">
+						<h2>Point of view</h2>
+						<div class="two-keys">
+							<div>
+								<div class="row"><span class="key">esc</span></div>
+								<div class="viewer"><div class="grid"><i></i><i></i><i></i><i></i><i></i></div></div>
+								<p>Press <strong>Esc</strong> for the slide overview.</p>
+							</div>
+							<div>
+								<div class="row"><span class="key">alt</span> + click</div>
+								<div class="viewer"><div class="zoomed"><b>Small print</b>Somebody at the back always asks what the last line says. <mark>This one.</mark></div></div>
+								<p>Hold <strong>Alt</strong> and click to <a href="http://lab.hakim.se/zoom-js">zoom</a> in or out. On Linux, hold <strong>Ctrl</strong>.</p>
+							</div>
+						</div>
+					</div>
+					<aside class="notes">
+						Do: press Esc to step back and see the neighbouring slides. Use the arrows to move around, then press Esc again.
+						Do: hold Alt (Option on a Mac) and click a word, then do the same again to zoom out.
+					</aside>
+				</section>
+
+				<section id="speaker-view">
+					<div class="page">
+						<h2>Speaker view</h2>
+						<div style="width:400px">
+							<p class="lead">You see a timer, the upcoming slide and your notes. The audience sees only the slide.</p>
+							<p style="display:flex; align-items:center; gap:24px; margin:44px 0 40px; font-size:36px">Press <span class="key">S</span></p>
+							<p style="font-size:30px"><a href="https://revealjs.com/speaker-view/">How it works</a></p>
+						</div>
+						<div class="desk" aria-hidden="true">
+							<div class="now">Current<b>Speaker view</b></div>
+							<div class="nxt">Next<b>Take a moment</b></div>
+							<div>Notes<br><br>Oh hey, these are some notes.</div>
+							<div><span class="clock"><small>Time</small><span id="clock">00:00:00</span></span></div>
+						</div>
+					</div>
+
+					<aside class="notes">
+						Oh hey, these are some notes. They'll be hidden in your presentation, but you can see them if you open the speaker notes window (hit 's' on your keyboard).
+					</aside>
+				</section>
+
+				<section id="pause">
+					<div class="page">
+						<h2>Take a moment</h2>
+						<div style="width:420px">
+							<p class="lead">Pause the talk and the screen goes black. Everyone looks at you again.</p>
+							<p class="screen-keys" style="display:flex; align-items:center; gap:24px; margin-top:44px; font-size:36px">Press <span class="key">B</span> or <span class="key">.</span></p>
+						</div>
+						<div class="screen" aria-hidden="true">Slide</div>
+					</div>
+					<aside class="notes">Do: press B. Wait. Say something with the screen black. Press B again. Many clickers have a button for this.</aside>
+				</section>
+
+				<section id="touch">
+					<div class="page">
+						<h2>Touch optimized</h2>
+						<p class="lead" style="width:360px">Presentations look great on phones and tablets. Simply swipe through your slides.</p>
+						<div class="phone" aria-hidden="true"><div class="strip"><div style="background:#6fd3e8">1</div><div style="background:#f5df4d">2</div><div style="background:#e5358c">3</div></div></div>
+						<div class="finger" aria-hidden="true"></div>
+					</div>
+					<aside class="notes">Say: the same file works on a phone. If you put the talk online, people can follow it on their own screen.</aside>
+				</section>
+
+				<section id="pdf">
+					<div class="page">
+						<h2>Export to PDF</h2>
+						<div style="width:470px">
+							<p class="lead">Add <code>?print-pdf</code> to the address, then print to PDF from the browser.</p>
+							<p class="lead" style="margin-top:28px">These pages come from this talk. <a href="https://revealjs.com/pdf-export/">How it works</a></p>
+						</div>
+						<div class="sheets">
+							<img src="talk-new/page-1.jpg" alt="Title page of this talk as a PDF page" style="--x:0px; --y:0px; --r:-5deg; --i:0">
+							<img src="talk-new/page-2.jpg" alt="A chapter page as a PDF page" style="--x:170px; --y:150px; --r:3deg; --i:1">
+							<img src="talk-new/page-3.jpg" alt="The image background slide as a PDF page" style="--x:30px; --y:310px; --r:-2deg; --i:2">
+						</div>
+					</div>
+					<aside class="notes">Say: people will ask for the slides. This is how you give them a file. A PDF of this talk is already in the talk-new folder; it is also your backup if the laptop fails.</aside>
+				</section>
+
+				<!-- ============================== CLOSE ============================== -->
+				<section id="much-more">
+					<div class="page">
+						<h2>Much more</h2>
+						<div class="more" style="margin-top:34px">
+							<span dir="rtl" style="--i:0">Right-to-left support</span>
+							<span style="--i:1"><a href="https://revealjs.com/api/">Extensive JavaScript API</a></span>
+							<span style="--i:2"><a href="https://revealjs.com/auto-slide/">Auto-progression</a></span>
+							<span style="--i:3"><a href="https://revealjs.com/backgrounds/#parallax-background">Parallax backgrounds</a></span>
+							<span style="--i:4"><a href="https://revealjs.com/keyboard/">Custom keyboard bindings</a></span>
+						</div>
+					</div>
+					<aside class="notes">Say: five things I did not show. Pick the one this audience cares about and say one sentence on it.</aside>
+				</section>
+
+				<section id="slides-com">
+					<div class="page">
+						<h2>Not a coder? Not a problem.</h2>
+						<p class="lead" style="max-width:none">There's a fully-featured visual editor for authoring these. Try it out.</p>
+						<a class="plain" href="https://slides.com" target="_blank" style="text-decoration:none"><span class="box">slides.com<i></i><i></i><i></i><i></i><svg viewBox="0 0 28 34" aria-hidden="true"><path d="M3 2 L3 27 L10 21 L14 31 L19 29 L15 19 L24 18 Z" fill="#f7f2e8" stroke="#1b1723" stroke-width="2.5"/></svg></span></a>
+					</div>
+					<aside class="notes">Say: everything you saw also exists without code. The link opens in a new tab, so your talk stays open.</aside>
+				</section>
+
+				<section data-visibility="hidden">
+					<div class="page">
+					<h2>Hidden slides</h2>
+					<p class="lead">
+						This slide is visible in the source, but hidden when the presentation is viewed. You can show all hidden slides by setting the <code>showHiddenSlides</code> config option to <code>true</code>.
+					</p>
+					</div>
+				</section>
+
+				<section id="end">
+					<div class="page title">
+						<div class="copy" style="top:150px">
+							<p class="end-links">Try the online editor</p>
+							<h2 style="text-transform:none; margin:0 0 44px"><a href="https://slides.com">slides.com</a></h2>
+							<p class="end-links">Source code &amp; documentation</p>
+							<h2 style="text-transform:none; margin:0; font-size:78px; line-height:1.1"><a href="https://github.com/hakimel/reveal.js">github.com/<br>hakimel/reveal.js</a></h2>
+						</div>
+						<div class="door closes">
+							<div class="frame"></div>
+							<div class="leaf"><b>The<br>end</b></div>
+						</div>
+					</div>
+					<aside class="notes">Leave this up during questions. Need to go back to something? Press G, type the slide number (bottom left of each slide) and press Enter.</aside>
+				</section>
+
+			</div>
+
+		</div>
+
+		<a id="back-pill" class="back-pill" href="#/links">Back to the links slide</a>
+
+		<script src="dist/reveal.js"></script>
+		<script src="plugin/zoom/zoom.js"></script>
+		<script src="plugin/notes/notes.js"></script>
+		<script src="plugin/search/search.js"></script>
+		<script src="plugin/markdown/markdown.js"></script>
+		<script src="plugin/highlight/highlight.js"></script>
+		<script src="talk-new/talk.js"></script>
+
+	</body>
+</html>
