@@ -3,8 +3,6 @@
 
   deck.py new <folder> [--theme scrapbook|quest|cream|ember|neon|mono]        a blank two-slide deck + the kit, for your own layout
   deck.py catalogue <folder> [--theme scrapbook|quest|cream|ember|neon|mono]  the 32-slide catalogue: every motion working, to watch and copy from
-  deck.py adapt <reveal.js deck.html> [--charts]  copy what a reveal.js deck needs into kit/ beside it and write <deck>.motion.html
-                                             with the two tags added (four with --charts); then put the motion classes on your slides
   deck.py bundle <deck.html> [out.html]     inline every local stylesheet, script, font and image
                                              -> one self-contained file to forward (default: <deck>.single.html)
 """
@@ -61,26 +59,6 @@ def new(folder: Path, theme: str, source: str = 'shell.html'):
     if out.exists():
         sys.exit(f'{out} exists; not overwriting')
     out.write_text(html)
-    print(out)
-
-
-def adapt(deck: Path, charts: bool = False):
-    """A reveal.js deck keeps its own slides: add the motion kit's tags (host mode, see kit/motion.js)."""
-    html = deck.read_text()
-    if not re.search(r"""class=(["'])(?:[^"']* )?reveal(?: [^"']*)?\1""", html) or '</body>' not in html:
-        sys.exit(f'{deck}: no <div class="reveal"> and </body>, so this is not a reveal.js deck I can add to')
-    out = deck.with_name(deck.stem + '.motion.html')
-    if out.exists():
-        sys.exit(f'{out} exists; not overwriting')
-    kit = deck.parent / 'kit'
-    kit.mkdir(exist_ok=True)
-    files = ['host.css', 'motion.js'] + (['charts.css', 'charts.js'] if charts else [])
-    for f in files:
-        shutil.copy(SKILL / 'kit' / f, kit / f)
-    head, tail = html.rsplit('</body>', 1)
-    link = ''.join(f'<link rel="stylesheet" href="kit/{f}">\n' for f in files if f.endswith('.css'))
-    head = head.replace('</head>', link + '</head>', 1) if '</head>' in head else head + link  # </head> is optional in HTML
-    out.write_text(head + ''.join(f'<script src="kit/{f}"></script>\n' for f in files if f.endswith('.js')) + '</body>' + tail)
     print(out)
 
 
@@ -177,8 +155,6 @@ if __name__ == '__main__':
     if len(a) >= 2 and a[0] in ('new', 'catalogue'):
         new(Path(a[1]), a[a.index('--theme') + 1] if '--theme' in a else 'scrapbook',
             'shell.html' if a[0] == 'new' else 'catalogue.html')
-    elif len(a) >= 2 and a[0] == 'adapt':
-        adapt(Path(a[1]), '--charts' in a)
     elif len(a) >= 2 and a[0] == 'bundle':
         d = Path(a[1])
         bundle(d, Path(a[2]) if len(a) > 2 else d.with_name(d.stem + '.single.html'))

@@ -8,7 +8,25 @@ MIT). Fresh agents got the same request, some with this skill and some without:
 
 **Plain Claude won both times: against version 1.11.1, and again against 1.12.0.** It is one talk, but on this evidence a
 finished reveal.js talk is better done by Claude without this skill. What the skill is for is a deck built with it, on its
-own stage, with scenes and charts. That was not compared here.
+own stage, with scenes and charts. That was not compared here. Version 2.0.0 took the reveal.js part out because of this result.
+
+## Does it need that exact request?
+
+26 December 2026. Six more fresh agents, without the skill, got the same talk and one shorter line each. Nobody marked these blind: the counts come from
+the files, and which slides move only for show is the opinion of the agent that wrote this up.
+
+| Request | Agents | Words | Slides that got motion |
+|---|---|---|---|
+| The one above | 2 Opus, 2 Sonnet | kept in all four | 6 to 8 |
+| "Add some motion to this talk." | 2 Opus, 2 Sonnet | kept in all four | 10 to 14 |
+| "I am giving this talk next week. Please make it better." | 1 Opus, 1 Sonnet | **rewritten in both**, with slides added and merged | the Opus deck got some, the Sonnet deck none we could find |
+
+- **The good ideas came without being asked for.** All four "add some motion" decks nudged the arrows without hiding them, let the "No order here" list arrive
+  out of order, and brought FIT TEXT in from small or from the middle.
+- **The longer request mostly holds back.** All four short-request decks also moved the table rows and THE END, and three moved the title. One added
+  drawings of its own to three slides. None of that happened with the longer request.
+- Six decks, one talk. They are in [`short-requests/`](short-requests/); the pictures and styles the two "make it better" decks made for themselves are left out. The agents had the author's own standing instructions loaded, as in the second round.
+
 
 ## Second round: version 1.12.0, eight decks
 
@@ -55,7 +73,7 @@ a plain deck (Opus, second) that was only a slide measured before its motion had
 helped the plain side more, and the plain side won, so weigh that.
 
 Files, in [`1.12.0/`](1.12.0/): the eight decks as delivered. To open one, put it in an unpacked copy of reveal.js 5.2.1. The four
-with the skill are folders: each also needs a `kit/` folder with `host.css` and `motion.js` from version 1.12.0 beside the deck
+with the skill are folders: each also needs a `kit/` folder with `host.css` and `motion.js` from the tag `v1.12.0` beside the deck
 (`sonnet-with-2` brings its own changed `motion.js`).
 
 ## First round: version 1.11.1, two decks
