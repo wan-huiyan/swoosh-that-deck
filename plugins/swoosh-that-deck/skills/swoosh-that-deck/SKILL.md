@@ -1,6 +1,6 @@
 ---
 name: swoosh-that-deck
-version: "2.0.0"
+version: "2.0.1"
 description: >-
   Motion for HTML slide decks, chosen by what each slide has to say: a number counts up, a process
   draws itself, a flow gets dots travelling along it, the key phrase gets a highlight, slides swoosh
@@ -61,6 +61,16 @@ settles. See "Scenes" below.
 
 If a slide's point isn't in the table, the default is a plain rise (`data-a="up"`) in reading order. One hero
 motion per slide; the rest is the quiet entrance (see Choreography).
+
+**Want a cute object on the slide, not only motion?** A stamp on a decision, a sticky note, torn paper for a quote, a character holding the
+number, a jar that fills: this kit has none of them. Look in the gallery of its companion skill `inspire-that-deck`
+(https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html; install:
+`/plugin marketplace add wan-huiyan/cutify-this`, `/plugin install inspire-that-deck@wan-huiyan-cutify-this`). Three things to know:
+- Wrap the piece and scope its CSS to the wrapper (`.piece{ … }`). The kit has its own `.card`, which cuts off anything hanging over its edge, and
+  its own `.fill`.
+- Start the piece's entrance when its slide has the class `in`, and stop it when the class goes, so going back replays it.
+- A `.count` inside a piece works, but give it `font-size:inherit`. The piece is that slide's hero motion: add no second one.
+Worked example with five pieces: https://wan-huiyan.github.io/cutify-this/site/slides/bake-sale.html
 
 ## Add the kit to a deck
 
