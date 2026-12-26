@@ -70,6 +70,19 @@
 For people whose HTML slides are built by Claude and who present them live. You say what each slide has to say; Claude
 picks motion that shows it, and browser checks fail if a gesture skips a slide or a slide ends unfinished.
 
+## 🎟️ Better together: inspire-that-deck
+
+<p align="center"><a href="https://wan-huiyan.github.io/cutify-this/site/slides/bake-sale.html"><img src="docs/readme/bake-sale.gif" width="760" alt="A made-up slide deck about a bake sale. A penguin pops up behind a sign while its number counts to 90; chicks queue up as a bar chart; a customer's words arrive on torn paper and two of them are highlighted; an Agreed stamp lands on the decision; a job is ticked off. A small heart walks along the progress bar"/></a>
+<br/><sub>The penguin, the chicks, the torn paper and the stamp are from <a href="https://github.com/wan-huiyan/cutify-this/tree/main/plugins/inspire-that-deck">inspire-that-deck</a>. The counting, the highlight, the headlines and the progress bar are from here. <a href="https://wan-huiyan.github.io/cutify-this/site/slides/bake-sale.html">Open the deck →</a></sub></p>
+
+**[inspire-that-deck](https://github.com/wan-huiyan/cutify-this/tree/main/plugins/inspire-that-deck) picks what goes on the slide; swoosh-that-deck makes it
+move.** It has 27 cute pieces, each with when to use it and when to skip it. Each skill works without the other.
+
+```bash
+/plugin marketplace add wan-huiyan/cutify-this
+/plugin install inspire-that-deck@wan-huiyan-cutify-this
+```
+
 ## 🎯 Motion chosen by what the slide says
 
 Most deck animation is decoration: everything flies in from the left because it can. Here the motion comes from the
@@ -305,7 +318,7 @@ slide 5, going back
 ## 🔗 Related
 
 - [**wiggle-that-diagram**](https://github.com/wan-huiyan/wiggle-that-diagram): a captioned explainer animation to drop inside one slide.
-- [**cutify-this**](https://github.com/wan-huiyan/cutify-this): its `inspire-that-deck` skill has ideas for a cute deck.
+- [**cutify-this**](https://github.com/wan-huiyan/cutify-this): cute things for pages, tabs, READMEs and apps, and inspire-that-deck (above).
 
 ## 🙏 Credits
 
@@ -314,6 +327,8 @@ reusable classes. The plant shop in the catalogue, its people and its numbers ar
 
 ## 📜 Version history
 
+- **2.0.1** (Dec 2026): the skill now points to its companion, [inspire-that-deck](https://github.com/wan-huiyan/cutify-this/tree/main/plugins/inspire-that-deck), for a stamp, a sticky
+  note or a character with a sign, and says how to use the two together. No change to the kit.
 - **2.0.0** (Dec 2026): the reveal.js part is gone (`deck.py adapt`, `kit/host.css`, `check_reveal.py`, `references/reveal.md`), because
   plain Claude [did better without it](proof/beside-plain-claude/). The README gives the request that won. Everything for decks on the kit's own stage is as
   before, and decks already built don't change. If you need the old part, it is in the tag `v1.12.2`.
