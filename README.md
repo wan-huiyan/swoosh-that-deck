@@ -253,7 +253,9 @@ uv run --quiet --with playwright --with pillow python3 -I $S/tools/check_reveal.
 ## 💬 Using it
 
 > *"Add swoosh motion to my deck at `talk/deck.html`."* (a reveal.js deck keeps its slides)
+>
 > *"Turn these notes into an HTML deck. Design the slides first, then add the motion."*
+>
 > *"Slide 6 is about how orders flow to the warehouse. Make the flow draw itself."*
 
 For a new deck, Claude starts from a blank page with the stage and script wired up (`deck.py new`), not from a
@@ -272,7 +274,6 @@ slide. It plays every scene, skips it, replays it, and fails if one doesn't end 
 reduced motion on and fails if any element is hidden or any number short of its final value.
 `film.py` saves a strip of frames per slide, because a passing check doesn't prove a slide looks right, and `compare.py`
 names every slide that differs from your last good build, because editing one slide can quietly break another.
-`motion_diff.py` names every slide that moves less than it used to, so a redesign can't quietly lose an animation.
 
 **It also catches a lost animation.** `motion_diff.py` compares a deck before and after a redesign and names each slide
 that moves less than it did. Here one number on slide 5 of the [sample deck](docs/demo/cream.html) was typed in where
