@@ -9,7 +9,7 @@ description: >-
   its chart. You design the slides; this adds the motion
   (classes and attributes on plain HTML) with choreography rules, reduced motion, one-file bundling
   and checks that can fail. Slides sit on the kit's own 1920×1080 stage. Six themes: three soft ones (scrapbook, the default; quest; cream) with a light /
-  dark switch, a pixel mascot that says a slide's point, a buddy with moods and clothes that walks the progress bar and a tab icon each, and three plain ones. Use to build an HTML deck with motion, or to add motion to one that can move onto that stage. Not for a finished reveal.js talk (plain CSS did better there). PowerPoint is
+  dark switch, a pixel mascot that says a slide's point, a buddy with moods and clothes that walks the progress bar and a tab icon each, and three plain ones. Use to build an HTML deck with motion, or to add motion to one that can move onto that stage. Not for an existing reveal.js talk (Claude without this skill did better there). PowerPoint is
   not covered; one captioned explainer animation inside a slide is wiggle-that-diagram.
 metadata:
   short-description: Motion for HTML slide decks
@@ -73,8 +73,8 @@ python3 <skill>/tools/deck.py catalogue <folder> [--theme scrapbook|quest|cream|
 `new` writes `<folder>/deck.html` (a cover and one empty slide, with the stage, chrome and script wired up) and
 `<folder>/kit/` (motion, tricks and films). Build your slides in `deck.html`; never edit the kit per deck.
 
-**Somebody's finished reveal.js talk:** don't use this kit, and don't move the talk onto the stage. In a blind test, a small block of plain CSS
-did better than this kit ([the test](https://github.com/wan-huiyan/swoosh-that-deck/tree/main/proof/beside-plain-claude)). Tell the person that, then write the CSS. Leave the words, the
+**An existing reveal.js talk, the user's own or somebody else's:** don't use this kit, and don't move the talk onto the stage. In a blind test, a small block of plain CSS
+or script did better than this kit ([the test](https://github.com/wan-huiyan/swoosh-that-deck/tree/main/proof/beside-plain-claude)). Tell the person that, then write that block. Leave the words, the
 layout, the theme and the keys alone, and respect reduced motion and print. What the better decks did (this list has not been tested in turn):
 
 - **Give motion only to the slides a movement can act out**: an order, a direction, a size. Leave the others still, and what already moves too.
